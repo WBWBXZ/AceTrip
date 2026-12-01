@@ -6018,7 +6018,7 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Paris/125",
+        "name": "26 Angers/125",
         "points": 15,
         "round": "R16"
       }
@@ -12987,7 +12987,7 @@
     ]
   },
   "sonay-kartal": {
-    "total": 1098,
+    "total": 1112,
     "entries": [
       {
         "level": "Grand Slam",
@@ -13039,15 +13039,15 @@
       },
       {
         "level": "Challengers",
-        "name": "25 Limoges/125",
+        "name": "26 Angers/125",
         "points": 15,
         "round": "R16"
       },
       {
         "level": "Challengers",
-        "name": "26 Angers/125",
-        "points": 1,
-        "round": "R32"
+        "name": "25 Limoges/125",
+        "points": 15,
+        "round": "R16"
       }
     ]
   },
@@ -13508,19 +13508,13 @@
     ]
   },
   "lisa-pigato": {
-    "total": 666,
+    "total": 679,
     "entries": [
       {
         "level": "Grand Slam",
         "name": "26 Roland Garros",
         "points": 20,
         "round": "Q2"
-      },
-      {
-        "level": "Grand Slam",
-        "name": "26 US Open",
-        "points": 2,
-        "round": "Q1"
       },
       {
         "level": "WTA 1000",
@@ -13569,6 +13563,12 @@
         "name": "26 Stuttgart/50",
         "points": 20,
         "round": "SF"
+      },
+      {
+        "level": "Challengers",
+        "name": "26 Angers/125",
+        "points": 15,
+        "round": "R16"
       },
       {
         "level": "Challengers",
