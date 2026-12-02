@@ -5918,7 +5918,7 @@
     ]
   },
   "zhang-shuai": {
-    "total": 757,
+    "total": 769,
     "entries": [
       {
         "level": "Grand Slam",
@@ -6019,8 +6019,8 @@
       {
         "level": "Challengers",
         "name": "26 Angers/125",
-        "points": 15,
-        "round": "R16"
+        "points": 27,
+        "round": "QF"
       }
     ]
   },
@@ -11084,7 +11084,7 @@
     ]
   },
   "elsa-jacquemot": {
-    "total": 591,
+    "total": 602,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11190,9 +11190,9 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Rovereto/125",
-        "points": 4,
-        "round": "R32"
+        "name": "26 Angers/125",
+        "points": 15,
+        "round": "R16"
       }
     ]
   },
@@ -11643,7 +11643,7 @@
     ]
   },
   "darja-semenistaja": {
-    "total": 454,
+    "total": 467,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11680,12 +11680,6 @@
         "name": "26 Indian Wells",
         "points": 20,
         "round": "Q2"
-      },
-      {
-        "level": "WTA 1000",
-        "name": "26 Rome",
-        "points": 2,
-        "round": "Q1"
       },
       {
         "level": "WTA 250",
@@ -11746,6 +11740,12 @@
         "name": "26 Florianópolis/75",
         "points": 16,
         "round": "QF"
+      },
+      {
+        "level": "Challengers",
+        "name": "26 Quito/125",
+        "points": 15,
+        "round": "R16"
       },
       {
         "level": "Challengers",
@@ -12987,7 +12987,7 @@
     ]
   },
   "sonay-kartal": {
-    "total": 1112,
+    "total": 1124,
     "entries": [
       {
         "level": "Grand Slam",
@@ -13040,8 +13040,8 @@
       {
         "level": "Challengers",
         "name": "26 Angers/125",
-        "points": 15,
-        "round": "R16"
+        "points": 27,
+        "round": "QF"
       },
       {
         "level": "Challengers",
@@ -14542,7 +14542,7 @@
     ]
   },
   "veronika-podrez": {
-    "total": 639,
+    "total": 648,
     "entries": [
       {
         "level": "Grand Slam",
@@ -14612,6 +14612,12 @@
       },
       {
         "level": "Challengers",
+        "name": "26 Angers/125",
+        "points": 15,
+        "round": "R16"
+      },
+      {
+        "level": "Challengers",
         "name": "26 Porto/125",
         "points": 15,
         "round": "R16"
@@ -14638,12 +14644,6 @@
         "level": "Challengers",
         "name": "26 Trnava/75",
         "points": 9,
-        "round": "R16"
-      },
-      {
-        "level": "Challengers",
-        "name": "26 CORROIOS-SEIXAL/50",
-        "points": 6,
         "round": "R16"
       },
       {
