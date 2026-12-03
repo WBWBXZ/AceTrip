@@ -11643,7 +11643,7 @@
     ]
   },
   "darja-semenistaja": {
-    "total": 467,
+    "total": 479,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11731,6 +11731,12 @@
       },
       {
         "level": "Challengers",
+        "name": "26 Quito/125",
+        "points": 27,
+        "round": "QF"
+      },
+      {
+        "level": "Challengers",
         "name": "26 Wiesbaden/100",
         "points": 21,
         "round": "QF"
@@ -11740,12 +11746,6 @@
         "name": "26 Florianópolis/75",
         "points": 16,
         "round": "QF"
-      },
-      {
-        "level": "Challengers",
-        "name": "26 Quito/125",
-        "points": 15,
-        "round": "R16"
       },
       {
         "level": "Challengers",
