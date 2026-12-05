@@ -5918,7 +5918,7 @@
     ]
   },
   "zhang-shuai": {
-    "total": 769,
+    "total": 791,
     "entries": [
       {
         "level": "Grand Slam",
@@ -6012,15 +6012,15 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Sydney/75",
-        "points": 29,
+        "name": "26 Angers/125",
+        "points": 49,
         "round": "SF"
       },
       {
         "level": "Challengers",
-        "name": "26 Angers/125",
-        "points": 27,
-        "round": "QF"
+        "name": "26 Sydney/75",
+        "points": 29,
+        "round": "SF"
       }
     ]
   },
@@ -11643,7 +11643,7 @@
     ]
   },
   "darja-semenistaja": {
-    "total": 479,
+    "total": 501,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11713,6 +11713,12 @@
       },
       {
         "level": "Challengers",
+        "name": "26 Quito/125",
+        "points": 49,
+        "round": "SF"
+      },
+      {
+        "level": "Challengers",
         "name": "26 Mumbai/125",
         "points": 27,
         "round": "QF"
@@ -11726,12 +11732,6 @@
       {
         "level": "Challengers",
         "name": "26 Oeiras/125",
-        "points": 27,
-        "round": "QF"
-      },
-      {
-        "level": "Challengers",
-        "name": "26 Quito/125",
         "points": 27,
         "round": "QF"
       },
