@@ -11643,7 +11643,7 @@
     ]
   },
   "darja-semenistaja": {
-    "total": 501,
+    "total": 533,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11707,15 +11707,15 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Makarska/125",
+        "name": "26 Quito/125",
         "points": 81,
         "round": "F"
       },
       {
         "level": "Challengers",
-        "name": "26 Quito/125",
-        "points": 49,
-        "round": "SF"
+        "name": "26 Makarska/125",
+        "points": 81,
+        "round": "F"
       },
       {
         "level": "Challengers",
