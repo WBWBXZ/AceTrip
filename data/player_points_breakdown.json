@@ -4491,7 +4491,7 @@
     ]
   },
   "cristina-bucsa": {
-    "total": 1176,
+    "total": 1137,
     "entries": [
       {
         "level": "Grand Slam",
@@ -4560,6 +4560,12 @@
         "round": "R64"
       },
       {
+        "level": "WTA 1000",
+        "name": "26 Dubai",
+        "points": 10,
+        "round": "R64"
+      },
+      {
         "level": "WTA 500",
         "name": "26 Merida",
         "points": 500,
@@ -4588,12 +4594,6 @@
         "name": "26 Brisbane",
         "points": 32,
         "round": "R32"
-      },
-      {
-        "level": "Challengers",
-        "name": "25 Limoges/125",
-        "points": 49,
-        "round": "SF"
       }
     ]
   },
@@ -5353,7 +5353,7 @@
     ]
   },
   "antonia-ruzic": {
-    "total": 867,
+    "total": 855,
     "entries": [
       {
         "level": "Grand Slam",
@@ -5459,9 +5459,9 @@
       },
       {
         "level": "Challengers",
-        "name": "25 Limoges/125",
-        "points": 27,
-        "round": "QF"
+        "name": "26 Rovereto/125",
+        "points": 15,
+        "round": "R16"
       }
     ]
   },
@@ -6025,7 +6025,7 @@
     ]
   },
   "anhelina-kalinina": {
-    "total": 1087,
+    "total": 992,
     "entries": [
       {
         "level": "Grand Slam",
@@ -6106,10 +6106,10 @@
         "round": "QF"
       },
       {
-        "level": "Challengers",
-        "name": "26 Antalya/125",
-        "points": 125,
-        "round": "W"
+        "level": "WTA 250",
+        "name": "26 Eastbourne",
+        "points": 30,
+        "round": "R16"
       },
       {
         "level": "Challengers",
@@ -6119,7 +6119,7 @@
       },
       {
         "level": "Challengers",
-        "name": "25 Limoges/125",
+        "name": "26 Antalya/125",
         "points": 125,
         "round": "W"
       },
@@ -11084,7 +11084,7 @@
     ]
   },
   "elsa-jacquemot": {
-    "total": 602,
+    "total": 525,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11166,12 +11166,6 @@
       },
       {
         "level": "Challengers",
-        "name": "25 Limoges/125",
-        "points": 81,
-        "round": "F"
-      },
-      {
-        "level": "Challengers",
         "name": "26 Wrexham/100",
         "points": 65,
         "round": "F"
@@ -11193,6 +11187,12 @@
         "name": "26 Angers/125",
         "points": 15,
         "round": "R16"
+      },
+      {
+        "level": "Challengers",
+        "name": "26 Rovereto/125",
+        "points": 4,
+        "round": "R32"
       }
     ]
   },
@@ -12987,7 +12987,7 @@
     ]
   },
   "sonay-kartal": {
-    "total": 1124,
+    "total": 1109,
     "entries": [
       {
         "level": "Grand Slam",
@@ -13042,12 +13042,6 @@
         "name": "26 Angers/125",
         "points": 27,
         "round": "QF"
-      },
-      {
-        "level": "Challengers",
-        "name": "25 Limoges/125",
-        "points": 15,
-        "round": "R16"
       }
     ]
   },
@@ -15368,7 +15362,7 @@
     ]
   },
   "tyra-caterina-grant": {
-    "total": 470,
+    "total": 466,
     "entries": [
       {
         "level": "Grand Slam",
@@ -15444,13 +15438,13 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Jingshan/125",
+        "name": "26 Suzhou(Jiangsu)/125",
         "points": 1,
         "round": "R32"
       },
       {
         "level": "Challengers",
-        "name": "26 Suzhou(Jiangsu)/125",
+        "name": "26 Jingshan/125",
         "points": 1,
         "round": "R32"
       },
@@ -15465,12 +15459,6 @@
         "name": "26 Santa Margherita di Pula/35",
         "points": 35,
         "round": "W"
-      },
-      {
-        "level": "ITF Futures",
-        "name": "25 Monastir/35",
-        "points": 4,
-        "round": "R16"
       }
     ]
   },
