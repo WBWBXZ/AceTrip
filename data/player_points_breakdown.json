@@ -9075,7 +9075,7 @@
     ]
   },
   "maria-timofeeva": {
-    "total": 932,
+    "total": 938,
     "entries": [
       {
         "level": "Grand Slam",
@@ -9181,8 +9181,8 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Manama/75",
-        "points": 9,
+        "name": "26 Limoges/125",
+        "points": 15,
         "round": "R16"
       }
     ]
@@ -15236,13 +15236,13 @@
       },
       {
         "level": "Challengers",
-        "name": "26 Rovereto/125",
+        "name": "26 Limoges/125",
         "points": 1,
         "round": "R32"
       },
       {
         "level": "Challengers",
-        "name": "26 Adana/125",
+        "name": "26 Rovereto/125",
         "points": 1,
         "round": "R32"
       }
