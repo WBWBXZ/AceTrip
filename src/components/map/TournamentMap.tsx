@@ -31,30 +31,43 @@ export function TournamentMap({
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
 
-    mapboxgl.accessToken = MAPBOX_TOKEN;
+    let map: mapboxgl.Map | undefined;
+    try {
+      if (!mapboxgl.supported()) {
+        setUnavailable(true);
+        return;
+      }
+      mapboxgl.accessToken = MAPBOX_TOKEN;
+      map = new mapboxgl.Map({
+        container: mapContainer.current,
+        style: MAP_STYLE,
+        center: selectedId
+          ? (() => {
+              const t = tournaments.find(t => t.id === selectedId);
+              return t ? [t.coordinates.lng, t.coordinates.lat] as [number, number] : [20, 30] as [number, number];
+            })()
+          : [20, 30],
+        zoom: selectedId ? 10 : 1.5,
+        minZoom: 1,
+        maxZoom: 16,
+        interactive,
+        attributionControl: false,
+      });
 
-    const m = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: MAP_STYLE,
-      center: selectedId
-        ? (() => {
-            const t = tournaments.find(t => t.id === selectedId);
-            return t ? [t.coordinates.lng, t.coordinates.lat] as [number, number] : [20, 30] as [number, number];
-          })()
-        : [20, 30],
-      zoom: selectedId ? 10 : 1.5,
-      minZoom: 1,
-      maxZoom: 16,
-      interactive,
-      attributionControl: false,
-    });
-
-    m.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
-    m.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
+      map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+      map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
+    } catch {
+      // Do not let a missing or disabled WebGL context replace the tournament page.
+      try { map?.remove(); } catch { /* The map may only be partially initialized. */ }
+      setUnavailable(true);
+      return;
+    }
+    const m = map;
 
     m.on('load', () => {
       setLoaded(true);
@@ -123,6 +136,28 @@ export function TournamentMap({
     mapRef.current = m;
     return () => { m.remove(); mapRef.current = null; };
   }, [tournaments, selectedId, interactive]);
+
+  if (unavailable) {
+    const selected = tournaments.find(t => t.id === selectedId);
+    const locations = selected ? [selected] : tournaments;
+    return (
+      <div className="rounded-2xl border border-gray-200 p-4 text-sm" role="status">
+        <p>当前浏览器无法显示互动地图。你仍可查看赛事位置：</p>
+        <ul className="mt-3 max-h-48 space-y-2 overflow-auto">
+          {locations.map(t => {
+            const { lat, lng } = t.coordinates;
+            return (
+              <li key={t.id}>
+                <a className="underline underline-offset-2" href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=14/${lat}/${lng}`} target="_blank" rel="noopener noreferrer">
+                  {t.nameCn || t.name} · {t.cityCn || t.city}（打开地图）
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
 
   return (
     <div className="relative rounded-2xl overflow-hidden" style={{ height }}>
