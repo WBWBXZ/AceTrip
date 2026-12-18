@@ -5918,7 +5918,7 @@
     ]
   },
   "zhang-shuai": {
-    "total": 791,
+    "total": 793,
     "entries": [
       {
         "level": "Grand Slam",
@@ -6005,12 +6005,6 @@
         "round": "R32"
       },
       {
-        "level": "WTA 500",
-        "name": "26 London",
-        "points": 25,
-        "round": "R32"
-      },
-      {
         "level": "Challengers",
         "name": "26 Angers/125",
         "points": 49,
@@ -6021,6 +6015,12 @@
         "name": "26 Sydney/75",
         "points": 29,
         "round": "SF"
+      },
+      {
+        "level": "Challengers",
+        "name": "26 Limoges/125",
+        "points": 27,
+        "round": "QF"
       }
     ]
   },
