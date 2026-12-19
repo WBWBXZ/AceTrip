@@ -5918,7 +5918,7 @@
     ]
   },
   "zhang-shuai": {
-    "total": 793,
+    "total": 815,
     "entries": [
       {
         "level": "Grand Slam",
@@ -6006,6 +6006,12 @@
       },
       {
         "level": "Challengers",
+        "name": "26 Limoges/125",
+        "points": 49,
+        "round": "SF"
+      },
+      {
+        "level": "Challengers",
         "name": "26 Angers/125",
         "points": 49,
         "round": "SF"
@@ -6015,12 +6021,6 @@
         "name": "26 Sydney/75",
         "points": 29,
         "round": "SF"
-      },
-      {
-        "level": "Challengers",
-        "name": "26 Limoges/125",
-        "points": 27,
-        "round": "QF"
       }
     ]
   },
