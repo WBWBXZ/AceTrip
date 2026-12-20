@@ -2904,7 +2904,7 @@
     ]
   },
   "alexandrova": {
-    "total": 1641,
+    "total": 1662,
     "entries": [
       {
         "level": "Grand Slam",
@@ -3003,10 +3003,10 @@
         "round": "R16"
       },
       {
-        "level": "WTA 500",
-        "name": "26 Brisbane",
-        "points": 60,
-        "round": "R16"
+        "level": "Challengers",
+        "name": "26 Limoges/125",
+        "points": 81,
+        "round": "F"
       }
     ]
   },
