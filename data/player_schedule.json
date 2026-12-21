@@ -5767,14 +5767,14 @@
       "ningbo-open",
       "toray-pan-pacific"
     ],
-    "totalTournaments": 26,
-    "totalWins": 23,
+    "totalTournaments": 27,
+    "totalWins": 28,
     "totalLosses": 26,
-    "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 23,
+    "titles": 1,
+    "thisYearTournaments": 27,
+    "thisYearWins": 28,
     "thisYearLosses": 26,
-    "thisYearTitles": 0,
+    "thisYearTitles": 1,
     "results": [
       {
         "name": "BRISBANE",
@@ -6009,6 +6009,15 @@
         "tournamentId": "toray-pan-pacific",
         "points": 60,
         "level": "P"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "F",
+        "isChampion": true,
+        "tournamentId": null,
+        "points": 125,
+        "level": "C"
       }
     ]
   },
@@ -18996,13 +19005,13 @@
       "us-open",
       "china-open"
     ],
-    "totalTournaments": 25,
+    "totalTournaments": 26,
     "totalWins": 30,
-    "totalLosses": 24,
+    "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 25,
+    "thisYearTournaments": 26,
     "thisYearWins": 30,
-    "thisYearLosses": 24,
+    "thisYearLosses": 25,
     "thisYearTitles": 1,
     "results": [
       {
@@ -19228,6 +19237,15 @@
         "isChampion": false,
         "tournamentId": null,
         "points": 15,
+        "level": "C"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "R32",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 1,
         "level": "C"
       }
     ]
@@ -19660,13 +19678,13 @@
       "us-open",
       "china-open"
     ],
-    "totalTournaments": 24,
-    "totalWins": 39,
-    "totalLosses": 21,
+    "totalTournaments": 25,
+    "totalWins": 40,
+    "totalLosses": 22,
     "titles": 4,
-    "thisYearTournaments": 24,
-    "thisYearWins": 39,
-    "thisYearLosses": 21,
+    "thisYearTournaments": 25,
+    "thisYearWins": 40,
+    "thisYearLosses": 22,
     "thisYearTitles": 4,
     "results": [
       {
@@ -19884,6 +19902,15 @@
         "tournamentId": null,
         "points": 1,
         "level": "IS"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "R16",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 15,
+        "level": "C"
       }
     ]
   },
@@ -24408,13 +24435,13 @@
       "guadalajara",
       "china-open"
     ],
-    "totalTournaments": 33,
+    "totalTournaments": 34,
     "totalWins": 21,
-    "totalLosses": 34,
+    "totalLosses": 35,
     "titles": 0,
-    "thisYearTournaments": 33,
+    "thisYearTournaments": 34,
     "thisYearWins": 21,
-    "thisYearLosses": 34,
+    "thisYearLosses": 35,
     "thisYearTitles": 0,
     "results": [
       {
@@ -24712,6 +24739,15 @@
         "isChampion": false,
         "tournamentId": null,
         "points": 15,
+        "level": "C"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "R32",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 1,
         "level": "C"
       }
     ]
@@ -30170,13 +30206,13 @@
       "wimbledon",
       "us-open"
     ],
-    "totalTournaments": 25,
-    "totalWins": 47,
-    "totalLosses": 20,
+    "totalTournaments": 26,
+    "totalWins": 49,
+    "totalLosses": 21,
     "titles": 5,
-    "thisYearTournaments": 25,
-    "thisYearWins": 47,
-    "thisYearLosses": 20,
+    "thisYearTournaments": 26,
+    "thisYearWins": 49,
+    "thisYearLosses": 21,
     "thisYearTitles": 5,
     "results": [
       {
@@ -30402,6 +30438,15 @@
         "isChampion": false,
         "tournamentId": null,
         "points": 15,
+        "level": "C"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "Q",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 27,
         "level": "C"
       }
     ]
@@ -32844,13 +32889,13 @@
       "cincinnati-open",
       "us-open"
     ],
-    "totalTournaments": 29,
+    "totalTournaments": 30,
     "totalWins": 40,
-    "totalLosses": 28,
+    "totalLosses": 29,
     "titles": 1,
-    "thisYearTournaments": 29,
+    "thisYearTournaments": 30,
     "thisYearWins": 40,
-    "thisYearLosses": 28,
+    "thisYearLosses": 29,
     "thisYearTitles": 1,
     "results": [
       {
@@ -33113,6 +33158,15 @@
         "tournamentId": null,
         "points": 54,
         "level": "IS"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "R32",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 1,
+        "level": "C"
       }
     ]
   },
@@ -33913,13 +33967,13 @@
       "cincinnati-open",
       "us-open"
     ],
-    "totalTournaments": 26,
+    "totalTournaments": 27,
     "totalWins": 30,
-    "totalLosses": 25,
+    "totalLosses": 26,
     "titles": 1,
-    "thisYearTournaments": 26,
+    "thisYearTournaments": 27,
     "thisYearWins": 30,
-    "thisYearLosses": 25,
+    "thisYearLosses": 26,
     "thisYearTitles": 1,
     "results": [
       {
@@ -34155,6 +34209,15 @@
         "tournamentId": null,
         "points": 1,
         "level": "IS"
+      },
+      {
+        "name": "LIMOGES 125",
+        "startDate": "2026-12-14T00:00:00+00:00",
+        "bestRound": "R32",
+        "isChampion": false,
+        "tournamentId": null,
+        "points": 1,
+        "level": "C"
       }
     ]
   },
