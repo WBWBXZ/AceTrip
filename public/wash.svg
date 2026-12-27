@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+<filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+<feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="4" seed="31" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="24" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+<feColorMatrix in="grain" values="0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .81 1 0 0 0 -.13"/>
+<feComposite in2="edge" operator="atop"/></filter>
+<g fill="#9aaa80" filter="url(#rough)" opacity=".85">
+<path d="M13 99Q31 58 114 21L74 53Q154 2 163 17L151 30Q210 2 177 44Q209 37 159 84L180 78Q187 94 130 132L68 151L84 135Q4 169 22 139L13 144L36 109L14 118L49 80Z"/>
+<path opacity=".48" d="M8 93L101 23L44 80L185 18L174 51L73 146L39 148L118 72L10 137Z"/></g></svg>

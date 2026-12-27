@@ -52,7 +52,7 @@ export function HeroSection() {
               href="/tournaments"
               className="px-6 py-3 rounded-full bg-white text-[var(--tennis-green-dark)] text-sm font-semibold hover:bg-white/90 transition-all"
             >
-              探索赛事
+              查看赛历
             </a>
             <a
               href="/players"

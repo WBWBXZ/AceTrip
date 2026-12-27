@@ -8,13 +8,14 @@ import { useFollowConfirm, FollowDialogs } from '@/components/ui/FollowDialogs';
 import { getCountryFlag, LEVEL_LABELS } from '@/lib/data';
 import { UserPlus, MapPin, Calendar, X, Heart, Zap, Swords, Trophy, TrendingUp, Star } from 'lucide-react';
 import playerScheduleData from '../../../data/player_schedule.json';
-import tournamentsData from '../../../data/tournaments_2026.json';
+import { getAllTournaments, eventTiming } from '@/lib/data';
 
 // 赛事名称映射（WTA API 英文名 → 中文名）
 const TOURNAMENT_NAME_CN: Record<string, string> = {};
 // 赛事名称 → 赛事对象（用于当 tournamentId 为空时按名称查找）
 const TOURNAMENT_BY_NAME: Record<string, Tournament> = {};
-(tournamentsData as { tournaments: Tournament[] }).tournaments.forEach(t => {
+getAllTournaments().forEach(t => {
+  if (!t.dateStart.startsWith(String(new Date().getFullYear()))) return;
   if (t.nameCn) {
     const upper = t.name.toUpperCase();
     TOURNAMENT_NAME_CN[upper] = t.nameCn;
@@ -735,7 +736,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
         const startDate = new Date(result.startDate);
         const endDate = t ? new Date(t.dateEnd) : new Date(result.startDate);
         endDate.setDate(endDate.getDate() + 7);
-        const isOngoing = t ? now >= new Date(t.dateStart) && now <= new Date(t.dateEnd) : false;
+        const isOngoing = t ? eventTiming(t, now).status === 'ongoing' : false;
         const isPast = now > endDate;
         entries.push({
           month: startDate.getMonth() + 1,
@@ -757,7 +758,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
     );
     for (const t of tournaments) {
       if (participatedIds.has(t.id)) continue;
-      if (new Date(t.dateStart) <= now) continue;
+      if (eventTiming(t, now).status !== 'upcoming') continue;
       if (t.level !== 'GS' && t.level !== 'WTA1000') continue;
       entries.push({
         month: new Date(t.dateStart).getMonth() + 1,
@@ -810,7 +811,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
       .map(tid => {
         const t = tournaments.find(tour => tour.id === tid);
         const result = schedule.results.find(r => r.tournamentId === tid && r.startDate && new Date(r.startDate).getFullYear() === new Date().getFullYear());
-        const isFuture = t ? new Date(t.dateEnd) > new Date() : false;
+        const isFuture = t ? eventTiming(t).status !== 'completed' : false;
         return { tournament: t, result: isFuture ? null : result };
       })
       .filter(item => item.tournament != null) as { tournament: Tournament; result: ScheduleResult | null }[];
@@ -823,9 +824,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
         <div className="card-flat p-6 text-center md:p-12">
           <UserPlus size={48} className="mx-auto text-[var(--text-muted)] mb-4" />
           <h3 className="text-lg font-semibold mb-2">还没有关注任何球员</h3>
-          <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto mb-6">
-            关注你喜爱的 WTA 球员，追踪她们在全球巡回赛的参赛行程。
-          </p>
+
           <Link
             href="/players"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-medium"

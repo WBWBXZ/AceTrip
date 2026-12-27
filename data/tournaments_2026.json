@@ -24,7 +24,12 @@
       "venue": "RAC Arena / Ken Rosewall Arena",
       "timezone": "Australia/Sydney",
       "timezoneCn": "悉尼时间 UTC+10/+11",
-      "liveTennisId": 29900
+      "liveTennisId": 29900,
+      "winner": {
+        "name": "Poland",
+        "nameCn": "波兰队",
+        "countryCode": "POL"
+      }
     },
     {
       "id": "brisbane",
@@ -679,7 +684,12 @@
       "venue": "Sobeys Stadium",
       "timezone": "America/Toronto",
       "timezoneCn": "多伦多时间 UTC-5",
-      "liveTennisId": 30806
+      "liveTennisId": 30806,
+      "winner": {
+        "name": "Iga Swiatek",
+        "nameCn": "斯瓦泰克",
+        "countryCode": "POL"
+      }
     },
     {
       "id": "cincinnati-open",
@@ -794,7 +804,12 @@
       "venue": "Centro de Alto Rendimiento",
       "timezone": "America/Mexico_City",
       "timezoneCn": "墨西哥时间 UTC-6",
-      "liveTennisId": 32075
+      "liveTennisId": 32075,
+      "winner": {
+        "name": "Iva Jovic",
+        "nameCn": "约维奇",
+        "countryCode": "USA"
+      }
     },
     {
       "id": "singapore-open",
@@ -849,7 +864,12 @@
       "venue": "National Tennis Center",
       "timezone": "Asia/Shanghai",
       "timezoneCn": "北京时间 UTC+8",
-      "liveTennisId": 31020
+      "liveTennisId": 31020,
+      "winner": {
+        "name": "Qinwen Zheng",
+        "nameCn": "",
+        "countryCode": "CHN"
+      }
     },
     {
       "id": "wuhan-open",
@@ -874,7 +894,12 @@
       "timezone": "Asia/Shanghai",
       "prizeMoney": "$3,259,130",
       "timezoneCn": "北京时间 UTC+8",
-      "liveTennisId": 31075
+      "liveTennisId": 31075,
+      "winner": {
+        "name": "Maja Chwalinska",
+        "nameCn": "赫瓦林斯卡",
+        "countryCode": "POL"
+      }
     },
     {
       "id": "ningbo-open",
@@ -899,7 +924,12 @@
       "timezone": "Asia/Shanghai",
       "timezoneCn": "北京时间 UTC+8",
       "prizeMoney": "$1,149,075",
-      "liveTennisId": 32092
+      "liveTennisId": 32092,
+      "winner": {
+        "name": "Elena Rybakina",
+        "nameCn": "莱巴金娜",
+        "countryCode": "KAZ"
+      }
     },
     {
       "id": "toray-pan-pacific",
@@ -924,7 +954,12 @@
       "timezone": "Asia/Tokyo",
       "timezoneCn": "东京时间 UTC+9",
       "prizeMoney": "$1,149,075",
-      "liveTennisId": 31056
+      "liveTennisId": 31056,
+      "winner": {
+        "name": "Diana Shnaider",
+        "nameCn": "施耐德",
+        "countryCode": "RUS"
+      }
     },
     {
       "id": "wta-finals",
@@ -949,7 +984,12 @@
       "timezone": "America/Los_Angeles",
       "timezoneCn": "美西时间 UTC-8",
       "prizeMoney": "$15,250,000",
-      "liveTennisId": 30808
+      "liveTennisId": 30808,
+      "winner": {
+        "name": "Mirra Andreeva",
+        "nameCn": "安德烈耶娃",
+        "countryCode": "RUS"
+      }
     }
   ]
 }

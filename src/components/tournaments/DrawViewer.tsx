@@ -74,11 +74,8 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
     }
   }, [activePart, data]);
 
-  const miniDraw = useMemo<ParsedDrawData | null>(() => {
-    if (!parsedDraw || parsedDraw.rounds.length < 2) return null;
-    const roundCount = Math.min(3, parsedDraw.rounds.length);
-    return { rounds: parsedDraw.rounds.slice(-roundCount) };
-  }, [parsedDraw]);
+  const [round, setRound] = useState(-1);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     if (!fallbackRef.current || parsedDraw || !activePart) return;
@@ -93,7 +90,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
     });
   }, [activePart, data, parsedDraw]);
 
-  const handlePartClick = useCallback((part: string) => setActivePart(part), []);
+  const handlePartClick = useCallback((part: string) => { setRound(-1); setQuery(""); setActivePart(part); }, []);
 
   if (loading) {
     return (
@@ -146,21 +143,21 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
       )}
 
       {parsedDraw ? (
-        <div className="space-y-8">
-          {miniDraw && (
-            <section>
-              <div className="mb-3 flex items-end justify-between">
-                <div>
-                  <h3 className="font-noto-serif text-lg font-bold text-gray-900">最新进展</h3>
-                </div>
-              </div>
-              <BracketView data={miniDraw} />
-            </section>
-          )}
-          <section>
-            <h3 className="mb-3 font-noto-serif text-lg font-bold text-gray-900">完整签表</h3>
-            <BracketView data={parsedDraw} />
-          </section>
+        <div className="draw-board">
+          <input aria-label="查找球员" placeholder="查找球员" value={query} onChange={e=>setQuery(e.target.value)} />
+          <nav>{['完整签表', ...parsedDraw.rounds.map(r=>r.name)].map((name,i)=>
+            <button key={i} aria-pressed={round===i-1} onClick={()=>setRound(i-1)}>{name}</button>)}</nav>
+          {round === -1 && !query.trim() ? <BracketView data={parsedDraw} /> :
+            parsedDraw.rounds.map((r,i)=>{
+              if (round!==-1 && round!==i) return null;
+              const rows=r.matches.filter(m=>[m.player1,m.player2].some(p=>
+                [p.name,p.nameCn].join(' ').toLowerCase().includes(query.trim().toLowerCase())));
+              if(!rows.length) return null;
+              return <section key={i}><h3>{r.name}</h3>{rows.map(m=><div key={m.id}>
+                {[m.player1,m.player2].map((p,n)=><span key={n} className={m.winner===n+1?'font-bold':''}>{p.nameCn||p.name}</span>)}
+                <small>{m.score||m.time}</small></div>)}</section>
+            })}
+          <p className="no-match">没有匹配的对阵</p>
         </div>
       ) : (
         <div

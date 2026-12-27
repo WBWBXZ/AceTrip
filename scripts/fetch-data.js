@@ -76,7 +76,9 @@ async function updateRankings() {
 async function updateTournamentWinners() {
   console.log('🏆 正在更新赛事冠军...');
   
-  const tournamentsPath = path.join(DATA_DIR, 'tournaments_2026.json');
+  const season = new Date().getUTCFullYear();
+  const tournamentsPath = path.join(DATA_DIR, 'tournaments_' + season + '.json');
+  if (!fs.existsSync(tournamentsPath)) return;
   const tournamentsData = JSON.parse(fs.readFileSync(tournamentsPath, 'utf-8'));
   
   const playersPath = path.join(DATA_DIR, 'players_final.json');
@@ -91,20 +93,25 @@ async function updateTournamentWinners() {
   try {
     const year = new Date().getFullYear();
     const today = new Date().toISOString().split('T')[0];
-    const wtaData = await fetchJSON(
-      `https://api.wtatennis.com/tennis/tournaments/?page=0&pageSize=200&excludeLevels=ITF&from=${year}-01-01&to=${today}&updates=true`
-    );
-    
+    const wtaData = { content: [] };
+    for (let page = 0; page < 10; page++) {
+      const batch = await fetchJSON(
+        `https://api.wtatennis.com/tennis/tournaments/?page=${page}&pageSize=100&excludeLevels=ITF&from=${season}-01-01&to=${today}&updates=true`
+      );
+      wtaData.content.push(...batch.content);
+      if (batch.content.length < 100 || wtaData.content.length >= batch.pageInfo.numEntries) break;
+    }
     // WTA 赛事名 → 冠军映射
     const winnerMap = {};
     for (const t of wtaData.content) {
       const level = t.level || '';
-      if (['Grand Slam', 'WTA 1000', 'WTA 500'].includes(level)) {
+      if (t.tournamentGroup) {
         const winners = t.winners || [];
         if (winners.length > 0) {
-          const singles = winners[0].singles;
+          const singles = winners.find(w => w.singles?.player)?.singles;
           if (singles && singles.player) {
-            winnerMap[t.tournamentGroup.name.trim().toUpperCase()] = {
+            if (Number(t.year) !== season) continue;
+            winnerMap[t.tournamentGroup.id] = winnerMap[t.tournamentGroup.name.trim().toUpperCase()] = {
               name: singles.player.fullName,
               countryCode: singles.player.countryCode,
             };
@@ -133,9 +140,10 @@ async function updateTournamentWinners() {
     
     let updated = 0;
     for (const t of tournamentsData.tournaments) {
-      const wtaName = (idToWta[t.id] || '').toUpperCase();
-      if (wtaName && winnerMap[wtaName]) {
-        const w = winnerMap[wtaName];
+      if (!t.dateStart.startsWith(String(season))) continue;
+      const wtaName = (idToWta[t.id.replace(/-2027$/, '')] || '').toUpperCase();
+      const w = t.wtaId ? winnerMap[t.wtaId] : winnerMap[wtaName];
+      if (w) {
         const cn = cnMap[w.name.toLowerCase()] || '';
         t.winner = {
           name: w.name,
@@ -146,6 +154,8 @@ async function updateTournamentWinners() {
       }
     }
     
+    const missing = tournamentsData.tournaments.filter(t => t.dateEnd < today && !t.winner);
+    if (missing.length) console.warn('::warning::缺少冠军 ' + missing.map(t => t.id).join(', '));
     fs.writeFileSync(tournamentsPath, JSON.stringify(tournamentsData, null, 2));
     console.log(`  ✅ 更新了 ${updated} 个赛事的冠军`);
   } catch (e) {
@@ -174,7 +184,7 @@ async function updatePlayerSchedules() {
     'MIAMI': 'miami-open', 'CHARLESTON': 'charleston', 'LINZ': 'linz',
     'STUTTGART': 'stuttgart', 'MADRID': 'madrid-open', 'ROME': 'rome',
     'STRASBOURG': 'strasbourg', 'ROLAND GARROS': 'roland-garros',
-    "QUEEN'S CLUB": 'queens', 'EASTBOURNE': 'queens', 'BERLIN': 'berlin',
+    "QUEEN'S CLUB": 'queens',  'BERLIN': 'berlin',
     'BAD HOMBURG': 'bad-homburg', 'WIMBLEDON': 'wimbledon',
     'WASHINGTON': 'washington-dc', 'TORONTO': 'national-bank-open',
     'CINCINNATI': 'cincinnati-open', 'MONTERREY': 'monterrey',
@@ -183,7 +193,7 @@ async function updatePlayerSchedules() {
     'BEIJING': 'china-open', 'WUHAN': 'wuhan-open',
     'NINGBO': 'ningbo-open', 'TOKYO': 'toray-pan-pacific',
     'WTA FINALS': 'wta-finals', 'UNITED CUP': 'united-cup',
-    'AUCKLAND': 'adelaide', // Auckland → closest match
+    'MONTREAL': 'national-bank-open',
   };
   
   // 只更新有 wtaId 的球员
@@ -221,8 +231,9 @@ async function updatePlayerSchedules() {
       for (const m of matches) {
         const name = (m.TournamentName || '').trim();
         if (!name) continue;
-        if (!tournamentMap[name]) {
-          tournamentMap[name] = {
+        const edition = name + String(m.StartDate).slice(0,4);
+        if (!tournamentMap[edition]) {
+          tournamentMap[edition] = {
             name: name,
             startDate: m.StartDate || '',
             bestRound: '',
@@ -234,7 +245,7 @@ async function updatePlayerSchedules() {
             level: m.TournamentLevel || '',
           };
         }
-        const t = tournamentMap[name];
+        const t = tournamentMap[edition];
         const round = m.round_name || '';
         const roundOrder = ROUND_ORDER[round] || 0;
         if (roundOrder > t.bestRoundOrder) {
@@ -264,9 +275,10 @@ async function updatePlayerSchedules() {
             }
           }
         }
+        if (tid && t.startDate.startsWith('2027')) tid += '-2027';
         if (tid) tournamentIds.push(tid);
         // 获取积分：取该赛事所有比赛中 points_1 的值（每场都一样）
-        const tournamentMatches = matches.filter(m => (m.TournamentName || '').trim() === t.name);
+        const tournamentMatches = matches.filter(m => (m.TournamentName || '').trim() === t.name && String(m.StartDate).slice(0,4) === t.startDate.slice(0,4));
         let pts = 0;
         for (const m of tournamentMatches) {
           if (m.points_1 && m.points_1 > pts) pts = m.points_1;

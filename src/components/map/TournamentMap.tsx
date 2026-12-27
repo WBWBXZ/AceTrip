@@ -31,10 +31,10 @@ export function TournamentMap({
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [unavailable, setUnavailable] = useState(false);
+  const [unavailable, setUnavailable] = useState(!MAPBOX_TOKEN);
 
   useEffect(() => {
-    if (!mapContainer.current || mapRef.current) return;
+    if (unavailable || !mapContainer.current || mapRef.current) return;
 
     let map: mapboxgl.Map | undefined;
     try {
@@ -69,7 +69,9 @@ export function TournamentMap({
     }
     const m = map;
 
+    const timeout = window.setTimeout(() => setUnavailable(true), 9000);
     m.on('load', () => {
+      window.clearTimeout(timeout);
       setLoaded(true);
 
       // 隐藏 Taiwan 文字 + CN worldview
@@ -134,29 +136,35 @@ export function TournamentMap({
     });
 
     mapRef.current = m;
-    return () => { m.remove(); mapRef.current = null; };
-  }, [tournaments, selectedId, interactive]);
+    return () => { window.clearTimeout(timeout); m.remove(); mapRef.current = null; };
+  }, [tournaments, selectedId, interactive, unavailable]);
 
   if (unavailable) {
     const selected = tournaments.find(t => t.id === selectedId);
     const locations = selected ? [selected] : tournaments;
-    return (
-      <div className="rounded-2xl border border-gray-200 p-4 text-sm" role="status">
-        <p>当前浏览器无法显示互动地图。你仍可查看赛事位置：</p>
-        <ul className="mt-3 max-h-48 space-y-2 overflow-auto">
-          {locations.map(t => {
-            const { lat, lng } = t.coordinates;
-            return (
-              <li key={t.id}>
-                <a className="underline underline-offset-2" href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=14/${lat}/${lng}`} target="_blank" rel="noopener noreferrer">
-                  {t.nameCn || t.name} · {t.cityCn || t.city}（打开地图）
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    );
+    const places = locations.flatMap(t => t.id.startsWith('united-cup') ? [
+      {city:'珀斯', venue:'RAC Arena', lat:-31.95, lng:115.86},
+      {city:'悉尼', venue:'Ken Rosewall Arena', lat:-33.87, lng:151.21}
+    ] : [{city:t.cityCn || t.city, venue:t.venue, ...t.coordinates}]);
+    const center = places.reduce((sum,p) => sum + p.lng, 0) / Math.max(1,places.length);
+    const latitude = places.reduce((sum,p) => sum + p.lat, 0) / Math.max(1,places.length);
+    const x = Math.min(520, Math.max(0, 260 + 2*center));
+    const y = Math.min(210, Math.max(0, 133 - 2*latitude));
+    const url = (p: typeof places[number]) => 'https://maps.apple.com/?q=' + encodeURIComponent(p.venue + ' ' + p.city);
+    return <div className="location-sheet">
+      <svg viewBox={selected ? [x,y,200,94].join(' ') : '0 0 720 304'} aria-label="举办城市位置">
+        <image href="/atlas.svg" width="720" height="304" />
+        {places.map(p => <a key={p.city+p.venue} href={url(p)} target="_blank" rel="noopener noreferrer">
+          <g transform={`translate(${360+2*p.lng} ${180-2*p.lat})`}>
+            <circle r={selected ? 2.3 : 4} fill="#ae492c" stroke="#fff9eb"/>
+            {selected && <text textAnchor="middle" y="-5" fontSize="5" fill="#203e30" stroke="#faf6eb" strokeWidth="1.4" paintOrder="stroke">{p.city}</text>}
+          </g>
+        </a>)}
+      </svg>
+      <div>{places.map(p => <a key={p.city+p.venue} href={url(p)} target="_blank" rel="noopener noreferrer">
+        <strong>{p.city} ↗</strong>{p.venue}
+      </a>)}</div>
+    </div>;
   }
 
   return (

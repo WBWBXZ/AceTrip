@@ -7,7 +7,7 @@ import { TournamentMap } from '@/components/map/TournamentMap';
 import { DrawViewer } from '@/components/tournaments/DrawViewer';
 import { WeatherWidget } from '@/components/tournaments/WeatherWidget';
 import { ExchangeRateWidget } from '@/components/tournaments/ExchangeRateWidget';
-import { Heart, MapPin } from 'lucide-react';
+import { CalendarPlus, Heart, MapPin } from 'lucide-react';
 
 interface Props {
   tournament: Tournament;
@@ -24,7 +24,7 @@ export function TournamentDetailClient({ tournament }: Props) {
   return (
     <div className="container-tight pb-12">
       {/* Bucket List Button */}
-      <div className="mb-8">
+      <div className="mb-8 flex flex-wrap gap-2">
         <button
           onClick={() => inBucket ? removeFromBucketList(tournament.id) : addToBucketList(tournament.id)}
           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
@@ -36,8 +36,13 @@ export function TournamentDetailClient({ tournament }: Props) {
           <Heart size={16} fill={inBucket ? 'currentColor' : 'none'} />
           {inBucket ? '已加入心愿单' : '加入心愿单'}
         </button>
+        <a href={'/api/calendar?id=' + encodeURIComponent(tournament.id)}
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--tennis-green-dark)] px-5 py-3 text-sm font-medium text-white">
+          <CalendarPlus size={16} /> 导出日历
+        </a>
       </div>
 
+      {tournament.liveTennisId && <section id="draw"><DrawViewer liveTennisId={tournament.liveTennisId} year={Number(tournament.dateStart.slice(0,4))} /></section>}
       {/* Map */}
       <div className="mb-8">
         <h2 className="text-xl font-bold tracking-tight mb-4 flex items-center gap-2">
@@ -50,10 +55,7 @@ export function TournamentDetailClient({ tournament }: Props) {
         />
       </div>
 
-      {/* Draw / 签表 */}
-      {tournament.liveTennisId && (
-        <DrawViewer liveTennisId={tournament.liveTennisId} />
-      )}
+
 
       {/* Travel Guide */}
       <div className="mb-8">
@@ -71,30 +73,13 @@ export function TournamentDetailClient({ tournament }: Props) {
             <ExchangeRateWidget country={tournament.country} />
             <GuideCard
               emoji="🕐"
-              title="当地时差"
+              title="当地时区"
               desc={tournament.timezoneCn || tournament.timezone}
             />
           </div>
         </div>
 
-        {/* Row 2: Travel info cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <GuideCard
-            emoji="✈️"
-            title="如何到达"
-            desc={`飞往${tournament.cityCn || tournament.city}，场馆 ${tournament.venue}`}
-          />
-          <GuideCard
-            emoji="🎫"
-            title="购票信息"
-            desc={`请访问 ${tournament.nameCn || tournament.name} 官网了解购票详情`}
-          />
-          <GuideCard
-            emoji="🏨"
-            title="住宿推荐"
-            desc={`建议在 ${tournament.venue} 附近预订酒店`}
-          />
-        </div>
+
       </div>
     </div>
   );

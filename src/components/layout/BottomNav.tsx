@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { href: '/tournaments', label: '赛事', icon: Trophy },
   { href: '/players', label: '球员', icon: Users },
   { href: '/follow', label: '关注', icon: MapPin },
-  { href: '/bucket-list', label: '心愿', icon: Heart },
+  { href: '/bucket-list', label: '心愿单', icon: Heart },
 ];
 
 export function BottomNav() {
@@ -31,7 +31,7 @@ export function BottomNav() {
               }`}
             >
               <Icon size={20} strokeWidth={active ? 2.5 : 1.8} />
-              <span className="text-[10px] font-medium">{label}</span>
+              <span className="text-[11px] font-medium">{label}</span>
             </Link>
           );
         })}

@@ -139,9 +139,7 @@ export function H2HClient({ initialPlayers, availablePlayers }: Props) {
             onSelect={player => selectPlayer(1, player)}
           />
         </div>
-        <p className="mt-4 text-center text-xs text-[var(--text-muted)]">
-          选择两位球员后将自动查询历史交手记录
-        </p>
+
       </section>
 
       {loading && <LoadingState />}
@@ -159,12 +157,7 @@ export function H2HClient({ initialPlayers, availablePlayers }: Props) {
         </div>
       )}
 
-      {!loading && !result && !error && (
-        <div className="mt-8 rounded-3xl border border-dashed border-[var(--tennis-green)]/20 bg-[var(--tennis-green)]/[0.025] px-6 py-14 text-center">
-          <Swords className="mx-auto text-[var(--tennis-green)]/35" size={34} strokeWidth={1.4} />
-          <p className="mt-3 text-sm text-[var(--text-muted)]">从上方搜索并选择两位球员，开始对比</p>
-        </div>
-      )}
+
     </div>
   );
 }
@@ -330,7 +323,7 @@ function MatchTable({ result }: { result: H2HResult }) {
                 const firstPlayerWon = match.winnerId === result.players[0].id;
                 return (
                   <tr key={`${match.year}-${match.tournament}-${index}`} className={`border-t border-black/[0.05] ${firstPlayerWon ? 'bg-emerald-50/45' : 'bg-sky-50/45'}`}>
-                    <td className={`border-l-2 px-4 py-3 font-semibold ${firstPlayerWon ? 'border-emerald-400' : 'border-sky-400'}`}>{match.year}</td>
+                    <td className="px-4 py-3 font-semibold">{match.year}</td>
                     <td className="px-4 py-3 font-medium text-[var(--text-primary)]">{match.tournament}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-[var(--tennis-green)]">{match.level}</td>
                     <td className="px-4 py-3 text-[var(--text-secondary)]">{match.surface}</td>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { Tournament, BucketListItem } from '@/types';
 import { useAppStore } from '@/lib/store';
 import { useAuth } from '@/lib/auth-context';
-import { formatDateRange, getCountryFlag, LEVEL_LABELS } from '@/lib/data';
+import { eventTiming, formatDateRange, getCountryFlag, LEVEL_LABELS } from '@/lib/data';
 import {
   Heart, Check, Trash2, MapPin, Calendar, Plane, Globe, Trophy,
   Star, ChevronDown, ChevronUp, BookOpen, BarChart2, Route,
@@ -57,10 +57,7 @@ function getDaysUntil(dateStr: string): number {
 }
 
 function getStatus(t: Tournament): 'upcoming' | 'ongoing' | 'completed' {
-  const now = new Date();
-  if (now < new Date(t.dateStart)) return 'upcoming';
-  if (now <= new Date(t.dateEnd)) return 'ongoing';
-  return 'completed';
+  return eventTiming(t).status;
 }
 
 function getSeasonHint(month: number): { label: string; icon: React.ReactNode; color: string } {
@@ -419,7 +416,7 @@ function BucketCard({
               </span>
               <span className="flex items-center gap-1">
                 <Calendar size={11} />
-                {formatDateRange(tournament.dateStart, tournament.dateEnd)}
+                {tournament.dateStart.slice(0,4)} · {formatDateRange(tournament.dateStart, tournament.dateEnd)}
               </span>
             </div>
 
@@ -696,9 +693,7 @@ function RouteTimeline({ routes }: { routes: RouteNode[][] }) {
         <Route size={18} style={{ color: '#2D6A4F' }} />
         <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-serif)" }}>旅程规划</h2>
       </div>
-      <p className="text-sm text-[var(--text-muted)] tracking-wide mb-4 ml-[26px]" style={{ fontFamily: "var(--font-serif)" }}>
-        顺路的比赛，不如一起看
-      </p>
+
 
       <div className="space-y-4">
         {routes.map((route, ri) => {
@@ -1126,15 +1121,13 @@ export function BucketListClient({ tournaments }: Props) {
         <div className="card-flat p-12 text-center">
           <Heart size={48} className="mx-auto text-[var(--text-muted)] mb-4" />
           <h3 className="text-lg font-semibold mb-2">心愿单还是空的</h3>
-          <p className="text-sm text-[var(--text-secondary)] max-w-sm mx-auto mb-6">
-            浏览赛事，把你想去的赛事加入心愿单，开始规划你的网球旅行。
-          </p>
+
           <Link
             href="/tournaments"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-white text-sm font-medium"
             style={{ background: '#2D6A4F' }}
           >
-            探索赛事
+            查看赛历
           </Link>
         </div>
       </div>
@@ -1200,7 +1193,7 @@ export function BucketListClient({ tournaments }: Props) {
       {/* ─── Section B: 心愿赛事列表 ─── */}
       {pendingItems.length > 0 && (
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>🎯 想去</h2>
+          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>想去</h2>
           <div className="space-y-3">
             {pendingItems.map((b) => (
               <BucketCard
@@ -1220,7 +1213,7 @@ export function BucketListClient({ tournaments }: Props) {
 
       {completedItems.length > 0 && (
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>✅ 去过了</h2>
+          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>去过</h2>
           <div className="space-y-3">
             {completedItems.map((b) => (
               <BucketCard

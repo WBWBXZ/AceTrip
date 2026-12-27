@@ -140,33 +140,13 @@ export default function ZinePage() {
         />
       )}
 
-      <div className="min-h-screen bg-white pb-24">
-        {/* ── Hero ──────────────────────────────────────────────── */}
-        <div className="relative overflow-hidden"
-          style={{ background: 'linear-gradient(135deg, #2D6A4F 0%, #1a472a 100%)' }}>
-          <div className="absolute inset-0 opacity-10"
-            style={{ backgroundImage: 'radial-gradient(circle at 20% 80%, #fff 0%, transparent 50%), radial-gradient(circle at 80% 20%, #ffd700 0%, transparent 50%)' }} />
-          <div className="relative container-tight pt-10 pb-8">
-            <div className="flex items-end justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <BookOpen size={20} className="text-white/70" />
-                  <span className="text-white/70 text-sm font-medium tracking-wider uppercase">Zine</span>
-                </div>
-                <h1 className="font-serif text-4xl font-bold text-white mb-1 tracking-tight">手账</h1>
-                <p className="text-white/70 text-sm font-serif italic">创作属于你的网球杂志</p>
-              </div>
-              <button
-                onClick={() => openNewEditor()}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-white text-[#2D6A4F] font-semibold text-sm hover:bg-white/90 shadow-lg transition-all hover:scale-105 active:scale-100"
-              >
-                <Plus size={16} strokeWidth={2.5} />
-                新建
-              </button>
-            </div>
-          </div>
+      <div className="min-h-screen pb-24">
+        <div className="container-tight page-heading flex items-center justify-between">
+          <h1>手账</h1>
+          <button onClick={() => openNewEditor()} className="flex items-center gap-2 rounded-full bg-[var(--tennis-green-dark)] px-5 py-3 text-sm text-white">
+            <Plus size={16}/> 新建手账
+          </button>
         </div>
-
         <div className="container-tight py-8 space-y-10">
           {/* ── Templates ───────────────────────────────────────── */}
           <section>
@@ -225,7 +205,7 @@ export default function ZinePage() {
                 </div>
                 <div className="text-center">
                   <p className="text-[#555] font-medium text-sm">还没有手账</p>
-                  <p className="text-[#aaa] text-xs mt-1">点击上方模板或按 "新建" 开始创作</p>
+
                 </div>
               </div>
             ) : (

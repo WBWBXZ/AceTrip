@@ -81,7 +81,7 @@ export function FollowDialogs({ state, confirmFollow, confirmUnfollow, dismiss }
                   <Heart size={28} className="text-rose-500" />
                 </div>
                 <h3 className="font-noto-serif text-lg font-bold text-gray-900 mb-2">关注 {state.targetName}</h3>
-                <p className="text-sm text-gray-500 mb-6">将追踪她的赛季征程和比赛动态</p>
+
                 <div className="flex gap-3">
                   <button onClick={dismiss} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-500 hover:bg-gray-50 transition-colors">取消</button>
                   <button onClick={confirmFollow} className="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-medium hover:bg-rose-600 transition-colors">❤️ 关注</button>

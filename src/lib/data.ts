@@ -1,3 +1,4 @@
+import nextSeason from '../../data/tournaments_2027.json';
 // ============================================================
 // Data access layer — loads static JSON, provides helpers
 // ============================================================
@@ -98,10 +99,10 @@ const playerResults = playerResultsRaw as Record<string, { tournaments?: PlayerR
 export function getPlayerSeasonSummary(player: Player): string {
   const wtaId = player.wtaId?.toString();
   const tournaments = wtaId ? playerResults[wtaId]?.tournaments ?? [] : [];
-  if (!tournaments.length) return '本赛季赛果持续更新中';
+  if (!tournaments.length) return '暂无历史赛果';
 
   const titles = tournaments.filter(tournament => tournament.isChampion).length;
-  return `本赛季已收录 ${tournaments.length} 站赛事，${titles} 个冠军`;
+  return `2026 赛季已收录 ${tournaments.length} 站赛事，${titles} 个冠军`;
 }
 
 export function getPlayersByCountry(country: string): Player[] {
@@ -120,7 +121,8 @@ export function searchPlayers(query: string): Player[] {
 
 // ---- Tournaments -------------------------------------------
 
-const allTournaments: Tournament[] = (tournamentsRaw as { tournaments: Tournament[] }).tournaments;
+export const latestSeason = nextSeason.season;
+const allTournaments = [...tournamentsRaw.tournaments, ...nextSeason.tournaments] as Tournament[];
 
 export function getAllTournaments(): Tournament[] {
   return allTournaments;
@@ -134,25 +136,19 @@ export function getTournamentsByLevel(level: TournamentLevel): Tournament[] {
   return allTournaments.filter(t => t.level === level);
 }
 
+export function eventTiming(t: Tournament, now = new Date()) {
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: t.timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(now);
+  const status: TournamentWithStatus['status'] =
+    today < t.dateStart ? 'upcoming' : today > t.dateEnd ? 'completed' : 'ongoing';
+  return { status, daysUntil: status === 'upcoming'
+    ? (Date.parse(t.dateStart) - Date.parse(today)) / 86400000 : null };
+}
+
 export function getTournamentsWithStatus(): TournamentWithStatus[] {
   const now = new Date();
-  return allTournaments.map(t => {
-    const start = new Date(t.dateStart);
-    const end = new Date(t.dateEnd);
-    let status: 'upcoming' | 'ongoing' | 'completed';
-    let daysUntil: number | null = null;
-
-    if (now < start) {
-      status = 'upcoming';
-      daysUntil = Math.ceil((start.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-    } else if (now > end) {
-      status = 'completed';
-    } else {
-      status = 'ongoing';
-    }
-
-    return { ...t, status, daysUntil };
-  });
+  return allTournaments.map(t => ({ ...t, ...eventTiming(t, now) }));
 }
 
 export function getUpcomingTournaments(): TournamentWithStatus[] {
@@ -169,7 +165,7 @@ export function getOngoingTournaments(): TournamentWithStatus[] {
 
 export function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString('en-US', {
-    month: 'short',
+    timeZone: 'UTC', month: 'short',
     day: 'numeric',
   });
 }
@@ -177,12 +173,12 @@ export function formatDate(dateStr: string): string {
 export function formatDateRange(start: string, end: string): string {
   const s = new Date(start);
   const e = new Date(end);
-  const sMonth = s.toLocaleDateString('en-US', { month: 'short' });
-  const eMonth = e.toLocaleDateString('en-US', { month: 'short' });
+  const sMonth = s.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' });
+  const eMonth = e.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' });
   if (sMonth === eMonth) {
-    return `${sMonth} ${s.getDate()} – ${e.getDate()}`;
+    return `${sMonth} ${s.getUTCDate()} – ${e.getUTCDate()}`;
   }
-  return `${sMonth} ${s.getDate()} – ${eMonth} ${e.getDate()}`;
+  return `${sMonth} ${s.getUTCDate()} – ${eMonth} ${e.getUTCDate()}`;
 }
 
 export const LEVEL_LABELS: Record<string, string> = {

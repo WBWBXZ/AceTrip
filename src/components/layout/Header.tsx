@@ -1,5 +1,6 @@
 'use client';
 
+import { authConfigured } from '@/lib/supabase';
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -25,26 +26,21 @@ export function Header() {
       <div className="container-tight flex h-14 items-center justify-between md:h-16">
         {/* Logo */}
         <Link href="/" className="flex min-h-11 min-w-11 items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-               style={{ background: 'var(--tennis-green)' }}>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="10" cy="10" r="8" stroke="white" strokeWidth="1.5" fill="none"/>
-              <path d="M2.5 7.5 C5 5, 8 4, 10 10 C12 16, 15 15, 17.5 12.5" stroke="white" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-              <path d="M2.5 12.5 C5 15, 8 16, 10 10 C12 4, 15 5, 17.5 7.5" stroke="white" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <span className="hidden sm:block text-[15px] font-semibold tracking-tight">
-            AceTrip
-          </span>
+          <span className="ace-logo">Ace Trip</span>
+          <svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true">
+            <path d="M1 23l11-6M6 25l8-5M4 18l6-3" stroke="#65734c"/>
+            <circle cx="21" cy="10" r="9" fill="#d6d858" stroke="#727b38"/>
+            <path d="M12 10Q21 10 20 1M22 19Q21 10 30 10" fill="none" stroke="#fffbe6" strokeWidth="2"/>
+          </svg>
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+          {NAV_ITEMS.map(({ href, label }) => {
             const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
             return (
               <Link
-                key={href}
+                key={href} aria-current={active ? 'page' : undefined}
                 href={href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
                   active
@@ -52,7 +48,7 @@ export function Header() {
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-black/4'
                 }`}
               >
-                <Icon size={16} strokeWidth={active ? 2.5 : 2} />
+
                 {label}
               </Link>
             );
@@ -81,7 +77,7 @@ export function Header() {
               style={{ color: 'var(--tennis-green)' }}
             >
               <User size={15} />
-              <span className="hidden sm:block">登录</span>
+              <span className="text-sm">{authConfigured ? '登录' : '游客'}</span>
             </Link>
           )}
         </div>

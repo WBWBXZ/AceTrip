@@ -83,12 +83,27 @@ jobs:
         env:
           NEWS_CHANGED: ${{ steps.changes.outputs.news_changed }}
         run: |
-          response=$(curl --fail --silent --show-error --retry 5 --retry-delay 10 --max-time 30 https://acetrip.vercel.app/api/news)
+          response=$(curl --fail --silent --show-error --retry 5 --retry-delay 10 --max-time 30 https://www.acetrip.cn/api/news)
           if [ "$NEWS_CHANGED" = "true" ]; then
             expected=$(node -p "require('./data/wta_news.json').updatedAt")
             actual=$(node -e "const input=JSON.parse(process.argv[1]); process.stdout.write(input.updatedAt || '')" "$response")
             test "$actual" = "$expected" || { echo "Production data is stale: expected $expected, got $actual"; exit 1; }
           fi
+
+      - name: Verify champions on official domain
+        run: |
+          year=$(date -u +%Y)
+          curl -fsS --retry 3 "https://www.acetrip.cn/api/calendar?season=$year" -o "$RUNNER_TEMP/calendar.json"
+          node - "$year" "$RUNNER_TEMP/calendar.json" <<'JS'
+          const [, , year, file] = process.argv;
+          const local = require('./data/tournaments_' + year + '.json').tournaments;
+          const live = require(file).tournaments;
+          for (const t of local) {
+            const row = live.find(x => x.id === t.id);
+            if (!row || row.winner?.name !== t.winner?.name) throw Error('Production mismatch: '+t.id);
+            if (!t.winner && Date.now() - Date.parse(t.dateEnd) > 172800000) throw Error('Missing winner: '+t.id);
+          }
+          JS
 
       - name: Publish update status
         if: always()

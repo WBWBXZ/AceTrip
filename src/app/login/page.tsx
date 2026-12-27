@@ -1,5 +1,6 @@
 'use client';
 
+import { authConfigured } from '@/lib/supabase';
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { useRouter } from 'next/navigation';
@@ -14,6 +15,15 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
+
+  if (!authConfigured) return (
+    <section className="container-tight page-heading">
+      <h1>游客模式</h1>
+      <p className="my-5">当前预览未连接账号服务，暂时无法登录或同步收藏。</p>
+      {process.env.NODE_ENV === 'development' && <p className="mb-5">关注和心愿单只保留在当前标签页。</p>}
+      <a className="underline underline-offset-4" href="/tournaments">浏览赛事 →</a>
+    </section>
+  );
 
   // 已登录，跳转首页
   if (user) {
@@ -82,7 +92,7 @@ export default function LoginPage() {
             AceTrip
           </h1>
           <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-            {isRegister ? '创建账号，开始你的网球之旅' : '登录你的账号'}
+            {isRegister ? '注册账号' : '登录'}
           </p>
         </div>
 

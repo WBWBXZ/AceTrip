@@ -26,7 +26,7 @@ export function SeasonTimeline({ tournaments }: Props) {
   // Group by month
   const byMonth = new Map<number, TournamentWithStatus[]>();
   tournaments.forEach(t => {
-    const month = new Date(t.dateStart).getMonth();
+    const month = new Date(t.dateStart).getUTCMonth();
     if (!byMonth.has(month)) byMonth.set(month, []);
     byMonth.get(month)!.push(t);
   });

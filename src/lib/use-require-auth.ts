@@ -1,5 +1,6 @@
 'use client';
 
+import { authConfigured } from '@/lib/supabase';
 import { useAuth } from '@/lib/auth-context';
 import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
@@ -14,7 +15,7 @@ export function useRequireAuth() {
 
   const requireAuth = useCallback(
     (action: () => void) => {
-      if (!user) {
+      if (!user && (authConfigured || process.env.NODE_ENV !== 'development')) {
         router.push('/login');
         return;
       }

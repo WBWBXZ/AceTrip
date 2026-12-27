@@ -70,9 +70,7 @@ export default function FeedbackButton() {
               </div>
             ) : (
               <>
-                <p className="text-xs mb-3" style={{ color: 'var(--text-secondary)' }}>
-                  有任何建议、bug 反馈或想说的话，都可以写在这里
-                </p>
+
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}

@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { supabase } from '@/lib/supabase';
+import { authConfigured, supabase } from '@/lib/supabase';
 import { useAppStore } from '@/lib/store';
 import type { User } from '@supabase/supabase-js';
 
@@ -26,6 +26,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!authConfigured) {
+      setLoading(false);
+      if (process.env.NODE_ENV !== 'development') return;
+      const key = 'acetrip-preview';
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+        if (Array.isArray(saved?.bucketList) && Array.isArray(saved?.followedPlayers)) {
+          useAppStore.setState({ bucketList: saved.bucketList, followedPlayers: saved.followedPlayers });
+        }
+      } catch { /* Storage may be disabled in private browsing. */ }
+      return useAppStore.subscribe(({ bucketList, followedPlayers }) => {
+        try { sessionStorage.setItem(key, JSON.stringify({ bucketList, followedPlayers })); }
+        catch { /* Keep the in-memory preview usable. */ }
+      });
+    }
     // 获取当前会话
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -51,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signUp = async (phone: string, password: string) => {
+    if (!authConfigured) return { error: "当前预览未连接账号服务，请使用游客模式浏览" };
     // 用手机号作为 email 格式：13800138000 -> 13800138000@acetrip.app
     const email = `${phone}@acetrip.app`;
     const { error } = await supabase.auth.signUp({ email, password });
@@ -64,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signIn = async (phone: string, password: string) => {
+    if (!authConfigured) return { error: "当前预览未连接账号服务，请使用游客模式浏览" };
     const email = `${phone}@acetrip.app`;
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) {

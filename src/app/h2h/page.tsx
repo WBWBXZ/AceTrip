@@ -37,19 +37,8 @@ export default async function H2HPage({ searchParams }: Props) {
 
   return (
     <main className="animate-fade-in pb-12 md:pb-16">
-      <section className="border-b border-[var(--tennis-green-dark)]/[0.06] bg-gradient-to-br from-[#edf7ef] via-white to-[var(--warm-cream)]/55">
-        <div className="container-tight py-10 md:py-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--tennis-green)]">Head to Head</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--tennis-green-dark)] md:text-5xl" style={{ fontFamily: 'var(--font-serif)' }}>
-            球员交手记录
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            选择两位 WTA 球员，查看她们的历史对战、胜率与每场比分。
-          </p>
-        </div>
-      </section>
-
-      <div className="container-tight pt-8 md:pt-10">
+      <div className="container-tight page-heading"><h1>交手记录</h1></div>
+      <div className="container-tight pt-1">
         <H2HClient initialPlayers={[resolvePlayer(p1), resolvePlayer(p2)]} availablePlayers={availablePlayers} />
       </div>
     </main>

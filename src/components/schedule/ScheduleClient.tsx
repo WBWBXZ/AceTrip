@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarDays, ChevronDown, Clock3, MapPin, Trophy } from 'lucide-react';
+import { ChevronDown, Clock3, MapPin, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { formatScore, scoreGames } from '@/lib/scoreFormat';
 
@@ -257,21 +257,9 @@ export default function ScheduleClient() {
   }
 
   return (
-    <div className="container-tight py-8 sm:py-12">
-      <section className="relative overflow-hidden rounded-3xl bg-[var(--tennis-green-dark)] px-5 py-7 text-white shadow-xl shadow-[var(--tennis-green-dark)]/10 sm:px-8 sm:py-10">
-        <div className="absolute -right-12 -top-16 h-48 w-48 rounded-full border border-white/10" />
-        <div className="absolute -right-2 top-12 h-28 w-28 rounded-full border border-white/10" />
-        <div className="relative">
-          <div className="mb-3 flex items-center gap-2 text-xs font-medium text-white/60">
-            <CalendarDays size={15} />
-            WTA DAILY SCHEDULE
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl" style={{ fontFamily: 'var(--font-serif)' }}>赛程赛果</h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/65">查看昨日赛果、今日赛程与明日预告，轻松追踪每一场 WTA 比赛。</p>
-        </div>
-      </section>
-
-      <nav className="sticky top-2 z-20 mt-5 rounded-2xl border border-black/[0.06] bg-[var(--warm-cream)]/90 p-1.5 shadow-sm backdrop-blur-xl" aria-label="日期筛选">
+    <div className="container-tight page-heading">
+      <h1>赛程赛果</h1>
+      <nav className="sticky top-14 md:top-16 z-20 mt-5 rounded-2xl border border-black/[0.06] bg-[var(--warm-cream)]/90 p-1.5 shadow-sm backdrop-blur-xl" aria-label="日期筛选">
         <div className="grid grid-cols-3 gap-1">
           {TABS.map(tab => (
             <button
@@ -304,7 +292,7 @@ export default function ScheduleClient() {
         <div className="rounded-3xl border border-dashed border-[var(--tennis-green)]/20 bg-white/60 px-5 py-16 text-center">
           <Trophy className="mx-auto text-[var(--tennis-green)]/35" size={36} strokeWidth={1.5} />
           <p className="mt-4 font-medium text-[var(--tennis-green-dark)]">这一天暂无 WTA 比赛</p>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">稍后再来看看，新的赛程可能正在路上。</p>
+
         </div>
       ) : (
         <div className="space-y-6">

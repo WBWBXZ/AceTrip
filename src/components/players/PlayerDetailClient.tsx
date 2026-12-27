@@ -1,5 +1,6 @@
 'use client';
 
+import { Portrait } from './Portrait';
 import { useState, useEffect } from 'react';
 import { Heart, Share2 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
@@ -9,7 +10,7 @@ import type { Player } from '@/types';
 import { ShareCard } from '@/components/share/ShareCard';
 import type { ShareCardProps } from '@/components/share/ShareCard';
 import playerScheduleData from '../../../data/player_schedule.json';
-import tournamentsData from '../../../data/tournaments_2026.json';
+import { getAllTournaments } from '@/lib/data';
 import pointsBreakdownData from '../../../data/player_points_breakdown.json';
 
 interface PointsBreakdownEntry { level: string; name: string; points: number; round: string; }
@@ -59,7 +60,7 @@ const TOURNAMENT_NAMECN_MAP: Record<string, string> = {};
 const TOURNAMENT_NAME_MAP: Record<string, string> = {};
 const TOURNAMENT_CITY_MAP: Record<string, string> = {};
 
-(tournamentsData as { tournaments: TournamentEntry[] }).tournaments.forEach((t) => {
+getAllTournaments().forEach((t) => {
   TOURNAMENT_LEVEL_MAP[t.id] = t.level;
   TOURNAMENT_SURFACE_MAP[t.id] = t.surface;
   if (t.nameCn) TOURNAMENT_NAMECN_MAP[t.id] = t.nameCn;
@@ -202,7 +203,7 @@ export function PlayerDetailClient({ player }: Props) {
   const [followCount, setFollowCount] = useState(0);
   const [schedule, setSchedule] = useState<PlayerScheduleEntry | null>(null);
   const [scheduleLoading, setScheduleLoading] = useState(true);
-  
+
   // Zustand persistence is only available after hydration.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
@@ -258,12 +259,6 @@ export function PlayerDetailClient({ player }: Props) {
 
 
 
-  // Photo URL — prefer torso (half-body), fallback to headshot
-  const rawPhoto = player.headshotTorso || player.headshot || '';
-  const heroPhoto = rawPhoto
-    ? rawPhoto.includes('?') ? rawPhoto.replace(/height=\d+/, 'height=800') : `${rawPhoto}?height=800`
-    : '';
-
   // Schedule data
   const heightCm = convertHeightToCm(player.height);
   const weightKg = convertWeightToKg(player.weight);
@@ -277,7 +272,7 @@ export function PlayerDetailClient({ player }: Props) {
   const thisYearTournaments = schedule?.thisYearTournaments ?? thisYearResults.length;
   const thisYearTitles = schedule?.thisYearTitles ?? thisYearResults.filter(r => r.isChampion).length;
   const winRate = yearWins + yearLosses > 0 ? Math.round((yearWins / (yearWins + yearLosses)) * 100) : null;
-  
+
   const now = new Date();
   const pastResults = schedule ? schedule.results.filter(r => new Date(r.startDate) <= now && new Date(r.startDate).getFullYear() === currentYear) : [];
 
@@ -313,28 +308,9 @@ export function PlayerDetailClient({ player }: Props) {
   }
 
   return (
-    <div style={{ fontFamily: "var(--font-serif)" }}>
-      {/* ══ A. HERO — 左右布局 ══ */}
-      <div className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10">
-        {/* 左侧照片 */}
-        <div className="md:w-[34%] flex-shrink-0">
-          {heroPhoto ? (
-            <img
-              src={heroPhoto}
-              alt={player.displayName}
-              className="w-full rounded-2xl object-cover shadow-lg"
-              style={{ aspectRatio: '3/4', maxHeight: '420px' }}
-            />
-          ) : (
-            <div
-              className="w-full rounded-2xl flex items-center justify-center shadow-lg"
-              style={{ aspectRatio: '3/4', maxHeight: '420px', background: 'linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%)' }}
-            >
-              <span className="text-7xl font-black text-white/30">{player.firstName?.[0]}{player.lastName?.[0]}</span>
-            </div>
-          )}
-        </div>
-
+    <div className="player-profile">
+      <div className="profile-intro">
+        <Portrait key={player.id} player={player} index={0} />
         {/* 右侧信息 */}
         <div className="flex-1 flex flex-col justify-center">
           {/* 国旗 + 国家 */}
@@ -580,15 +556,15 @@ export function PlayerDetailClient({ player }: Props) {
 
             {/* ── 右栏：冠军积分明细（2026 Race）── */}
             <div>
-              <p className="text-xs font-medium text-amber-700/70 mb-3 border-b border-amber-200/50 pb-2">冠军积分明细（2026）</p>
+              <p className="text-xs font-medium text-amber-700/70 mb-3 border-b border-amber-200/50 pb-2">冠军积分明细（{currentYear}）</p>
               {(() => {
                 const raceEntries = schedule
                   ? schedule.results
-                      .filter((r) => r.startDate && new Date(r.startDate).getFullYear() === 2026 && (r.points ?? 0) > 0)
+                      .filter((r) => r.startDate && new Date(r.startDate).getFullYear() === currentYear && (r.points ?? 0) > 0)
                       .sort((a, b) => new Date(a.startDate ?? "").getTime() - new Date(b.startDate ?? "").getTime())
                   : [];
                 if (raceEntries.length === 0) {
-                  return <p className="text-sm text-gray-400 py-4">暂无 2026 赛季积分记录</p>;
+                  return <p className="text-sm text-gray-400 py-4">暂无 {currentYear} 赛季积分记录</p>;
                 }
                 return (
                   <>
@@ -630,7 +606,7 @@ export function PlayerDetailClient({ player }: Props) {
                   <Heart size={28} className="text-rose-500" />
                 </div>
                 <h3 className="font-noto-serif text-lg font-bold text-gray-900 mb-2">关注 {player.nameCn || player.displayName}</h3>
-                <p className="text-sm text-gray-500 mb-6">将追踪她的赛季征程和比赛动态</p>
+
                 <div className="flex gap-3">
                   <button onClick={() => setFollowConfirm(null)} className="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-500 hover:bg-gray-50 transition-colors">取消</button>
                   <button onClick={confirmFollow} className="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-medium hover:bg-rose-600 transition-colors">❤️ 关注</button>
