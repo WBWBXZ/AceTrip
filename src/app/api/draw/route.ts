@@ -83,6 +83,7 @@ export async function GET(request: NextRequest) {
     const hasTrophy = html.includes('data-id="TROPHY"');
 
     const parts: string[] = [];
+    if (html.includes('data-id="TM"') && html.includes('cDrawPartS')) parts.push('TM');
     if (hasWS) parts.push('WS');
     if (html.includes('data-id="WD"')) parts.push('WD');
     if (html.includes('data-id="PS"')) parts.push('PS');
@@ -98,7 +99,7 @@ export async function GET(request: NextRequest) {
     }
 
     // If only TROPHY part exists (no actual draw), mark as draw not published
-    const hasActualDraw = parts.some(p => ['WS', 'MS', 'WD', 'MD', 'QS', 'PS'].includes(p));
+    const hasActualDraw = parts.some(p => ['TM', 'WS', 'MS', 'WD', 'MD', 'QS', 'PS'].includes(p));
     const drawNotPublished = !hasActualDraw;
 
     return NextResponse.json({

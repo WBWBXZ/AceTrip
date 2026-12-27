@@ -1,5 +1,6 @@
 'use client';
 
+import { eventTiming } from '@/lib/data';
 import { useEffect, useRef } from 'react';
 import type { Tournament } from '@/types';
 import { useAppStore } from '@/lib/store';
@@ -42,7 +43,7 @@ export function TournamentDetailClient({ tournament }: Props) {
         </a>
       </div>
 
-      {tournament.liveTennisId && <section id="draw"><DrawViewer liveTennisId={tournament.liveTennisId} year={Number(tournament.dateStart.slice(0,4))} /></section>}
+      {tournament.liveTennisId && <section id="draw"><DrawViewer completed={eventTiming(tournament).status==='completed'} liveTennisId={tournament.liveTennisId} year={Number(tournament.dateStart.slice(0,4))} /></section>}
       {/* Map */}
       <div className="mb-8">
         <h2 className="text-xl font-bold tracking-tight mb-4 flex items-center gap-2">

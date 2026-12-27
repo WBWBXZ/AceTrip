@@ -13,6 +13,7 @@ interface DrawResponse {
 }
 
 const PART_LABELS: Record<string, string> = {
+  TM: '团体赛',
   WS: '女单',
   MS: '男单',
   WD: '女双',
@@ -27,24 +28,28 @@ const PART_LABELS: Record<string, string> = {
 interface Props {
   liveTennisId: number | string;
   year?: number;
+  completed?: boolean;
 }
 
-export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
+export function DrawViewer({ liveTennisId, year = 2026, completed }: Props) {
   const [data, setData] = useState<DrawResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [activePart, setActivePart] = useState('');
+  const [retry,setRetry] = useState(0);
+  const [failed,setFailed] = useState(false);
   const fallbackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function fetchDraw() {
-      setLoading(true);
+      setLoading(true); setFailed(false);
       try {
         const response = await fetch(`/api/draw?ltId=${liveTennisId}&year=${year}`, {
           signal: controller.signal,
         });
         const nextData: DrawResponse = await response.json();
+        if (nextData.error && !nextData.error.includes("yet")) setFailed(true);
         if (nextData.html && nextData.html.length > 100 && !nextData.error) {
           setData(nextData);
           const defaultPart = nextData.drawNotPublished
@@ -54,8 +59,8 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
         } else {
           setData(null);
         }
-      } catch (error) {
-        if ((error as Error).name !== 'AbortError') setData(null);
+      } catch {
+        if (!controller.signal.aborted) { setFailed(true); setData(null); }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -63,7 +68,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
 
     fetchDraw();
     return () => controller.abort();
-  }, [liveTennisId, year]);
+  }, [liveTennisId, year, retry]);
 
   const parsedDraw = useMemo<ParsedDrawData | null>(() => {
     if (!data?.html || !activePart) return null;
@@ -74,7 +79,8 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
     }
   }, [activePart, data]);
 
-  const [round, setRound] = useState(-1);
+  const [round, setRound] = useState<number|null>(null);
+  const [page,setPage] = useState(0);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -90,7 +96,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
     });
   }, [activePart, data, parsedDraw]);
 
-  const handlePartClick = useCallback((part: string) => { setRound(-1); setQuery(""); setActivePart(part); }, []);
+  const handlePartClick = useCallback((part: string) => { setRound(null); setPage(0); setQuery(""); setActivePart(part); }, []);
 
   if (loading) {
     return (
@@ -104,27 +110,34 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
     );
   }
 
-  if (!data) {
+  if (!data?.parts.length || failed) {
     return (
       <div className="py-8">
         <h2 className="mb-4 font-noto-serif text-2xl font-bold text-gray-900">签表</h2>
-        <p className="text-sm italic text-gray-400">签表尚未公布</p>
+        <p>{failed?'签表加载失败':completed?'暂无本站历史签表':'签表尚未公布'} <button className="underline" onClick={()=>setRetry(n=>n+1)}>重新加载</button></p>
       </div>
     );
   }
 
+  const names:Record<string,string>={QF:'八强',SF:'半决赛',F:'决赛',R128:'128 强',R64:'64 强',R32:'32 强',R16:'16 强'};
+  const rounds=parsedDraw?.rounds??[];
+  const selected=round??(completed?rounds.length-1:0);
+  const term=query.trim().toLowerCase();
+  const rows=rounds.flatMap((r,i)=>r.matches.filter(m=>term?
+    [m.player1,m.player2].some(p=>[p.name,p.nameCn].join(' ').toLowerCase().includes(term)):i===selected
+  ).map(m=>({m,label:names[r.name]||r.name})));
   const visibleParts = data.isCombined
-    ? data.parts.filter(part => ['WS', 'MS', 'WD', 'MD', 'QS', 'PS', 'WS_ENTRY', 'MS_ENTRY', 'TROPHY'].includes(part))
+    ? data.parts.filter(part => ['TM', 'WS', 'MS', 'WD', 'MD', 'QS', 'PS', 'WS_ENTRY', 'MS_ENTRY', 'TROPHY'].includes(part))
     : data.parts;
 
   return (
     <div className="py-8">
       <h2 className="mb-4 font-noto-serif text-2xl font-bold text-gray-900">签表</h2>
 
-      {data.drawNotPublished && <p className="mb-4 text-sm italic text-gray-400">签表尚未公布</p>}
+      {data.drawNotPublished && <p className="mb-4 text-sm italic text-gray-400">{completed?'暂无本站历史签表':'签表尚未公布'}</p>}
 
       {visibleParts.length > 1 && (
-        <div className="mb-4 flex gap-2 overflow-x-auto pb-2">
+        <div className="draw-types flex flex-wrap gap-2">
           {visibleParts.map(part => (
             <button
               key={part}
@@ -144,20 +157,30 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
 
       {parsedDraw ? (
         <div className="draw-board">
-          <input aria-label="查找球员" placeholder="查找球员" value={query} onChange={e=>setQuery(e.target.value)} />
-          <nav>{['完整签表', ...parsedDraw.rounds.map(r=>r.name)].map((name,i)=>
-            <button key={i} aria-pressed={round===i-1} onClick={()=>setRound(i-1)}>{name}</button>)}</nav>
-          {round === -1 && !query.trim() ? <BracketView data={parsedDraw} /> :
-            parsedDraw.rounds.map((r,i)=>{
-              if (round!==-1 && round!==i) return null;
-              const rows=r.matches.filter(m=>[m.player1,m.player2].some(p=>
-                [p.name,p.nameCn].join(' ').toLowerCase().includes(query.trim().toLowerCase())));
-              if(!rows.length) return null;
-              return <section key={i}><h3>{r.name}</h3>{rows.map(m=><div key={m.id}>
-                {[m.player1,m.player2].map((p,n)=><span key={n} className={m.winner===n+1?'font-bold':''}>{p.nameCn||p.name}</span>)}
-                <small>{m.score||m.time}</small></div>)}</section>
-            })}
-          <p className="no-match">没有匹配的对阵</p>
+          <nav>
+            {rounds.map((r,i)=><button key={i} aria-pressed={!term&&selected===i}
+              onClick={()=>{setRound(i);setPage(0);setQuery('')}}>{names[r.name]||r.name}</button>)}
+            <button aria-pressed={!term&&selected===-1} onClick={()=>{setRound(-1);setPage(0);setQuery('')}}>完整签表</button>
+            <input type="search" aria-label="查找球员" placeholder="搜球员 · 全部轮次" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}/>
+          </nav>
+          {selected===-1 && !term ? <BracketView data={parsedDraw}/> : <>
+            {rows.length>8 && <div className="match-pages">
+              <button disabled={!page} onClick={()=>setPage(page-1)}>上一页</button>
+              {page+1} / {Math.ceil(rows.length/8)}
+              <button disabled={(page+1)*8>=rows.length} onClick={()=>setPage(page+1)}>下一页</button>
+            </div>}
+            {!rows.length && <p>没有匹配的对阵</p>}
+            <div className="match-list">{rows.slice(page*8,page*8+8).map(({m,label},i)=>
+              <article key={i}>
+                <small>{label}</small>
+                <div>{[m.player1,m.player2].map((p,n)=>
+                  <div key={n} className={m.winner===n+1?'font-bold':''}>
+                    {p.seed && <sup>{p.seed} </sup>}{p.bye?'轮空':p.nameCn||p.name}
+                    {m.winner===n+1?' ✓':''}
+                  </div>)}</div>
+                <span>{m.score||m.time}</span>
+              </article>)}</div>
+          </>}
         </div>
       ) : (
         <div
