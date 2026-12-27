@@ -4,12 +4,13 @@ import { authConfigured } from '@/lib/supabase';
 import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Trophy, Users, MapPin, Heart, Compass, User, LogOut } from 'lucide-react';
+import { GitFork, Trophy, Users, MapPin, Heart, Compass, User, LogOut } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 
 const NAV_ITEMS = [
   { href: '/', label: '首页', icon: Compass },
   { href: '/tournaments', label: '赛事', icon: Trophy },
+  { href: '/draws', label: '签表', icon: GitFork },
   { href: '/players', label: '球员', icon: Users },
   { href: '/follow', label: '关注', icon: MapPin },
   { href: '/bucket-list', label: '心愿单', icon: Heart },
@@ -37,9 +38,10 @@ export function Header() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map(({ href, label }) => {
+            const NavItem = href === '/tournaments' || href === '/draws' ? 'a' : Link;
             const active = href === '/' ? pathname === '/' : pathname.startsWith(href);
             return (
-              <Link
+              <NavItem
                 key={href} aria-current={active ? 'page' : undefined}
                 href={href}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all ${
@@ -50,7 +52,7 @@ export function Header() {
               >
 
                 {label}
-              </Link>
+              </NavItem>
             );
           })}
         </nav>

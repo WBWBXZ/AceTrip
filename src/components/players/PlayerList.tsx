@@ -40,7 +40,7 @@ export function PlayerList({ players }: Props) {
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
-            placeholder="搜索球员姓名、中文名或国籍..."
+            placeholder="搜索球员或国家和地区"
             value={search}
             onChange={e => setSearch(e.target.value)}
             className="w-full min-h-11 pl-9 pr-4 py-2.5 rounded-xl bg-white border border-black/8 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--tennis-green)]/20 focus:border-[var(--tennis-green)]/40 transition"
@@ -50,14 +50,14 @@ export function PlayerList({ players }: Props) {
 
       {/* Count */}
       <p className="text-xs text-[var(--text-muted)] mb-4">
-        共 {filtered.length} 位球员
+        {filtered.length ? filtered.length + " 位球员" : "没有找到球员"}
       </p>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+      <div className="rank-list">
         {filtered.map(player => (
+          <div key={player.id} className="rank-row">
           <Link
-            key={player.id}
             href={`/players/${player.id}`}
             className="card group flex cursor-pointer items-center gap-2.5 p-3 sm:gap-3 md:gap-4 md:p-4"
           >
@@ -87,15 +87,17 @@ export function PlayerList({ players }: Props) {
               <div className="flex items-center gap-2 mt-0.5">
                 <span className="text-sm">{getCountryFlag(player.country)}</span>
                 <span className="text-xs text-[var(--text-muted)] truncate">{player.displayName}</span>
-                <span className="ml-auto whitespace-nowrap text-[11px] text-[var(--text-muted)] sm:text-xs">{player.points.toLocaleString()} 分</span>
+
               </div>
             </div>
 
+            <span className="rank-points">{player.points.toLocaleString('en-US')} 分</span>
             {/* Trend */}
             <div className="flex-shrink-0">
               <RankTrend current={player.rank} previous={player.previousRank} />
             </div>
 
+            </Link>
             {/* Follow */}
             <button
               onClick={(e) => {
@@ -111,7 +113,7 @@ export function PlayerList({ players }: Props) {
                 className={isFollowing(player.id) ? 'text-rose-500 fill-rose-500' : 'text-gray-300 hover:text-rose-400'}
               />
             </button>
-          </Link>
+          </div>
         ))}
       </div>
 

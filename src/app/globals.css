@@ -308,19 +308,6 @@ main .page-heading {padding-block:clamp(24px,4vw,40px) 20px}
  .event-sheet > div {padding-inline:12px}
  .travel-home footer {margin-top:22px;padding-bottom:48px}
 }
-.rank-band,.podium {background:#244936;color:#fff5dc;margin-block:36px;padding-block:28px;border-bottom:6px solid #e7a9a1}
-.travel-home .rank-band :is(h2,a) {color:#fff5dc}
-.rank-band .portraits {margin:0}
-.podium {display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin-top:0}
-.podium a {position:relative;text-align:center;padding:12px 0 18px;isolation:isolate}
-.podium a:nth-child(2) {background:#ebbbb1;color:#203e30}
-.podium a:last-child {background:#d9dfbd;color:#203e30}
-.podium .portrait {width:69%;margin:auto}
-.podium span {position:absolute;left:5%;top:3%;font:italic bold clamp(25px,6vw,80px) var(--book);opacity:.73;z-index:-1}
-.podium strong,.podium small {display:block;font-family:var(--book)}
-.podium strong {font-size:clamp(13px,2vw,23px)}
-.champion {display:inline-flex;align-items:center;gap:6px;padding:3px 9px;background:#f4dca4;color:#583813;font-weight:600;border-left:3px solid #ab7023}
-.champion:before {content:'♛';font-size:17px}
 #draw {scroll-margin-top:76px}
 .draw-board input {padding:10px;border:1px solid #38533c55;width:100%}
 .draw-board nav {display:flex;overflow:auto;margin-block:12px}
@@ -332,6 +319,34 @@ main .page-heading {padding-block:clamp(24px,4vw,40px) 20px}
 @media(prefers-reduced-motion:no-preference){
  main>div,.draw-board section,.calendar-list {animation:arrive .29s ease-out}
  @keyframes arrive {from{opacity:.35;translate:0 7px}to{opacity:1;translate:0}}
- .podium img,.postcard {transition:transform .3s}
- .podium a:hover img,.postcards a:hover .postcard {transform:translateY(-4px)}
+ .portraits img,.postcard {transition:transform .3s}
+ .postcards a:hover .postcard {transform:translateY(-4px)}
 }
+header.sticky {background:#faf6eb!important;z-index:60}
+.rank-band {margin-block:clamp(36px,5vw,62px)}
+.rank-band .portrait {mask-image:linear-gradient(black 82%,transparent)}
+.event-sheet {background:none;column-gap:36px;border-top:1px solid #46604766}
+.event-sheet>div:nth-child(n) {padding:0;border-right:none}
+.event-sheet>div>a {width:100%;cursor:pointer}
+.champion {display:flex;align-items:center;gap:6px;color:#72532f;font-size:13px;margin-top:7px}
+.champion svg {color:#976a31}
+.rank-list {border-top:1px solid #314e36}
+.rank-row {display:flex;align-items:center;border-bottom:1px solid #344e3326;gap:8px}
+.directory .rank-row .card {flex:1;min-width:0;border:0;padding-inline:0;box-shadow:none}
+.rank-row:hover,.directory .rank-row .card:hover {background:#697e480a}
+.rank-row .card>div:first-child span {font:italic bold 21px var(--book);color:#34533d}
+.rank-points {font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+.draw-stops {display:flex;overflow:auto;gap:20px;border-block:1px solid #314e363d;padding-block:15px}
+.draw-stops a {white-space:nowrap;font-size:14px}
+.draw-stops a[aria-current] {font-weight:bold;text-decoration:underline;text-underline-offset:5px}
+@media(min-width:768px){
+ .directory {position:relative}
+ .directory input {background:transparent;border:none;border-bottom:1px solid #314e3666;border-radius:0}
+ .directory .pb-12>div>div:first-child {position:absolute;right:32px;top:36px;width:32%}
+ .rank-row .card>div:nth-child(2) {width:58px;height:58px}
+ .rank-row .card>div:nth-child(3) {display:grid;grid-template-columns:42% 58%}
+ .rank-row h3,.rank-points {font-size:17px}
+ .rank-row .card>div:nth-child(3) span:last-child {font:italic 17px var(--book)}
+ .rank-row .card>div:last-child {width:58px;text-align:center}
+}
+@media(max-width:480px){.rank-row .card {gap:6px}.rank-row {gap:0}.rank-points {font-size:12px}}

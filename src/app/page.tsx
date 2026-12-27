@@ -32,8 +32,8 @@ export default async function HomePage() {
       </nav>
       <section className="container-tight">
         <div className="flex items-center justify-between border-b border-black/15 pb-2">
-          <h2 className="text-xl font-semibold text-[var(--tennis-green-dark)] md:text-3xl">{events.length ? '近期赛事' : '赛季回顾'}</h2>
-          <Link href="/tournaments" className="py-3 text-sm text-[var(--tennis-green)]">全部赛历 →</Link>
+          <h2 className="text-xl font-semibold text-[var(--tennis-green-dark)] md:text-3xl"><a href="/tournaments">{events.length ? '近期赛事'  : '赛季回顾'}</a></h2>
+          <a href="/tournaments" className="py-3 text-sm text-[var(--tennis-green)]">全部赛历 →</a>
         </div>
         <div className="event-sheet">
           {(events.length ? events : allTournaments.slice(-4).reverse()).map(t =>

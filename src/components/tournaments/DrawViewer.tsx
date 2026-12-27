@@ -48,7 +48,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
         if (nextData.html && nextData.html.length > 100 && !nextData.error) {
           setData(nextData);
           const defaultPart = nextData.drawNotPublished
-            ? 'TROPHY'
+            ? (nextData.parts.includes('WS_ENTRY') ? 'WS_ENTRY' : nextData.parts[0] || 'TROPHY')
             : nextData.isCombined ? 'WS' : (nextData.parts[0] || 'MS');
           setActivePart(defaultPart);
         } else {
@@ -114,7 +114,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
   }
 
   const visibleParts = data.isCombined
-    ? data.parts.filter(part => ['WS', 'MS', 'WD', 'MD', 'QS', 'PS', 'TROPHY'].includes(part))
+    ? data.parts.filter(part => ['WS', 'MS', 'WD', 'MD', 'QS', 'PS', 'WS_ENTRY', 'MS_ENTRY', 'TROPHY'].includes(part))
     : data.parts;
 
   return (
@@ -123,7 +123,7 @@ export function DrawViewer({ liveTennisId, year = 2026 }: Props) {
 
       {data.drawNotPublished && <p className="mb-4 text-sm italic text-gray-400">签表尚未公布</p>}
 
-      {!data.drawNotPublished && visibleParts.length > 1 && (
+      {visibleParts.length > 1 && (
         <div className="mb-4 flex gap-2 overflow-x-auto pb-2">
           {visibleParts.map(part => (
             <button

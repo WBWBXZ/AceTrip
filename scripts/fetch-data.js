@@ -94,12 +94,15 @@ async function updateTournamentWinners() {
     const year = new Date().getFullYear();
     const today = new Date().toISOString().split('T')[0];
     const wtaData = { content: [] };
-    for (let page = 0; page < 10; page++) {
+    for (let page = 0; page < 100; page++) {
       const batch = await fetchJSON(
         `https://api.wtatennis.com/tennis/tournaments/?page=${page}&pageSize=100&excludeLevels=ITF&from=${season}-01-01&to=${today}&updates=true`
       );
+      const total = batch.pageInfo?.numEntries;
+      if (!Number.isInteger(total) || batch.pageInfo.page !== page) throw Error('WTA pagination changed');
       wtaData.content.push(...batch.content);
-      if (batch.content.length < 100 || wtaData.content.length >= batch.pageInfo.numEntries) break;
+      if (wtaData.content.length >= total) break;
+      if (!batch.content.length || page === 99) throw Error('Incomplete WTA calendar');
     }
     // WTA 赛事名 → 冠军映射
     const winnerMap = {};

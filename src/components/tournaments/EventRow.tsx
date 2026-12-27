@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Trophy } from 'lucide-react';
 import type { TournamentWithStatus } from '@/types';
 import { LEVEL_LABELS, getTournamentById } from '@/lib/data';
 
@@ -8,7 +8,7 @@ export function EventRow({ event: t }: { event: TournamentWithStatus }) {
   const [, month, day] = t.dateStart.split('-');
   const [, endMonth, endDay] = t.dateEnd.split('-');
   return (
-    <Link href={'/tournaments/' + t.id}
+    <a href={'/tournaments/' + t.id}
       className="group flex min-w-0 flex-1 items-center gap-3 py-4 transition-colors hover:bg-emerald-900/[.035] sm:gap-6">
       <div className="w-20 shrink-0 tabular-nums text-[var(--tennis-green-dark)] sm:w-28">
         <time dateTime={t.dateStart} className="block text-base font-semibold">{+month} 月 {+day} 日</time>
@@ -21,9 +21,9 @@ export function EventRow({ event: t }: { event: TournamentWithStatus }) {
           <span className="hidden sm:inline"> · {t.surface === 'Hard' ? '硬地' : t.surface === 'Clay' ? '红土' : '草地'}</span>
         </p>
         {t.status === 'ongoing' && <span className="text-xs text-emerald-700">进行中</span>}
-        {defending && <p className="champion">上届冠军 · {defending.nameCn || defending.name}</p>}
-        {t.status === 'completed' && t.winner && <p className="champion">冠军 · {t.winner.nameCn || t.winner.name}</p>}
+        {defending && <p className="champion"><Trophy size={14} strokeWidth={1.6} />上届冠军 · {defending.nameCn || defending.name}</p>}
+        {t.status === 'completed' && t.winner && <p className="champion"><Trophy size={14} strokeWidth={1.6} />冠军 · {t.winner.nameCn || t.winner.name}</p>}
       </div>
-    </Link>
+    </a>
   );
 }
