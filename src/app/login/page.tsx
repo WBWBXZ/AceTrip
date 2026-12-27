@@ -1,7 +1,7 @@
 'use client';
 
 import { authConfigured } from '@/lib/supabase';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/auth-context';
 import { useRouter } from 'next/navigation';
 
@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
 
+  useEffect(() => { if (user) router.replace('/'); }, [user,router]);
   if (!authConfigured) return (
     <section className="container-tight page-heading">
       <h1>游客模式</h1>
@@ -27,7 +28,6 @@ export default function LoginPage() {
 
   // 已登录，跳转首页
   if (user) {
-    router.push('/');
     return null;
   }
 
@@ -52,25 +52,20 @@ export default function LoginPage() {
     }
 
     setLoading(true);
-    if (isRegister) {
-      const { error: err } = await signUp(phone, password);
-      if (err) {
-        setError(err);
-      } else {
-        setSuccess('注册成功！');
-        // 自动登录
-        await signIn(phone, password);
-        router.push('/');
+    try {
+      const result = await (isRegister ? signUp : signIn)(phone, password);
+      if (result.error) {
+        setError(/fetch|network|json|load failed/i.test(result.error) ? '账号服务暂时无法连接，请稍后重试' : result.error);
+      } else if (isRegister) {
+        setSuccess('注册成功，请登录');
+        setIsRegister(false);
       }
-    } else {
-      const { error: err } = await signIn(phone, password);
-      if (err) {
-        setError(err);
-      } else {
-        router.push('/');
-      }
+    } catch {
+      setError('连接失败，请稍后重试');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
+
   };
 
   return (
