@@ -140,7 +140,15 @@ function metadataInColumn(rows: Element[], column: number): Pick<Match, 'score' 
 
     const text = cleanText(cell.textContent);
     if (cell.classList.contains('cDrawGridScore') && !timestampText && /\d/.test(text)) {
-      score = text;
+      if (cell.closest('.cDrawPart')?.getAttribute('data-id') === 'TM') {
+        const rubbers = text.match(/^(?:[012][012]\s+){1,3}/)?.[0].trim().split(/\s+/);
+        if (rubbers?.length) {
+          const won = rubbers.filter(pair => pair[0] > pair[1]).length;
+          score = won + '–' + (rubbers.length - won);
+        }
+      } else {
+        score = text.replace(/\b(\d)(\d)\b/g, '$1–$2');
+      }
     }
   }
 
