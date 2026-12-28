@@ -1,7 +1,6 @@
 {
   "svitolina": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -36,7 +35,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "F",
         "isChampion": true,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 250,
         "level": "IS"
       },
@@ -408,7 +407,6 @@
       "rome",
       "roland-garros",
       "berlin",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -519,7 +517,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "F",
         "isChampion": true,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 250,
         "level": "IS"
       },
@@ -755,7 +753,6 @@
       "dubai-championships",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -848,7 +845,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -919,7 +916,6 @@
   },
   "vekic": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "dubai-championships",
       "merida",
@@ -953,7 +949,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -1344,7 +1340,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "us-open",
       "china-open",
@@ -1465,7 +1460,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -1540,7 +1535,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -1678,7 +1672,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "S",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 98,
         "level": "IS"
       },
@@ -2687,7 +2681,6 @@
   "navarro": {
     "tournamentIds": [
       "adelaide",
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -2718,7 +2711,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -3061,7 +3054,6 @@
   },
   "wang-xinyu": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "indian-wells",
@@ -3096,7 +3088,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "F",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 163,
         "level": "IS"
       },
@@ -5301,7 +5293,6 @@
   },
   "jovic": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "dubai-championships",
       "indian-wells",
@@ -5334,7 +5325,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "S",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 98,
         "level": "IS"
       },
@@ -6467,7 +6458,6 @@
   },
   "chwalinska": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "roland-garros",
       "wimbledon",
@@ -6493,7 +6483,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -7088,7 +7078,6 @@
   },
   "eala": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -7127,7 +7116,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "S",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 98,
         "level": "IS"
       },
@@ -8465,7 +8454,6 @@
   },
   "janice-tjen": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -8477,7 +8465,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -8502,7 +8489,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -8655,7 +8642,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -8762,7 +8749,6 @@
   },
   "sara-bejlek": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "dubai-championships",
@@ -8771,7 +8757,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -8795,7 +8780,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -8903,7 +8888,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -9893,7 +9878,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -10007,7 +9991,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -10150,7 +10134,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -10296,7 +10279,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -10613,7 +10596,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -10762,7 +10744,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 72,
         "level": "IS"
       },
@@ -10869,7 +10851,6 @@
   },
   "petra-marcinko": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "dubai-championships",
       "indian-wells",
@@ -10878,7 +10859,6 @@
       "rome",
       "roland-garros",
       "berlin",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "monterrey",
@@ -10898,7 +10878,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -11042,7 +11022,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "S",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 110,
         "level": "IS"
       },
@@ -11115,7 +11095,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -11280,7 +11259,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -11396,7 +11375,6 @@
   },
   "magda-linette": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -11428,7 +11406,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -11643,7 +11621,6 @@
   },
   "camila-osorio": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "merida",
@@ -11652,7 +11629,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -11675,7 +11651,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -11801,7 +11777,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -11881,7 +11857,6 @@
   },
   "catherine-mcnally": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -11889,7 +11864,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -11911,7 +11885,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -12046,7 +12020,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -12130,7 +12104,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "us-open",
@@ -12260,7 +12233,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 18,
         "level": "IS"
       },
@@ -12579,7 +12552,6 @@
       "rome",
       "roland-garros",
       "berlin",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -12728,7 +12700,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -12817,7 +12789,6 @@
   },
   "peyton-stearns": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -12828,7 +12799,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -12851,7 +12821,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -12977,7 +12947,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -13066,7 +13036,6 @@
   },
   "yuliia-starodubtseva": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -13077,7 +13046,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -13102,7 +13070,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 18,
         "level": "IS"
       },
@@ -13246,7 +13214,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -13354,7 +13322,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -13527,7 +13494,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -13912,7 +13879,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -14064,7 +14030,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -14313,7 +14279,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -14441,7 +14406,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -14540,7 +14505,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -14699,7 +14663,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -15034,7 +14998,6 @@
   },
   "alycia-parks": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -15047,7 +15010,6 @@
       "rome",
       "roland-garros",
       "berlin",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -15074,7 +15036,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -15245,7 +15207,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -15370,7 +15332,6 @@
   },
   "katie-boulter": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "merida",
       "indian-wells",
@@ -15402,7 +15363,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -15608,7 +15569,6 @@
   },
   "elisabetta-cocciaretto": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -15617,7 +15577,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -15638,7 +15597,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -15737,7 +15696,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -16090,7 +16049,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -16258,7 +16216,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -16374,13 +16332,11 @@
   },
   "panna-udvardy": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "linz",
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -16403,7 +16359,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -16538,7 +16494,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -17105,14 +17061,12 @@
   },
   "lilli-tagger": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "indian-wells",
       "miami-open",
       "linz",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "monterrey",
@@ -17134,7 +17088,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -17242,7 +17196,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -17563,7 +17517,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -17764,7 +17717,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "F",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 163,
         "level": "IS"
       },
@@ -17899,7 +17852,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -18040,7 +17992,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -18174,7 +18126,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -18335,7 +18286,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -18691,7 +18642,6 @@
   },
   "sinja-kraus": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -18722,7 +18672,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -19256,7 +19206,6 @@
       "indian-wells",
       "toray-pan-pacific",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -19405,7 +19354,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -19916,7 +19865,6 @@
   },
   "renata-zarazua": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -19951,7 +19899,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -20990,7 +20938,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon"
     ],
     "totalTournaments": 13,
@@ -21106,7 +21053,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -21132,7 +21079,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "us-open",
@@ -21305,7 +21251,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -21434,7 +21380,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "us-open"
@@ -21606,7 +21551,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -21922,7 +21867,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon"
     ],
     "totalTournaments": 16,
@@ -22065,7 +22009,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -22382,7 +22326,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -22539,7 +22482,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -22673,7 +22616,6 @@
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -22832,7 +22774,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -22958,7 +22900,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "rome",
       "national-bank-open",
@@ -23123,7 +23064,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -23248,7 +23189,6 @@
   },
   "varvara-gracheva": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -23269,7 +23209,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -23331,13 +23271,11 @@
   },
   "veronika-erjavec": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "dubai-championships",
       "madrid-open",
       "rome",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "us-open"
@@ -23356,7 +23294,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -23482,7 +23420,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -23589,7 +23527,6 @@
   },
   "kaitlin-quevedo": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "madrid-open",
       "roland-garros",
@@ -23610,7 +23547,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -23827,7 +23764,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "us-open",
@@ -24002,7 +23938,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 48,
         "level": "IS"
       },
@@ -24127,7 +24063,6 @@
   },
   "ella-seidel": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -24156,7 +24091,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 30,
         "level": "IS"
       },
@@ -24427,7 +24362,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "cincinnati-open",
       "monterrey",
@@ -24593,7 +24527,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -25329,7 +25263,6 @@
   },
   "julia-grabher": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -25355,7 +25288,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -25646,7 +25579,6 @@
       "rome",
       "strasbourg",
       "roland-garros",
-      "queens",
       "wimbledon",
       "washington-dc",
       "national-bank-open",
@@ -25795,7 +25727,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -25902,7 +25834,6 @@
   },
   "darja-semenistaja": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -25927,7 +25858,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R16",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 12,
         "level": "IS"
       },
@@ -27004,13 +26935,11 @@
   },
   "francesca-jones": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "indian-wells",
       "miami-open",
       "madrid-open",
       "roland-garros",
-      "queens",
       "wimbledon",
       "rome",
       "us-open"
@@ -27029,7 +26958,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -27155,7 +27084,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -27941,7 +27870,6 @@
   },
   "alina-charaeva": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "linz",
       "madrid-open",
@@ -27965,7 +27893,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
@@ -29080,7 +29008,6 @@
   },
   "sonay-kartal": {
     "tournamentIds": [
-      "adelaide",
       "australian-open",
       "abu-dhabi",
       "qatar-open",
@@ -29103,7 +29030,7 @@
         "startDate": "2026-01-05T00:00:00+00:00",
         "bestRound": "Q",
         "isChampion": false,
-        "tournamentId": "adelaide",
+        "tournamentId": null,
         "points": 54,
         "level": "IS"
       },
@@ -33175,7 +33102,6 @@
       "australian-open",
       "toray-pan-pacific",
       "roland-garros",
-      "queens",
       "wimbledon",
       "national-bank-open",
       "cincinnati-open",
@@ -33322,7 +33248,7 @@
         "startDate": "2026-06-22T00:00:00+00:00",
         "bestRound": "R32",
         "isChampion": false,
-        "tournamentId": "queens",
+        "tournamentId": null,
         "points": 1,
         "level": "IS"
       },
