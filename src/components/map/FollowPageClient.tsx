@@ -1,34 +1,16 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { Player, Tournament } from '@/types';
 import { useAppStore } from '@/lib/store';
 import { useFollowConfirm, FollowDialogs } from '@/components/ui/FollowDialogs';
-import { getCountryFlag, LEVEL_LABELS } from '@/lib/data';
-import { UserPlus, MapPin, Calendar, X, Heart, Zap, Swords, Trophy, TrendingUp, Star } from 'lucide-react';
+import { getCountryFlag } from '@/lib/data';
+import { UserPlus, X } from 'lucide-react';
 import playerScheduleData from '../../../data/player_schedule.json';
-import { getAllTournaments, eventTiming } from '@/lib/data';
+import { latestSeason } from '@/lib/data';
 
-// 赛事名称映射（WTA API 英文名 → 中文名）
-const TOURNAMENT_NAME_CN: Record<string, string> = {};
-// 赛事名称 → 赛事对象（用于当 tournamentId 为空时按名称查找）
-const TOURNAMENT_BY_NAME: Record<string, Tournament> = {};
-getAllTournaments().forEach(t => {
-  if (!t.dateStart.startsWith(String(new Date().getFullYear()))) return;
-  if (t.nameCn) {
-    const upper = t.name.toUpperCase();
-    TOURNAMENT_NAME_CN[upper] = t.nameCn;
-  }
-  // 用城市名做 key（大写）—— player_schedule 里的 name 通常是城市名
-  // 注意：同一城市可能有多个赛事（如 London 有 Queens 和 Wimbledon）
-  // 城市名不覆盖已有映射，id 和 name 优先
-  if (t.city && !TOURNAMENT_BY_NAME[t.city.toUpperCase()]) TOURNAMENT_BY_NAME[t.city.toUpperCase()] = t;
-  if (t.cityCn && !TOURNAMENT_BY_NAME[t.cityCn]) TOURNAMENT_BY_NAME[t.cityCn] = t;
-  if (t.name) TOURNAMENT_BY_NAME[t.name.toUpperCase()] = t;
-  if (t.id) TOURNAMENT_BY_NAME[t.id.toUpperCase()] = t;
-});
-// 手动补充非 WTA500+ 的赛事中文名
+const TOURNAMENT_NAME_CN: Record<string,string> = {};
 const EXTRA_NAMES: Record<string, string> = {
   // WTA API 赛事名 → 中文名
   'HOBART': '霍巴特国际赛', 'PARMA 125': '帕尔马站', 'PARMA': '帕尔马站',
@@ -73,31 +55,14 @@ interface Props {
   tournaments: Tournament[];
 }
 
-// ── 常量映射 ──────────────────────────────────────────────
-
-const LEVEL_BADGE: Record<string, string> = {
-  GS: 'badge-gs',
-  WTA1000: 'badge-wta1000',
-  WTA500: 'badge-wta500',
-  WTA250: 'badge-wta250',
-  WTA125: 'badge-wta125',
-  Finals: 'badge-finals',
-};
-
-const SURFACE_CN: Record<string, string> = {
-  Hard: '硬地',
-  Clay: '红土',
-  Grass: '草地',
-};
-
 const ROUND_CN: Record<string, string> = {
   F: '决赛',
   S: '半决赛',
   Q: '1/4决赛',
-  R16: '第四轮',
-  R32: '第三轮',
-  R64: '第二轮',
-  R128: '第一轮',
+  R16: '16 强',
+  R32: '32 强',
+  R64: '64 强',
+  R128: '128 强',
 };
 
 // ── 类型 ─────────────────────────────────────────────────
@@ -126,538 +91,8 @@ interface PlayerScheduleData {
 type PlayerScheduleMap = Record<string, PlayerScheduleData>;
 const staticScheduleMap = playerScheduleData as PlayerScheduleMap;
 
-// ── 工具函数 ──────────────────────────────────────────────
-
-function formatCnDate(dateStr: string): string {
-  const d = new Date(dateStr);
-  return `${d.getMonth() + 1}月${d.getDate()}日`;
-}
-
-function formatDotDate(dateStr: string): string {
-  const d = new Date(dateStr);
-  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
-}
-
-function getDaysUntil(dateStr: string): number {
-  const now = new Date();
-  const target = new Date(dateStr);
-  return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-}
-
-// ── 功能 A：数据看板 ──────────────────────────────────────
-
-interface StatsDashboardProps {
-  player: Player;
-  scheduleMap: PlayerScheduleMap;
-}
-
-function StatsDashboard({ player, scheduleMap }: StatsDashboardProps) {
-  const schedule = scheduleMap[player.id];
-  if (!schedule) return null;
-
-  // 只统计当年数据
-  const currentYear = new Date().getFullYear();
-  const thisYearResults = schedule.results
-    ? schedule.results.filter(r => r.startDate && new Date(r.startDate).getFullYear() === currentYear)
-    : [];
-  const totalTournaments = schedule.thisYearTournaments ?? thisYearResults.length;
-  const titles = schedule.thisYearTitles ?? thisYearResults.filter(r => r.isChampion).length;
-  const totalWins = schedule.thisYearWins ?? schedule.totalWins;
-  const totalLosses = schedule.thisYearLosses ?? schedule.totalLosses;
-  const winRate = totalWins + totalLosses > 0
-    ? Math.round((totalWins / (totalWins + totalLosses)) * 100)
-    : 0;
-
-  // conic-gradient 环形图角度
-  const winRateDeg = Math.round((winRate / 100) * 360);
-  const tourProgress = Math.min(totalTournaments / 20, 1); // 20站为满环参考值
-  const tourDeg = Math.round(tourProgress * 360);
-
-  return (
-    <div className="card-flat mb-5 p-3 md:p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <TrendingUp size={15} className="text-[var(--tennis-green)]" />
-        <span className="text-sm font-bold tracking-tight">赛季数据</span>
-      </div>
-      <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:flex sm:items-center sm:justify-around">
-
-        {/* 参赛站数 — 圆形进度 */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="relative w-14 h-14">
-            <div
-              className="w-14 h-14 rounded-full"
-              style={{
-                background: `conic-gradient(var(--tennis-green) ${tourDeg}deg, #e5e7eb ${tourDeg}deg)`,
-              }}
-            />
-            <div className="absolute inset-[4px] rounded-full bg-white flex flex-col items-center justify-center">
-              <span className="text-[15px] font-bold leading-none">{totalTournaments}</span>
-              <span className="text-[8px] text-[var(--text-muted)] leading-none">站</span>
-            </div>
-          </div>
-          <span className="text-[10px] text-[var(--text-muted)]">参赛站</span>
-        </div>
-
-        {/* 胜率 — 环形图 */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="relative w-14 h-14">
-            <div
-              className="w-14 h-14 rounded-full"
-              style={{
-                background: `conic-gradient(#3b82f6 ${winRateDeg}deg, #e5e7eb ${winRateDeg}deg)`,
-              }}
-            />
-            <div className="absolute inset-[4px] rounded-full bg-white flex flex-col items-center justify-center">
-              <span className="text-[13px] font-bold leading-none">{winRate}%</span>
-            </div>
-          </div>
-          <span className="text-[10px] text-[var(--text-muted)]">胜率</span>
-        </div>
-
-        {/* 冠军数 */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-14 h-14 flex flex-col items-center justify-center rounded-full bg-amber-50 border-2 border-amber-200">
-            <span className="text-xl leading-none">🏆</span>
-            <span className="text-[14px] font-bold text-amber-700 leading-none">{titles}</span>
-          </div>
-          <span className="text-[10px] text-[var(--text-muted)]">冠军数</span>
-        </div>
-
-        {/* 当前排名 */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-14 h-14 flex flex-col items-center justify-center rounded-full bg-purple-50 border-2 border-purple-200">
-            <span className="text-[10px] text-purple-400 leading-none">WTA</span>
-            <span className="text-[18px] font-bold text-purple-700 leading-none">#{player.rank}</span>
-          </div>
-          <span className="text-[10px] text-[var(--text-muted)]">当前排名</span>
-        </div>
-
-        {/* 战绩 */}
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-14 h-14 flex flex-col items-center justify-center rounded-full bg-emerald-50 border-2 border-emerald-200">
-            <span className="text-[11px] font-bold text-emerald-700 leading-none">{totalWins}W</span>
-            <span className="text-[10px] text-[var(--text-muted)] leading-none">{totalLosses}L</span>
-          </div>
-          <span className="text-[10px] text-[var(--text-muted)]">胜负</span>
-        </div>
-
-      </div>
-    </div>
-  );
-}
-
-// ── 功能 B：赛季对决回顾 ──────────────────────────────────
-
-interface H2HConflict {
-  playerA: Player;
-  playerB: Player;
-  tournamentName: string;
-  tournamentId: string | null;
-  roundA: string;
-  roundB: string;
-}
-
-function buildH2H(followedPlayers: Player[], scheduleMap: PlayerScheduleMap): H2HConflict[] {
-  if (followedPlayers.length < 2) return [];
-  const conflicts: H2HConflict[] = [];
-  const seen = new Set<string>();
-
-  for (let i = 0; i < followedPlayers.length; i++) {
-    for (let j = i + 1; j < followedPlayers.length; j++) {
-      const pA = followedPlayers[i];
-      const pB = followedPlayers[j];
-      const schedA = scheduleMap[pA.id];
-      const schedB = scheduleMap[pB.id];
-      if (!schedA || !schedB) continue;
-
-      // 找她们参加过的共同赛事（以 tournamentId 或 name 匹配）
-      for (const rA of schedA.results) {
-        for (const rB of schedB.results) {
-          const matchById = rA.tournamentId && rB.tournamentId && rA.tournamentId === rB.tournamentId;
-          const matchByName = !matchById && rA.name.toUpperCase() === rB.name.toUpperCase();
-          if (!matchById && !matchByName) continue;
-
-          const key = `${pA.id}-${pB.id}-${rA.tournamentId ?? rA.name}`;
-          if (seen.has(key)) continue;
-          seen.add(key);
-
-          const tournamentName =
-            TOURNAMENT_NAME_CN[rA.name.toUpperCase()] || rA.name;
-
-          conflicts.push({
-            playerA: pA,
-            playerB: pB,
-            tournamentName,
-            tournamentId: rA.tournamentId ?? rB.tournamentId ?? null,
-            roundA: rA.bestRound,
-            roundB: rB.bestRound,
-          });
-        }
-      }
-    }
-  }
-  return conflicts;
-}
-
-interface HeadToHeadSectionProps {
-  followedPlayers: Player[];
-  scheduleMap: PlayerScheduleMap;
-}
-
-function HeadToHeadSection({ followedPlayers, scheduleMap }: HeadToHeadSectionProps) {
-  const conflicts = useMemo(() => buildH2H(followedPlayers, scheduleMap), [followedPlayers, scheduleMap]);
-  if (conflicts.length === 0) return null;
-
-  return (
-    <div className="mb-8">
-      <div className="flex items-center gap-2 mb-3">
-        <Swords size={16} className="text-rose-500" />
-        <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>赛季交锋</h2>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {conflicts.map((c, i) => {
-          const nameA = c.playerA.nameCn || c.playerA.displayName;
-          const nameB = c.playerB.nameCn || c.playerB.displayName;
-          const roundALabel = c.playerA ? (ROUND_CN[c.roundA] ?? c.roundA) : '—';
-          const roundBLabel = c.playerB ? (ROUND_CN[c.roundB] ?? c.roundB) : '—';
-          const isChampA = c.roundA === 'F' && scheduleMap[c.playerA.id]?.results
-            .find(r => (r.tournamentId ?? r.name) === (c.tournamentId ?? c.tournamentName))?.isChampion;
-          const isChampB = c.roundB === 'F' && scheduleMap[c.playerB.id]?.results
-            .find(r => (r.tournamentId ?? r.name) === (c.tournamentId ?? c.tournamentName))?.isChampion;
-
-          return (
-            <div key={i} className="card-flat p-4 flex flex-col gap-2">
-              <div className="text-xs font-medium text-[var(--text-muted)] text-center">@ {c.tournamentName}</div>
-              <div className="flex items-center justify-between gap-2">
-                {/* Player A */}
-                <div className="flex flex-col items-center gap-1 flex-1 min-w-0">
-                  {c.playerA.headshot && (
-                    <img src={c.playerA.headshot} alt="" className="w-10 h-10 rounded-full object-cover border-2 border-black/8" />
-                  )}
-                  <span className="text-xs font-semibold text-center truncate max-w-full">{nameA}</span>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                    isChampA ? 'bg-amber-100 text-amber-700' :
-                    c.roundA === 'S' ? 'bg-blue-50 text-blue-700' :
-                    c.roundA === 'Q' ? 'bg-green-50 text-green-700' :
-                    'bg-black/5 text-[var(--text-secondary)]'
-                  }`}>
-                    {isChampA ? '🏆冠军' : roundALabel}
-                  </span>
-                </div>
-
-                {/* VS */}
-                <div className="text-sm font-bold text-rose-400">🆚</div>
-
-                {/* Player B */}
-                <div className="flex flex-col items-center gap-1 flex-1 min-w-0">
-                  {c.playerB.headshot && (
-                    <img src={c.playerB.headshot} alt="" className="w-10 h-10 rounded-full object-cover border-2 border-black/8" />
-                  )}
-                  <span className="text-xs font-semibold text-center truncate max-w-full">{nameB}</span>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
-                    isChampB ? 'bg-amber-100 text-amber-700' :
-                    c.roundB === 'S' ? 'bg-blue-50 text-blue-700' :
-                    c.roundB === 'Q' ? 'bg-green-50 text-green-700' :
-                    'bg-black/5 text-[var(--text-secondary)]'
-                  }`}>
-                    {isChampB ? '🏆冠军' : roundBLabel}
-                  </span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ── 功能 C：赛季高光 ─────────────────────────────────────
-
-interface HighlightItem {
-  result: ScheduleResult;
-  tournamentName: string;
-}
-
-interface SeasonHighlightSectionProps {
-  followedPlayers: Player[];
-  scheduleMap: PlayerScheduleMap;
-}
-
-function SeasonHighlightSection({ followedPlayers, scheduleMap }: SeasonHighlightSectionProps) {
-  const now = new Date();
-
-  return (
-    <div className="mb-8">
-      <div className="flex items-center gap-2 mb-3">
-        <Star size={16} className="text-amber-500" />
-        <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>赛季高光</h2>
-      </div>
-      <div className="space-y-4">
-        {followedPlayers.map(player => {
-          const schedule = scheduleMap[player.id];
-          if (!schedule) return null;
-
-          // 只显示当年高光
-          const thisYr = new Date().getFullYear();
-          const highlights: HighlightItem[] = schedule.results
-            .filter(r => {
-              const d = new Date(r.startDate);
-              if (d > now || d.getFullYear() !== thisYr) return false;
-              return r.isChampion || r.bestRound === 'F' || r.bestRound === 'S' || r.bestRound === 'Q';
-            })
-            .map(r => ({
-              result: r,
-              tournamentName: TOURNAMENT_NAME_CN[r.name.toUpperCase()] || r.name,
-            }))
-            .sort((a, b) => new Date(b.result.startDate).getTime() - new Date(a.result.startDate).getTime());
-
-          if (highlights.length === 0) return null;
-
-          const yrResults = schedule.results.filter(r => r.startDate && new Date(r.startDate).getFullYear() === thisYr);
-          const yrTournaments = schedule.thisYearTournaments ?? yrResults.length;
-          const yrTitles = schedule.thisYearTitles ?? yrResults.filter(r => r.isChampion).length;
-          const yrW = schedule.thisYearWins ?? schedule.totalWins;
-          const yrL = schedule.thisYearLosses ?? schedule.totalLosses;
-          const totalMatches = yrW + yrL;
-          const winRate = totalMatches > 0
-            ? Math.round((yrW / totalMatches) * 100)
-            : 0;
-
-          return (
-            <div key={player.id} className="rounded-2xl overflow-hidden border border-white/60 shadow-sm" style={{ background: 'rgba(255,255,255,0.7)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}>
-              {/* 球员卡片头部 */}
-              <div className="flex items-center gap-2.5 p-4 pb-3 border-b border-black/5">
-                {player.headshot && (
-                  <img src={player.headshot} alt="" className="w-9 h-9 rounded-full object-cover border border-black/8" />
-                )}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold">{player.nameCn || player.displayName}</span>
-                    <span className="text-xs text-[var(--text-muted)]">{getCountryFlag(player.country)} #{player.rank}</span>
-                  </div>
-                  {/* 赛季摘要统计 */}
-                  <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-[var(--text-muted)]">
-                    <span>{yrTournaments}站</span>
-                    <span className="text-black/20">·</span>
-                    <span>{yrW}胜{yrL}负</span>
-                    <span className="text-black/20">·</span>
-                    <span>胜率{winRate}%</span>
-                    {yrTitles > 0 && (
-                      <>
-                        <span className="text-black/20">·</span>
-                        <span className="text-amber-600 font-medium">🏆{yrTitles}冠</span>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* 高光列表 */}
-              <div className="divide-y divide-black/5">
-                {highlights.map((item, idx) => {
-                  const { result, tournamentName } = item;
-                  const isChamp = result.isChampion;
-
-                  // 只有夺冠有特殊样式，其他统一简洁
-                  const rowStyle = isChamp
-                    ? 'bg-gradient-to-r from-amber-50/60 to-transparent backdrop-blur-sm'
-                    : '';
-
-                  // 成绩文字
-                  const badgeText = isChamp ? '夺冠' : result.bestRound === 'F' ? '决赛' : result.bestRound === 'S' ? '半决赛' : '八强';
-                  const badgeColor = isChamp
-                    ? 'text-amber-700 font-semibold'
-                    : 'text-[var(--text-secondary)]';
-
-                  return (
-                    <div key={idx} className={`flex items-start gap-2 px-3 py-3 md:items-center md:gap-3 md:px-4 ${rowStyle}`}>
-                      {/* 左侧 emoji */}
-                      <span className="text-base flex-shrink-0 w-6 text-center">
-                        {isChamp ? '🏆' : result.bestRound === 'F' ? '⭐' : result.bestRound === 'S' ? '💪' : '💥'}
-                      </span>
-
-                      {/* 中间赛事名 */}
-                      <div className="flex-1 min-w-0">
-                        <span className={`text-sm font-medium ${isChamp ? 'font-semibold text-amber-800' : 'text-[var(--text-primary)]'}`}>{tournamentName}</span>
-                      </div>
-
-                      {/* 右侧成绩+日期 */}
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        <span className={`text-xs ${badgeColor}`}>{badgeText}</span>
-                        <span className="text-[11px] text-[var(--text-muted)]">{formatDotDate(result.startDate)}</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ── 赛事时间轴卡片 ─────────────────────────────────────────
-
-interface TimelineEntry {
-  month: number;
-  tournament: Tournament | null;
-  result: ScheduleResult | null;
-  isPast: boolean;
-  isOngoing: boolean;
-  isFuturePredicted: boolean;
-  isBucketListed: boolean;
-}
-
-interface TimelineCardProps {
-  entry: TimelineEntry;
-  isFirst: boolean;
-  isLast: boolean;
-}
-
-function TimelineCard({ entry, isFirst, isLast }: TimelineCardProps) {
-  const { result, tournament, isPast, isOngoing, isFuturePredicted, isBucketListed } = entry;
-
-  const isChampion = result?.isChampion ?? false;
-  const startDateStr = result?.startDate ?? tournament?.dateStart ?? '';
-  const startDate = startDateStr ? new Date(startDateStr) : null;
-  const tournamentName = tournament?.nameCn ?? tournament?.name ?? TOURNAMENT_NAME_CN[(result?.name ?? '').toUpperCase()] ?? result?.name ?? '—';
-  const city = tournament?.cityCn ?? tournament?.city ?? '';
-  // 级别推断：优先用赛事数据，没有则根据名称推断
-  const inferLevel = (name: string): string | undefined => {
-    const upper = name.toUpperCase();
-    if (upper.includes('125')) return 'WTA125';
-    return 'WTA250'; // 默认未匹配的都是 WTA 250
-  };
-  const level = tournament?.level ?? (result?.name ? inferLevel(result.name) : undefined);
-  const surface = tournament?.surface;
-  const roundCn = result?.bestRound ? (ROUND_CN[result.bestRound] ?? result.bestRound) : null;
-
-  const cardClass = isChampion
-    ? 'relative rounded-xl border-2 border-amber-400 p-3 shadow-md min-h-[72px]'
-    : isFuturePredicted
-    ? 'relative rounded-xl border border-dashed border-black/20 p-3 opacity-70 min-h-[72px]'
-    : 'relative card-flat p-3 min-h-[72px]';
-
-  const cardBg = isChampion
-    ? 'bg-gradient-to-br from-amber-50 to-yellow-50'
-    : isFuturePredicted
-    ? 'bg-white/60'
-    : '';
-
-  return (
-    <div className="flex items-start gap-2 md:gap-3">
-      <div className="flex flex-col items-center flex-shrink-0 w-4">
-        {!isFirst && (
-          <div
-            className={`w-px flex-none ${isFuturePredicted ? 'border-l-2 border-dashed border-black/20 h-3' : 'bg-black/15 h-3'}`}
-            style={{ width: 1 }}
-          />
-        )}
-        <div
-          className={`w-3 h-3 rounded-full border-2 flex-shrink-0 ${
-            isOngoing
-              ? 'bg-emerald-500 border-emerald-500 animate-pulse'
-              : isChampion
-              ? 'bg-amber-400 border-amber-400'
-              : isFuturePredicted
-              ? 'bg-white border-black/25'
-              : 'bg-white border-black/30'
-          }`}
-        />
-        {!isLast && (
-          <div
-            className={`flex-1 min-h-4 ${isFuturePredicted ? 'border-l-2 border-dashed border-black/20' : 'bg-black/15'}`}
-            style={{ width: 1 }}
-          />
-        )}
-      </div>
-
-      <div className={`flex-1 mb-3 ${cardClass} ${cardBg}`}>
-        {isChampion && (
-          <div className="absolute -top-2 -right-2 text-lg">🏆</div>
-        )}
-        {isBucketListed && (
-          <div className="flex items-center gap-1 text-[10px] text-[var(--tennis-green)] font-medium bg-pink-50 px-1.5 py-0.5 rounded-full mt-1 w-fit ml-auto">
-            💕 你也想去
-          </div>
-        )}
-
-        <div className="flex items-start gap-2">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              {tournament ? (
-                <Link
-                  href={`/tournaments/${tournament.id}`}
-                  className={`text-sm font-semibold hover:text-[var(--tennis-green)] transition-colors ${isChampion ? 'text-amber-800' : ''}`}
-                >
-                  {tournamentName}
-                </Link>
-              ) : (
-                <span className={`text-sm font-semibold ${isChampion ? 'text-amber-800' : ''}`}>
-                  {tournamentName}
-                </span>
-              )}
-
-              {level && (
-                <span className={`badge text-[10px] ${LEVEL_BADGE[level] ?? ''}`}>
-                  {LEVEL_LABELS[level]}
-                </span>
-              )}
-
-              {isOngoing && (
-                <span className="flex items-center gap-1 text-[10px] text-emerald-600 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block" />
-                  进行中
-                </span>
-              )}
-
-              {isFuturePredicted && (
-                <span className="text-[10px] text-[var(--text-muted)] bg-black/5 px-1.5 py-0.5 rounded-full">
-                  参赛待确认
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2 mt-0.5 text-xs text-[var(--text-muted)]">
-              {city && (
-                <span className="flex items-center gap-1">
-                  <MapPin size={10} />
-                  {city}
-                </span>
-              )}
-              {surface && <span>{SURFACE_CN[surface] ?? surface}</span>}
-              {startDate && (
-                <span>{formatDotDate(result?.startDate ?? tournament?.dateStart ?? '')}</span>
-              )}
-            </div>
-          </div>
-
-          <div className="ml-1 flex flex-shrink-0 flex-col items-end gap-0.5 text-right md:ml-2">
-            {isChampion ? (
-              <span className="text-xs font-semibold text-amber-700">🏆 冠军</span>
-            ) : roundCn ? (
-              <span className="text-xs text-[var(--text-secondary)]">{roundCn}</span>
-            ) : isFuturePredicted && tournament ? (
-              <span className="text-xs text-[var(--text-muted)]">
-                {getDaysUntil(tournament.dateStart) > 0
-                  ? `${getDaysUntil(tournament.dateStart)}天后`
-                  : '即将开始'}
-              </span>
-            ) : null}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── 主组件 ────────────────────────────────────────────────
-
 export function FollowPageClient({ players, tournaments }: Props) {
-  const { followedPlayers, unfollowPlayer, reorderFollowedPlayers, bucketList } = useAppStore();
+  const { followedPlayers, reorderFollowedPlayers, bucketList } = useAppStore();
   const followConfirm = useFollowConfirm();
   const [activeTab, setActiveTab] = useState<string | null>(null);
 
@@ -673,131 +108,34 @@ export function FollowPageClient({ players, tournaments }: Props) {
 
   const currentPlayerId = followedPlayerData.find(p=>p.id===activeTab)?.id ?? followedPlayerData[0]?.id;
   const currentPlayer = followedPlayerData.find(p => p.id === currentPlayerId);
-  const followedPlayerIds = useMemo(
-    () => followedPlayers.map(player => player.playerId),
-    [followedPlayers],
-  );
-  const [scheduleMap, setScheduleMap] = useState<PlayerScheduleMap>(staticScheduleMap);
-  const [scheduleLoading, setScheduleLoading] = useState(true);
+  const [season,setSeason]=useState(Math.min(latestSeason,new Date().getFullYear()));
+  const [view,setView]=useState('赛历');
+  const [cache,setCache]=useState<PlayerScheduleMap>({});
+  const key=currentPlayerId+'-'+season;
+  const [failed,setFailed]=useState('');
+  const live=cache[key];
+  useEffect(()=>{
+    if (!currentPlayerId || live || season>new Date().getFullYear()) return;
+    const controller=new AbortController();
+    fetch('/api/player-stats/'+encodeURIComponent(currentPlayerId)+'?season='+season,{signal:controller.signal})
+      .then(res=>{if(!res.ok) throw Error();return res.json()})
+      .then(value=>{if(!controller.signal.aborted) setCache(prev=>({...prev,[key]:value}))})
+      .catch(()=>{if(!controller.signal.aborted) setFailed(key)});
+    return ()=>controller.abort();
+  },[currentPlayerId,season,key,live]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    Promise.all(followedPlayerIds.map(async id => {
-      try {
-        const response = await fetch(`/api/player-stats/${encodeURIComponent(id)}`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return [id, await response.json() as PlayerScheduleData] as const;
-      } catch (error) {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) {
-          console.error(`Failed to load live stats for ${id}, using static fallback:`, error);
-        }
-        return [id, staticScheduleMap[id]] as const;
-      }
-    }))
-      .then(entries => {
-        if (controller.signal.aborted) return;
-        setScheduleMap(current => ({
-          ...current,
-          ...Object.fromEntries(entries.filter((entry): entry is readonly [string, PlayerScheduleData] => Boolean(entry[1]))),
-        }));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setScheduleLoading(false);
-      });
-
-    return () => controller.abort();
-  }, [followedPlayerIds]);
-
-  // 我的旅程 tournamentId 集合
-  const bucketListIds = useMemo(
-    () => new Set(bucketList.map(b => b.tournamentId)),
-    [bucketList]
-  );
-
-  // ── 当前球员时间轴
-  const timeline = (() => {
-    if (!currentPlayer) return [];
-    const schedule = scheduleMap[currentPlayer.id];
-    const now = new Date();
-    const entries: (TimelineEntry & { idx: number })[] = [];
-    const tournamentMap = new Map<string, Tournament>(tournaments.map(t => [t.id, t]));
-
-    if (schedule) {
-      const thisYr = new Date().getFullYear();
-      for (const result of schedule.results) {
-        // 只显示当年数据
-        if (result.startDate && new Date(result.startDate).getFullYear() !== thisYr) continue;
-        const t = result.tournamentId
-          ? tournamentMap.get(result.tournamentId.replace(/-\d{4}$/, '') + (thisYr===2026?'':'-'+thisYr)) ?? null
-          : (result.name ? (TOURNAMENT_BY_NAME[result.name.toUpperCase()] ?? null) : null);
-        const startDate = new Date(result.startDate);
-        const endDate = t ? new Date(t.dateEnd) : new Date(result.startDate);
-        endDate.setDate(endDate.getDate() + 7);
-        const isOngoing = t ? eventTiming(t, now).status === 'ongoing' : false;
-        const isPast = now > endDate;
-        entries.push({
-          month: startDate.getMonth() + 1,
-          tournament: t,
-          result,
-          isPast: isPast && !isOngoing,
-          isOngoing,
-          isFuturePredicted: false,
-          isBucketListed: t ? bucketListIds.has(t.id) : false,
-          idx: 0,
-        });
-      }
-    }
-
-    const participatedIds = new Set(entries.map(e=>e.tournament?.id));
-    for (const t of tournaments) {
-      if (participatedIds.has(t.id)) continue;
-      if (eventTiming(t, now).status !== 'upcoming') continue;
-      if (t.level !== 'GS' && t.level !== 'WTA1000') continue;
-      entries.push({
-        month: new Date(t.dateStart).getMonth() + 1,
-        tournament: t,
-        result: null,
-        isPast: false,
-        isOngoing: false,
-        isFuturePredicted: true,
-        isBucketListed: bucketListIds.has(t.id),
-        idx: 0,
-      });
-    }
-
-    entries.sort((a, b) => {
-      const dateA = a.result?.startDate ?? a.tournament?.dateStart ?? '';
-      const dateB = b.result?.startDate ?? b.tournament?.dateStart ?? '';
-      return new Date(dateA).getTime() - new Date(dateB).getTime();
-    });
-    entries.forEach((e, i) => { e.idx = i; });
-    return entries;
-  })();
-
-  // 按月份分组
-  const timelineByMonth = (() => {
-    const groups: { month: string; entries: typeof timeline }[] = [];
-    for (const entry of timeline) {
-      const year = (entry.result?.startDate || entry.tournament?.dateStart || '').slice(0,4);
-      const month = year + ' · ' + entry.month;
-      if(groups.at(-1)?.month!==month) groups.push({month,entries:[]});
-      groups[groups.length-1].entries.push(entry);
-    }
-    return groups;
-  })();
-
-  // ── 我和球员的交集
-  const intersection = (() => {
-    if (!currentPlayer) return [];
-    const schedule = scheduleMap[currentPlayer.id];
-    if (!schedule) return [];
-    return timeline.flatMap(({tournament,result,isBucketListed}) =>
-      tournament && result && isBucketListed ? [{tournament,result}] : []);
-  })();
-
+  const seasonEvents=tournaments.filter(t=>t.dateStart.startsWith(season+'-'));
+  const inSeason=(r:ScheduleResult)=>r.startDate?.startsWith(season+'-');
+  const fresh=live?.results.filter(inSeason)??[];
+  const schedule=fresh.length?live:staticScheduleMap[currentPlayerId??''];
+  const results=(schedule?.results??[]).filter(inSeason).map(r=>{
+    const slug=r.tournamentId?.replace(/-\d{4}$/,'');
+    const event=seasonEvents.find(t=>slug?t.id.replace(/-\d{4}$/,'')===slug:t.name.toUpperCase()===r.name.toUpperCase());
+    return {r,event,saved:!!event && bucketList.some(b=>b.tournamentId===event.id)};
+  }).sort((a,b)=>b.r.startDate.localeCompare(a.r.startDate));
+  const titles=results.filter(x=>x.r.isChampion).length;
+  const shown=results.filter(({r,saved})=>view==='赛历'||(view==='高光'?(r.isChampion||['F','S','SF'].includes(r.bestRound)):saved));
+  const pending=!live && failed!==key && season<=new Date().getFullYear();
   // ── 空状态
   if (followedPlayerData.length === 0) {
     return (
@@ -856,7 +194,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
       <div className="player-tabs">
         {followedPlayerData.map((player, idx) => {
           const isActive = currentPlayerId === player.id;
-          const ps = scheduleLoading ? undefined : scheduleMap[player.id];
+
           const isDragging = dragIdx === idx;
           const isDragTarget = dragOverIdx === idx && dragIdx !== idx;
           const isBouncing = bouncingIdx === idx;
@@ -916,7 +254,6 @@ export function FollowPageClient({ players, tournaments }: Props) {
                   <div className="text-sm font-semibold truncate">{player.nameCn || player.displayName}</div>
                   <div className={`text-[11px] mt-0.5 ${isActive ? 'text-white/70' : 'text-[var(--text-muted)]'}`}>
                     #{player.rank} {getCountryFlag(player.country)}
-                    {ps && (ps.thisYearTitles ?? ps.titles) > 0 && <span className="ml-1">🏆{ps.thisYearTitles ?? ps.titles}</span>}
                   </div>
                 </div>
                 <span
@@ -935,122 +272,36 @@ export function FollowPageClient({ players, tournaments }: Props) {
         })}
       </div>
 
-      {/* ── 当前球员内容区 ── */}
-      {currentPlayer && (
-        <>
-          {/* 功能 A：数据看板 */}
-          {scheduleLoading ? (
-            <div className="card-flat p-6 mb-5 text-center text-sm text-[var(--text-muted)]">
-              赛季数据加载中...
-            </div>
-          ) : (
-            <StatsDashboard player={currentPlayer} scheduleMap={scheduleMap} />
-          )}
 
-          {/* 赛季故事线 */}
-          <div className="mb-6">
-            <div className="flex items-center gap-2 mb-1">
-              <Calendar size={16} className="text-[var(--tennis-green)]" />
-              <h2 className="text-base font-semibold tracking-tight md:text-lg" style={{ fontFamily: "var(--font-serif)" }}>
-                {currentPlayer.nameCn || currentPlayer.displayName} · 赛历
-              </h2>
-            </div>
-
-
-            {scheduleLoading ? (
-              <div className="card-flat p-6 text-center text-sm text-[var(--text-muted)]">
-                参赛记录加载中...
-              </div>
-            ) : timelineByMonth.length === 0 ? (
-              <div className="card-flat p-6 text-center text-sm text-[var(--text-muted)]">
-                暂无赛事数据
-              </div>
-            ) : (
-              <div>
-                {timelineByMonth.map(group => (
-                  <div key={group.month} className="mb-2 flex gap-2 md:gap-4">
-                    <div className="w-16 flex-shrink-0 pt-2 text-right md:w-20">
-                      <span className="text-xs font-semibold text-[var(--text-muted)] leading-none">
-                        {group.month}月
-                      </span>
-                    </div>
-                    <div className="flex-1">
-                      {group.entries.map((entry, i) => (
-                        <TimelineCard
-                          key={`${entry.result?.tournamentId ?? entry.tournament?.id ?? i}-${i}`}
-                          entry={entry}
-                          isFirst={entry.idx === 0}
-                          isLast={entry.idx === timeline.length - 1}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+      {currentPlayer && <>
+        <div className="season-line">
+          <Link href={'/players/'+currentPlayer.id}>{currentPlayer.nameCn||currentPlayer.displayName} ↗</Link>
+          <select aria-label="选择赛季" value={season} onChange={e=>setSeason(Number(e.target.value))}>
+            {[2027,2026].map(y=><option key={y} value={y}>{y} 赛季</option>)}
+          </select>
+        </div>
+        {!!results.length && <p className="season-summary">
+          {results.length} 站　{titles} 冠
+          {fresh.length>0 && live.thisYearWins!=null && live.thisYearLosses!=null &&
+            <>　{live.thisYearWins} 胜 {live.thisYearLosses} 负</>}
+        </p>}
+        <nav className="season-tabs">{['赛历','高光','我的旅程'].map(v=>
+          <button key={v} aria-pressed={view===v} onClick={()=>setView(v)}>{v}</button>)}</nav>
+        {!shown.length && <div className="py-8 text-sm">
+          {!results.length?(pending?'正在加载…':failed===key?'参赛记录暂时无法加载':season+' 赛季暂无参赛记录'):
+            view==='高光'?'本赛季暂无四强及以上成绩':'本赛季暂无匹配的旅程'}
+          <Link className="block mt-4 underline" href={'/tournaments?season='+season}>查看 {season} 赛历</Link>
+        </div>}
+        {shown.map(({r,event},i)=>{
+          const name=event?.nameCn||TOURNAMENT_NAME_CN[r.name.toUpperCase()]||r.name;
+          return <div className="season-stop" key={r.startDate+r.name+i}>
+            <time>{r.startDate.slice(5,10).replace('-','.')}</time>
+            {event?<Link href={'/tournaments/'+event.id}>{name}</Link>:<span>{name}</span>}
+            <strong>{r.isChampion?'冠军':r.bestRound==='F'?'决赛':ROUND_CN[r.bestRound]||r.bestRound}</strong>
+            {event?.liveTennisId && <Link href={'/draws?season='+season+'&event='+event.id}>签表 ↗</Link>}
           </div>
-
-          {/* 赛季高光 */}
-          {!scheduleLoading && (
-            <SeasonHighlightSection followedPlayers={followedPlayerData} scheduleMap={scheduleMap} />
-          )}
-
-          {/* 旅程中的比赛（放最后） */}
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-3">
-              <Heart size={16} className="text-[var(--tennis-green)]" />
-              <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>旅程中的比赛</h2>
-            </div>
-
-            {intersection.length > 0 ? (
-              <div className="card-flat p-4 mb-3 ">
-                <div className="space-y-2">
-                  {intersection.map(({ tournament: t, result }, intIdx) => {
-                    const now = new Date();
-                    const isFuture = new Date(t.dateStart) > now;
-                    const days = isFuture ? getDaysUntil(t.dateStart) : null;
-                    return (
-                      <Link key={`overlap-${t.id}-${intIdx}`} href={`/tournaments/${t.id}`} className="flex items-center gap-3 group">
-                        <div className="flex-1 min-w-0">
-                          <span className="text-sm font-medium group-hover:text-[var(--tennis-green)] transition-colors">
-                            {t.nameCn ?? t.name}
-                          </span>
-                          <span className={`ml-2 badge text-[10px] ${LEVEL_BADGE[t.level] ?? ''}`}>
-                            {LEVEL_LABELS[t.level]}
-                          </span>
-                        </div>
-                        <div className="text-xs text-[var(--text-muted)] flex-shrink-0">
-                          {result?.isChampion
-                            ? '🏆 夺冠'
-                            : result?.bestRound
-                            ? ROUND_CN[result.bestRound] ?? result.bestRound
-                            : isFuture && days !== null
-                            ? `${days} 天后`
-                            : formatCnDate(t.dateStart)}
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : (
-              <div className="card-flat p-5 text-center">
-                <p className="text-sm text-[var(--text-secondary)]">
-                  暂时没有匹配的参赛记录
-                </p>
-                <Link
-                  href="/bucket-list"
-                  className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-[var(--tennis-green)]"
-                >
-                  <Heart size={14} />
-                  前往我的旅程
-                </Link>
-              </div>
-            )}
-          </div>
-        </>
-      )}
-
+        })}
+      </>}
       <FollowDialogs
         state={followConfirm.state}
         confirmFollow={followConfirm.confirmFollow}

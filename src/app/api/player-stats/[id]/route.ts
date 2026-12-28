@@ -197,7 +197,9 @@ export async function GET(
     return NextResponse.json({ error: 'Player not found' }, { status: 404 });
   }
 
-  const year = new Date().getFullYear();
+  const requested = new URL(_request.url).searchParams.get('season');
+  const year = requested ? Number(requested) : new Date().getFullYear();
+  if (requested && ![2026,2027].includes(year)) return NextResponse.json({error:'Invalid season'}, {status:400});
   try {
     const liveTournaments = await fetchLiveTennisPlayerSeason(player.wtaId, year);
     const tournaments = liveTournaments.map(tournament => ({
@@ -210,7 +212,9 @@ export async function GET(
   }
 
   try {
-    const tournaments = await fetchWtaFallback(player.wtaId, year);
+    const tournaments = requested
+      ? summarizeWtaMatches((await fetchWtaMatches(player.wtaId,year)).filter(m=>m.StartDate?.startsWith(String(year))))
+      : await fetchWtaFallback(player.wtaId, year);
     return NextResponse.json(buildStatsResponse(tournaments, year, 'wta'));
   } catch (error) {
     console.error(`Player stats fetch error (${id}):`, error);

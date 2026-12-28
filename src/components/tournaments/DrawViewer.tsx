@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BracketView } from './BracketView';
 import { parseDraw, type DrawData as ParsedDrawData } from '@/lib/parseDraw';
 
@@ -37,7 +37,7 @@ export function DrawViewer({ liveTennisId, year = 2026, completed }: Props) {
   const [activePart, setActivePart] = useState('');
   const [retry,setRetry] = useState(0);
   const [failed,setFailed] = useState(false);
-  const fallbackRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     const controller = new AbortController();
@@ -83,20 +83,19 @@ export function DrawViewer({ liveTennisId, year = 2026, completed }: Props) {
   const [page,setPage] = useState(0);
   const [query, setQuery] = useState('');
 
-  useEffect(() => {
-    if (!fallbackRef.current || parsedDraw || !activePart) return;
-    fallbackRef.current.querySelectorAll<HTMLElement>('.cDrawPart').forEach(part => {
-      part.style.display = part.getAttribute('data-id') === activePart ? '' : 'none';
-    });
-    fallbackRef.current.querySelectorAll<HTMLImageElement>(
-      '.cDrawPart:not([style*="none"]) img[data-original]',
-    ).forEach(image => {
-      const source = image.getAttribute('data-original');
-      if (source) image.src = source;
-    });
-  }, [activePart, data, parsedDraw]);
+  const [tree,setTree]=useState(false);
+  const directory = useMemo(()=>{
+    if (!data?.html || parsedDraw || !activePart) return [];
+    const doc = new DOMParser().parseFromString(data.html,'text/html');
+    const parts = Array.from(doc.querySelectorAll('.cDrawPart')).filter(el=>el.getAttribute('data-id')===activePart);
+    const text=(el:Element|null)=>el?.textContent?.trim().replace(/\s+/g,' ')||'';
+    return parts.flatMap(part=>Array.from(part.querySelectorAll('.cDrawEntry, .cDrawTrophyDiv')).map(el=>({
+      label:text(el.querySelector('.cDrawEntryRank,.cDrawTrophyYear')),
+      name:Array.from(el.querySelectorAll('.cDrawEntryPlayer,.cDrawTrophyName')).map(text).join(' · '),
+    }))).filter(row=>row.name);
+  },[activePart,data,parsedDraw]);
 
-  const handlePartClick = useCallback((part: string) => { setRound(null); setPage(0); setQuery(""); setActivePart(part); }, []);
+  const handlePartClick = useCallback((part: string) => { setTree(false); setRound(null); setPage(0); setQuery(""); setActivePart(part); }, []);
 
   if (loading) {
     return (
@@ -123,54 +122,48 @@ export function DrawViewer({ liveTennisId, year = 2026, completed }: Props) {
   const rounds=parsedDraw?.rounds??[];
   const selected=round??(completed?rounds.length-1:0);
   const term=query.trim().toLowerCase();
+  const drawTree=tree&&!term;
+  const start=drawTree?Math.min(selected,Math.max(0,rounds.length-3)):selected;
   const rows=rounds.flatMap((r,i)=>r.matches.filter(m=>term?
     [m.player1,m.player2].some(p=>[p.name,p.nameCn].join(' ').toLowerCase().includes(term)):i===selected
   ).map(m=>({m,label:names[r.name]||r.name})));
-  const visibleParts = data.isCombined
-    ? data.parts.filter(part => ['TM', 'WS', 'MS', 'WD', 'MD', 'QS', 'PS', 'WS_ENTRY', 'MS_ENTRY', 'TROPHY'].includes(part))
-    : data.parts;
-
+  const people=directory.filter(item=>(item.name+' '+item.label).toLowerCase().includes(term));
+  const size=drawTree?4:parsedDraw?6:10;
+  const count=drawTree?rounds[start]?.matches.length:parsedDraw?rows.length:people.length;
+  const pages=Math.ceil(count/size);
+  const pager=pages>1 && <div className="match-pages">
+    <button disabled={!page} onClick={()=>setPage(page-1)}>上一{drawTree?'区':'页'}</button>
+    {page+1} / {pages}
+    <button disabled={page+1>=pages} onClick={()=>setPage(page+1)}>下一{drawTree?'区':'页'}</button>
+  </div>;
+  const search=<input type="search" aria-label="查找球员" placeholder={parsedDraw?'搜索全部轮次':'搜索名单'} value={query}
+    onChange={e=>{setQuery(e.target.value);setPage(0)}}/>;
   return (
     <div className="py-8">
       <h2 className="mb-4 font-noto-serif text-2xl font-bold text-gray-900">签表</h2>
 
       {data.drawNotPublished && <p className="mb-4 text-sm italic text-gray-400">{completed?'暂无本站历史签表':'签表尚未公布'}</p>}
 
-      {visibleParts.length > 1 && (
-        <div className="draw-types flex flex-wrap gap-2">
-          {visibleParts.map(part => (
-            <button
-              key={part}
-              type="button"
-              onClick={() => handlePartClick(part)}
-              className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-all ${
-                activePart === part
-                  ? 'bg-[var(--tennis-green)] text-white'
-                  : 'bg-black/5 text-gray-600 hover:bg-black/10'
-              }`}
-            >
-              {PART_LABELS[part] || part}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {parsedDraw ? (
-        <div className="draw-board">
-          <nav>
-            {rounds.map((r,i)=><button key={i} aria-pressed={!term&&selected===i}
-              onClick={()=>{setRound(i);setPage(0);setQuery('')}}>{names[r.name]||r.name}</button>)}
-            <button aria-pressed={!term&&selected===-1} onClick={()=>{setRound(-1);setPage(0);setQuery('')}}>完整签表</button>
-            <input type="search" aria-label="查找球员" placeholder="搜球员 · 全部轮次" value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}}/>
-          </nav>
-          {selected===-1 && !term ? <BracketView data={parsedDraw}/> : <>
-            {rows.length>8 && <div className="match-pages">
-              <button disabled={!page} onClick={()=>setPage(page-1)}>上一页</button>
-              {page+1} / {Math.ceil(rows.length/8)}
-              <button disabled={(page+1)*8>=rows.length} onClick={()=>setPage(page+1)}>下一页</button>
-            </div>}
+      <div className="draw-board">
+        <nav className="compact-tools">
+          <select aria-label="项目" value={activePart} onChange={e=>handlePartClick(e.target.value)}>
+            {data.parts.map(part=><option value={part} key={part}>{PART_LABELS[part]||part}</option>)}
+          </select>
+          {parsedDraw && <>
+            <select aria-label="轮次" value={term?-1:selected} onChange={e=>{setRound(+e.target.value);setPage(0);setQuery('')}}>
+              {term&&<option value={-1} disabled>全部轮次</option>}
+              {rounds.map((r,i)=><option key={i} value={i}>{names[r.name]||r.name}</option>)}
+            </select>
+            <button aria-pressed={drawTree} onClick={()=>{setTree(!drawTree);setPage(0);setQuery('')}}>{drawTree?'对阵列表':'晋级图'}</button>
+          </>}
+          {search}
+        </nav>
+        {pager}
+        {parsedDraw ? drawTree ? <BracketView data={{rounds:rounds.slice(start,start+3).map((r,i)=>({
+          name:names[r.name]||r.name,matches:r.matches.slice(page*4/(2**i),(page+1)*4/(2**i))
+        }))}}/> : <>
             {!rows.length && <p>没有匹配的对阵</p>}
-            <div className="match-list">{rows.slice(page*8,page*8+8).map(({m,label},i)=>
+            <div className="match-list">{rows.slice(page*size,(page+1)*size).map(({m,label},i)=>
               <article key={i}>
                 <small>{label}</small>
                 <div>{[m.player1,m.player2].map((p,n)=>
@@ -180,59 +173,12 @@ export function DrawViewer({ liveTennisId, year = 2026, completed }: Props) {
                   </div>)}</div>
                 <span>{m.score||m.time}</span>
               </article>)}</div>
-          </>}
-        </div>
-      ) : (
-        <div
-          ref={fallbackRef}
-          className="draw-viewer-fallback overflow-x-auto rounded-xl border border-black/5 bg-white p-3"
-          dangerouslySetInnerHTML={{ __html: data.html }}
-        />
-      )}
-
-      <style jsx global>{`
-        .draw-viewer-fallback {
-          font-family: Inter, sans-serif;
-          font-size: 12px;
-          line-height: 1.4;
-        }
-        .draw-viewer-fallback #iDrawInfo,
-        .draw-viewer-fallback #iDrawPartSelector,
-        .draw-viewer-fallback .cDrawEntryPortraitImg {
-          display: none;
-        }
-        .draw-viewer-fallback table {
-          width: 100%;
-          border-collapse: collapse;
-          table-layout: fixed;
-        }
-        .draw-viewer-fallback td {
-          min-width: 0;
-          padding: 4px 6px;
-          overflow-wrap: anywhere;
-          border: 1px solid rgba(0, 0, 0, 0.04);
-        }
-        .draw-viewer-fallback .cDrawEntryWin,
-        .draw-viewer-fallback .cDrawEntryWin pname {
-          color: var(--tennis-green-dark);
-          font-weight: 700;
-        }
-        .draw-viewer-fallback .cDrawEntryLose,
-        .draw-viewer-fallback .cDrawEntryLose pname {
-          color: #aaa;
-        }
-        .draw-viewer-fallback img.playerFlag {
-          display: inline-block;
-          width: 16px;
-          height: 12px;
-          margin-right: 4px;
-        }
-        .draw-viewer-fallback a {
-          color: inherit;
-          text-decoration: none;
-          pointer-events: none;
-        }
-      `}</style>
+          </> : <div className="draw-directory">
+            {!people.length && <p>{term?'没有匹配的球员':'暂无可显示的数据'}</p>}
+            {people.slice(page*size,(page+1)*size).map((row,i)=>
+              <div key={i}><small>{row.label}</small><span>{row.name}</span></div>)}
+          </div>}
+      </div>
     </div>
   );
 }

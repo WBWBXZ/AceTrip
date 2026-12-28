@@ -399,3 +399,29 @@ header.sticky {background:#faf6eb!important;z-index:60}
  .personal-head h1 {font-size:27px}
  .personal .container-tight {padding-inline:16px}
 }
+
+.season-line,.season-tabs,.season-stop,.draw-directory>div {display:flex;align-items:center;gap:16px}
+.season-line {justify-content:space-between}
+.season-line>a {font:700 23px var(--book)}
+.season-line select,.compact-tools select {padding:10px 6px;border-bottom:1px solid #34523d55;font-size:14px}
+.season-summary {font-size:14px;color:#606751;margin-block:8px}
+.season-tabs {gap:24px;margin-top:16px;border-bottom:1px solid #37583855}
+.season-tabs button {padding:10px 0;color:#626751}
+.season-tabs button[aria-pressed=true] {box-shadow:inset 0 -2px #34533d;color:#204330;font-weight:600}
+.season-stop,.draw-directory>div {border-bottom:1px solid #35503625;min-height:52px;padding-block:8px;font-size:14px}
+.season-stop>:nth-child(2) {flex:1;font:600 16px var(--book)}
+.season-stop time,.draw-directory small {color:#626751;min-width:44px;font-variant-numeric:tabular-nums}
+.season-stop strong {font-size:13px;color:#795330}
+.season-stop a:last-child {padding-block:10px;color:#36543c}
+.draw-directory {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:0 32px}
+.draw-board nav.compact-tools {gap:12px;margin-top:0}
+.draw-board .compact-tools button {background:transparent;color:#36543c;border-bottom:1px solid #34523d55}
+.draw-board .match-list article {line-height:1.5;padding-block:9px}
+@media(max-width:640px){
+ .season-stop,.season-line,.draw-board nav.compact-tools {gap:8px}
+ .season-stop>:nth-child(2) {font-size:14px}
+ .season-line>a {font-size:19px}
+ .draw-board .compact-tools select {max-width:38%;padding-inline:0}
+ .draw-board .compact-tools input {width:100%}
+ .draw-directory>div {min-height:42px}
+}

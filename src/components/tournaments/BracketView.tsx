@@ -3,9 +3,9 @@
 import type { DrawData, Match, Player } from '@/lib/parseDraw';
 
 const CARD_WIDTH = 240;
-const CARD_HEIGHT = 128;
-const COLUMN_GAP = 52;
-const ROW_UNIT = 152;
+const CARD_HEIGHT = 86;
+const COLUMN_GAP = 24;
+const ROW_UNIT = 100;
 
 interface Props {
   data: DrawData;
@@ -73,11 +73,7 @@ function MatchCard({ match }: { match: Match }) {
           {match.score || match.time || (match.player1.bye || match.player2.bye ? '轮空晋级' : 'TBD')}
         </span>
       </div>
-      {match.odds && (
-        <div className="flex h-[20px] items-center border-t border-gray-100 bg-gray-50/70 px-3 text-[10px] font-normal tabular-nums text-gray-500">
-          赔率 {match.odds[0]} / {match.odds[1]}
-        </div>
-      )}
+
     </div>
   );
 }
