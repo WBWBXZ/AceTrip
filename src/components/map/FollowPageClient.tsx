@@ -580,7 +580,7 @@ function TimelineCard({ entry, isFirst, isLast }: TimelineCardProps) {
           <div className="absolute -top-2 -right-2 text-lg">🏆</div>
         )}
         {isBucketListed && (
-          <div className="flex items-center gap-1 text-[10px] text-pink-500 font-medium bg-pink-50 px-1.5 py-0.5 rounded-full mt-1 w-fit ml-auto">
+          <div className="flex items-center gap-1 text-[10px] text-[var(--tennis-green)] font-medium bg-pink-50 px-1.5 py-0.5 rounded-full mt-1 w-fit ml-auto">
             💕 你也想去
           </div>
         )}
@@ -616,7 +616,7 @@ function TimelineCard({ entry, isFirst, isLast }: TimelineCardProps) {
 
               {isFuturePredicted && (
                 <span className="text-[10px] text-[var(--text-muted)] bg-black/5 px-1.5 py-0.5 rounded-full">
-                  预计参赛
+                  参赛待确认
                 </span>
               )}
             </div>
@@ -671,7 +671,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
     .map(fp => players.find(p => p.id === fp.playerId))
     .filter(Boolean) as Player[];
 
-  const currentPlayerId = activeTab || (followedPlayerData.length > 0 ? followedPlayerData[0].id : null);
+  const currentPlayerId = followedPlayerData.find(p=>p.id===activeTab)?.id ?? followedPlayerData[0]?.id;
   const currentPlayer = followedPlayerData.find(p => p.id === currentPlayerId);
   const followedPlayerIds = useMemo(
     () => followedPlayers.map(player => player.playerId),
@@ -711,7 +711,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
     return () => controller.abort();
   }, [followedPlayerIds]);
 
-  // 心愿单 tournamentId 集合
+  // 我的旅程 tournamentId 集合
   const bucketListIds = useMemo(
     () => new Set(bucketList.map(b => b.tournamentId)),
     [bucketList]
@@ -731,7 +731,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
         // 只显示当年数据
         if (result.startDate && new Date(result.startDate).getFullYear() !== thisYr) continue;
         const t = result.tournamentId
-          ? tournamentMap.get(result.tournamentId) ?? null
+          ? tournamentMap.get(result.tournamentId.replace(/-\d{4}$/, '') + (thisYr===2026?'':'-'+thisYr)) ?? null
           : (result.name ? (TOURNAMENT_BY_NAME[result.name.toUpperCase()] ?? null) : null);
         const startDate = new Date(result.startDate);
         const endDate = t ? new Date(t.dateEnd) : new Date(result.startDate);
@@ -745,17 +745,13 @@ export function FollowPageClient({ players, tournaments }: Props) {
           isPast: isPast && !isOngoing,
           isOngoing,
           isFuturePredicted: false,
-          isBucketListed: result.tournamentId ? bucketListIds.has(result.tournamentId) : false,
+          isBucketListed: t ? bucketListIds.has(t.id) : false,
           idx: 0,
         });
       }
     }
 
-    const participatedIds = new Set(
-      schedule?.results
-        .filter(r => r.startDate && new Date(r.startDate).getFullYear() === new Date().getFullYear())
-        .map(r => r.tournamentId).filter(Boolean) as string[]
-    );
+    const participatedIds = new Set(entries.map(e=>e.tournament?.id));
     for (const t of tournaments) {
       if (participatedIds.has(t.id)) continue;
       if (eventTiming(t, now).status !== 'upcoming') continue;
@@ -783,15 +779,13 @@ export function FollowPageClient({ players, tournaments }: Props) {
 
   // 按月份分组
   const timelineByMonth = (() => {
-    const groups: { month: number; entries: (TimelineEntry & { idx: number })[] }[] = [];
-    const monthMap = new Map<number, (TimelineEntry & { idx: number })[]>();
-    timeline.forEach(entry => {
-      if (!monthMap.has(entry.month)) {
-        monthMap.set(entry.month, []);
-        groups.push({ month: entry.month, entries: monthMap.get(entry.month)! });
-      }
-      monthMap.get(entry.month)!.push(entry);
-    });
+    const groups: { month: string; entries: typeof timeline }[] = [];
+    for (const entry of timeline) {
+      const year = (entry.result?.startDate || entry.tournament?.dateStart || '').slice(0,4);
+      const month = year + ' · ' + entry.month;
+      if(groups.at(-1)?.month!==month) groups.push({month,entries:[]});
+      groups[groups.length-1].entries.push(entry);
+    }
     return groups;
   })();
 
@@ -800,30 +794,17 @@ export function FollowPageClient({ players, tournaments }: Props) {
     if (!currentPlayer) return [];
     const schedule = scheduleMap[currentPlayer.id];
     if (!schedule) return [];
-    const allTournamentIds = [...new Set([
-      ...(schedule.results.map(r => r.tournamentId).filter(Boolean) as string[]),
-      ...tournaments
-        .filter(t => (t.level === 'GS' || t.level === 'WTA1000') && new Date(t.dateStart) > new Date())
-        .map(t => t.id),
-    ])];
-    return allTournamentIds
-      .filter(tid => bucketListIds.has(tid))
-      .map(tid => {
-        const t = tournaments.find(tour => tour.id === tid);
-        const result = schedule.results.find(r => r.tournamentId === tid && r.startDate && new Date(r.startDate).getFullYear() === new Date().getFullYear());
-        const isFuture = t ? eventTiming(t).status !== 'completed' : false;
-        return { tournament: t, result: isFuture ? null : result };
-      })
-      .filter(item => item.tournament != null) as { tournament: Tournament; result: ScheduleResult | null }[];
+    return timeline.flatMap(({tournament,result,isBucketListed}) =>
+      tournament && result && isBucketListed ? [{tournament,result}] : []);
   })();
 
   // ── 空状态
   if (followedPlayerData.length === 0) {
     return (
       <div className="container-tight pb-24 md:pb-12">
-        <div className="card-flat p-6 text-center md:p-12">
+        <div className="personal-empty">
           <UserPlus size={48} className="mx-auto text-[var(--text-muted)] mb-4" />
-          <h3 className="text-lg font-semibold mb-2">还没有关注任何球员</h3>
+          <h3 className="text-lg font-semibold mb-2">还没有关注球员</h3>
 
           <Link
             href="/players"
@@ -872,7 +853,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
     <div className="container-tight pb-24 md:pb-12">
 
       {/* ── 球员卡片横滑（可拖拽排序）── */}
-      <div className="flex gap-3 mb-5 overflow-x-auto pb-2 scrollbar-hide">
+      <div className="player-tabs">
         {followedPlayerData.map((player, idx) => {
           const isActive = currentPlayerId === player.id;
           const ps = scheduleLoading ? undefined : scheduleMap[player.id];
@@ -883,6 +864,9 @@ export function FollowPageClient({ players, tournaments }: Props) {
           return (
             <div
               key={player.id}
+              aria-current={isActive?'true':undefined}
+              tabIndex={0}
+              onKeyDown={e=>{if(e.target===e.currentTarget && e.key==='Enter') setActiveTab(player.id)}}
               draggable
               onDragStart={() => handleDragStart(idx)}
               onDragOver={(e) => handleDragOver(e, idx)}
@@ -937,6 +921,9 @@ export function FollowPageClient({ players, tournaments }: Props) {
                 </div>
                 <span
                   role="button"
+                  tabIndex={0}
+                  aria-label="取消关注"
+                  onKeyDown={e=>{if(e.key==='Enter') e.currentTarget.click()}}
                   onClick={(e) => { e.stopPropagation(); followConfirm.requestFollow(player.id, player.nameCn || player.displayName); }}
                   className={`rounded-full p-1 transition-colors cursor-pointer flex-shrink-0 ${isActive ? 'hover:bg-white/20' : 'hover:bg-black/10'}`}
                 >
@@ -965,12 +952,10 @@ export function FollowPageClient({ players, tournaments }: Props) {
             <div className="flex items-center gap-2 mb-1">
               <Calendar size={16} className="text-[var(--tennis-green)]" />
               <h2 className="text-base font-semibold tracking-tight md:text-lg" style={{ fontFamily: "var(--font-serif)" }}>
-                {currentPlayer.nameCn || currentPlayer.displayName} 的赛季故事线
+                {currentPlayer.nameCn || currentPlayer.displayName} · 赛历
               </h2>
             </div>
-            <p className="text-xs text-[var(--text-muted)] mb-4">
-              已参赛成绩 · 未来大满贯 / WTA1000 预计参赛
-            </p>
+
 
             {scheduleLoading ? (
               <div className="card-flat p-6 text-center text-sm text-[var(--text-muted)]">
@@ -984,7 +969,7 @@ export function FollowPageClient({ players, tournaments }: Props) {
               <div>
                 {timelineByMonth.map(group => (
                   <div key={group.month} className="mb-2 flex gap-2 md:gap-4">
-                    <div className="w-7 flex-shrink-0 pt-2 text-right md:w-8">
+                    <div className="w-16 flex-shrink-0 pt-2 text-right md:w-20">
                       <span className="text-xs font-semibold text-[var(--text-muted)] leading-none">
                         {group.month}月
                       </span>
@@ -1010,19 +995,15 @@ export function FollowPageClient({ players, tournaments }: Props) {
             <SeasonHighlightSection followedPlayers={followedPlayerData} scheduleMap={scheduleMap} />
           )}
 
-          {/* 我和她的交集（放最后） */}
+          {/* 旅程中的比赛（放最后） */}
           <div className="mb-8">
             <div className="flex items-center gap-2 mb-3">
-              <Heart size={16} className="text-pink-500" />
-              <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>我和她的交集</h2>
+              <Heart size={16} className="text-[var(--tennis-green)]" />
+              <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>旅程中的比赛</h2>
             </div>
 
             {intersection.length > 0 ? (
-              <div className="card-flat p-4 mb-3 bg-pink-50/60 border border-pink-100">
-                <p className="text-sm font-medium text-pink-700 mb-3">
-                  💕 你的心愿单中有 <strong>{intersection.length}</strong> 站可能看到{' '}
-                  {currentPlayer.nameCn || currentPlayer.displayName} 的比赛
-                </p>
+              <div className="card-flat p-4 mb-3 ">
                 <div className="space-y-2">
                   {intersection.map(({ tournament: t, result }, intIdx) => {
                     const now = new Date();
@@ -1055,14 +1036,14 @@ export function FollowPageClient({ players, tournaments }: Props) {
             ) : (
               <div className="card-flat p-5 text-center">
                 <p className="text-sm text-[var(--text-secondary)]">
-                  去心愿单添加赛事，也许能在现场看到她 🎾
+                  暂时没有匹配的参赛记录
                 </p>
                 <Link
                   href="/bucket-list"
                   className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-[var(--tennis-green)]"
                 >
                   <Heart size={14} />
-                  前往心愿单
+                  前往我的旅程
                 </Link>
               </div>
             )}

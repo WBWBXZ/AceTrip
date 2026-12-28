@@ -370,3 +370,32 @@ header.sticky {background:#faf6eb!important;z-index:60}
 .match-list span {font-variant-numeric:tabular-nums}
 .match-pages {justify-content:flex-end;margin:8px 0 14px}
 @media(max-width:700px){.draw-picker {order:3;width:100%}.draw-picker select:last-of-type {flex:1}.draw-board nav input {width:100%}}
+
+/* Personal pages */
+.personal {padding-bottom:env(safe-area-inset-bottom)}
+.personal-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #49634b55;padding-bottom:15px}
+.personal-head a,.personal-empty a {font-size:14px;color:#365b41;padding-block:12px}
+.personal-empty {padding:clamp(42px,7vw,86px) 14px;text-align:center;background:url('/atlas.svg') center/contain no-repeat;background-blend-mode:soft-light;background-color:#f4efdf}
+.personal-empty h2,.personal-empty h3 {font:700 22px var(--book);margin-bottom:14px}
+.personal-empty svg {width:28px;height:28px;color:#506742}
+.personal .personal-empty a {display:inline-block;padding:11px 21px;color:#fffaf0;background:#34533d;border-radius:6px}
+.personal .card-flat {border-radius:10px;background-color:#fffaf080;border-color:#43563d30;box-shadow:none}
+.personal h2 {font-size:21px;color:#304c37}
+.personal h2.text-white {color:#fff9ea}
+.player-tabs {display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:8px 18px;margin-bottom:24px}
+.player-tabs>div {min-width:0;background:none;border:0;border-bottom:1px solid #40563830;border-radius:0;box-shadow:none!important;color:#344f3b;padding:12px 4px}
+.player-tabs>div[aria-current] {background:linear-gradient(transparent,#99ac751c);border-bottom:2px solid #36533e;transform:none!important}
+.player-tabs>div[aria-current] .text-\[11px\] {color:#526349}
+.player-tabs [role=button] {display:grid;place-items:center;min-width:34px;min-height:40px}
+.travel-pass {border-block:1px solid #314e3633;margin-block:28px}
+.travel-pass summary {padding-block:16px;cursor:pointer;font:700 18px var(--book)}
+@media(max-width:640px){
+ .player-tabs {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+ .player-tabs>div>div {gap:4px}
+ .player-tabs img {width:32px;height:32px}
+ .player-tabs>div:only-child {grid-column:1/-1}
+ .personal .card-flat {padding-inline:10px}
+ .personal .card-flat.overflow-hidden {padding:0}
+ .personal-head h1 {font-size:27px}
+ .personal .container-tight {padding-inline:16px}
+}

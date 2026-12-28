@@ -1,3 +1,4 @@
+import { PersonalPage } from '@/components/ui/PersonalPage';
 import { FollowPageClient } from '@/components/map/FollowPageClient';
 import { getAllPlayers, getAllTournaments } from '@/lib/data';
 
@@ -11,12 +12,8 @@ export default function FollowPage() {
   const tournaments = getAllTournaments();
 
   return (
-    <div className="animate-fade-in">
-      <div className="container-tight page-heading">
-        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight" style={{ fontFamily: "var(--font-serif)" }}>我的关注</h1>
-
-      </div>
+    <PersonalPage>
       <FollowPageClient players={players} tournaments={tournaments} />
-    </div>
+    </PersonalPage>
   );
 }

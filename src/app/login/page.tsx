@@ -16,12 +16,15 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
 
-  useEffect(() => { if (user) router.replace('/'); }, [user,router]);
+  useEffect(() => { if (user) {
+    const back = new URLSearchParams(window.location.search).get('back');
+    router.replace(back==='trip'?'/bucket-list':back==='follow'?'/follow':'/');
+  } }, [user,router]);
   if (!authConfigured) return (
     <section className="container-tight page-heading">
       <h1>游客模式</h1>
       <p className="my-5">当前预览未连接账号服务，暂时无法登录或同步收藏。</p>
-      {process.env.NODE_ENV === 'development' && <p className="mb-5">关注和心愿单只保留在当前标签页。</p>}
+      {process.env.NODE_ENV === 'development' && <p className="mb-5">关注和我的旅程只保留在当前标签页。</p>}
       <a className="underline underline-offset-4" href="/tournaments">浏览赛事 →</a>
     </section>
   );

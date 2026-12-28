@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: '/draws', label: '签表', icon: GitFork },
   { href: '/players', label: '球员', icon: Users },
   { href: '/follow', label: '关注', icon: MapPin },
-  { href: '/bucket-list', label: '心愿单', icon: Heart },
+  { href: '/bucket-list', label: '旅程', icon: Heart },
 ];
 
 export function BottomNav() {

@@ -3,6 +3,7 @@
 import { eventTiming } from '@/lib/data';
 import { useEffect, useRef } from 'react';
 import type { Tournament } from '@/types';
+import { useRequireAuth } from '@/lib/use-require-auth';
 import { useAppStore } from '@/lib/store';
 import { TournamentMap } from '@/components/map/TournamentMap';
 import { DrawViewer } from '@/components/tournaments/DrawViewer';
@@ -16,6 +17,7 @@ interface Props {
 
 export function TournamentDetailClient({ tournament }: Props) {
   const { isBucketListed, addToBucketList, removeFromBucketList } = useAppStore();
+  const {requireAuth}=useRequireAuth();
   const inBucket = isBucketListed(tournament.id);
 
   useEffect(() => {
@@ -27,7 +29,10 @@ export function TournamentDetailClient({ tournament }: Props) {
       {/* Bucket List Button */}
       <div className="mb-8 flex flex-wrap gap-2">
         <button
-          onClick={() => inBucket ? removeFromBucketList(tournament.id) : addToBucketList(tournament.id)}
+          onClick={() => requireAuth(()=>{
+            if(!inBucket) addToBucketList(tournament.id);
+            else if(window.confirm('移除这站赛事？相关日记和评分也将删除。')) removeFromBucketList(tournament.id);
+          })}
           className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
             inBucket
               ? 'bg-rose-500 text-white'
@@ -35,7 +40,7 @@ export function TournamentDetailClient({ tournament }: Props) {
           }`}
         >
           <Heart size={16} fill={inBucket ? 'currentColor' : 'none'} />
-          {inBucket ? '已加入心愿单' : '加入心愿单'}
+          {inBucket ? '已加入旅程' : '加入旅程'}
         </button>
         <a href={'/api/calendar?id=' + encodeURIComponent(tournament.id)}
           className="inline-flex items-center gap-2 rounded-full bg-[var(--tennis-green-dark)] px-5 py-3 text-sm font-medium text-white">

@@ -10,6 +10,7 @@ import type { BucketListItem, FollowedPlayer, ZineWork } from '@/types';
 import { supabase } from '@/lib/supabase';
 
 interface AppState {
+  syncFailed: boolean;
   // Auth state
   userId: string | null;
   setUserId: (id: string | null) => void;
@@ -41,9 +42,11 @@ interface AppState {
   clearData: () => void;
 }
 
+let syncId = 0;
 export const useAppStore = create<AppState>()(
   (set, get) => ({
     // ---- Auth ----
+    syncFailed: false,
     userId: null,
     setUserId: (id) => set({ userId: id }),
 
@@ -252,6 +255,9 @@ export const useAppStore = create<AppState>()(
 
     // ---- Supabase Sync ----
     loadFromSupabase: async (userId: string) => {
+      const request = ++syncId;
+      const before = get();
+      set({syncFailed:false});
       const [followsRes, wishlistRes] = await Promise.all([
         supabase.from('user_follows').select('player_id, created_at').eq('user_id', userId),
         supabase
@@ -260,6 +266,11 @@ export const useAppStore = create<AppState>()(
           .eq('user_id', userId),
       ]);
 
+      if (request !== syncId) return;
+      if (followsRes.error || wishlistRes.error) {
+        set({syncFailed:true});
+        return;
+      }
       const followedPlayers: FollowedPlayer[] = (followsRes.data || []).map((r: { player_id: string; created_at: string }) => ({
         playerId: r.player_id,
         followedAt: r.created_at,
@@ -281,9 +292,12 @@ export const useAppStore = create<AppState>()(
         rating: r.rating ?? undefined,
       }));
 
-      set({ userId, followedPlayers, bucketList });
+      set(state=>({ userId, syncFailed:false,
+        followedPlayers: before.userId===userId && state.followedPlayers!==before.followedPlayers ? state.followedPlayers : followedPlayers,
+        bucketList: before.userId===userId && state.bucketList!==before.bucketList ? state.bucketList : bucketList,
+      }));
     },
 
-    clearData: () => set({ userId: null, followedPlayers: [], bucketList: [], zines: [] }),
+    clearData: () => { syncId++; set({ syncFailed:false, userId: null, followedPlayers: [], bucketList: [], zines: [] }); },
   })
 );

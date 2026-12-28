@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { href: '/draws', label: '签表', icon: GitFork },
   { href: '/players', label: '球员', icon: Users },
   { href: '/follow', label: '关注', icon: MapPin },
-  { href: '/bucket-list', label: '心愿单', icon: Heart },
+  { href: '/bucket-list', label: '我的旅程', icon: Heart },
 ];
 
 export function Header() {
@@ -91,7 +91,7 @@ export function Header() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.4)' }}>
           <div className="bg-white rounded-2xl p-6 mx-4 max-w-xs w-full shadow-xl text-center">
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>确认退出登录？</p>
-            <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>退出后需要重新登录才能使用关注和心愿单功能</p>
+            <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>退出后需要重新登录才能使用关注和我的旅程功能</p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowLogoutConfirm(false)}

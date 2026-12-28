@@ -27,13 +27,7 @@ const LEVEL_BADGE: Record<string, string> = {
   Finals: 'badge-finals',
 };
 
-const LEVEL_STRIP: Record<string, string> = {
-  GS: '#F59E0B',
-  WTA1000: '#7C3AED',
-  WTA500: '#3B82F6',
-  WTA250: '#14B8A6',
-  Finals: '#F43F5E',
-};
+
 
 const SURFACE_CN: Record<string, string> = {
   Hard: '硬地',
@@ -52,9 +46,7 @@ const SLAM_IDS_KEYWORDS = ['australian-open', 'roland-garros', 'wimbledon', 'us-
 // Helpers
 // ─────────────────────────────────────────────────────────────
 
-function getDaysUntil(dateStr: string): number {
-  return Math.ceil((new Date(dateStr).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-}
+
 
 function getStatus(t: Tournament): 'upcoming' | 'ongoing' | 'completed' {
   return eventTiming(t).status;
@@ -346,7 +338,7 @@ function BucketCard({
   const [diaryDirty, setDiaryDirty] = useState(false);
 
   const status = getStatus(tournament);
-  const daysUntil = getDaysUntil(tournament.dateStart);
+  const daysUntil = eventTiming(tournament).daysUntil ?? 0;
   const completed = item.completed;
 
   function handleDiaryChange(v: string) {
@@ -361,13 +353,14 @@ function BucketCard({
 
   return (
     <div className={`card-flat overflow-hidden transition-all ${completed ? 'opacity-80' : ''}`}>
-      {/* Color strip */}
-      <div className="h-1" style={{ background: LEVEL_STRIP[tournament.level] || '#94a3b8' }} />
+
 
       <div className="p-4">
         <div className="flex items-start gap-3">
           {/* Check button */}
           <button
+            aria-label={completed?'取消打卡':'打卡'}
+            aria-pressed={completed}
             onClick={onToggle}
             className={`w-7 h-7 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all mt-0.5 ${
               completed
@@ -399,7 +392,7 @@ function BucketCard({
 
             {/* Title */}
             <Link href={`/tournaments/${tournament.id}`}>
-              <h3 className={`text-base font-semibold hover:text-[#2D6A4F] transition-colors ${completed ? 'line-through' : ''}`}>
+              <h3 className={`text-base font-semibold hover:text-[#2D6A4F] transition-colors ${completed ? 'text-[var(--tennis-green)]' : ''}`}>
                 {tournament.nameCn || tournament.name}
               </h3>
               {tournament.nameCn && (
@@ -995,7 +988,9 @@ export function BucketListClient({ tournaments }: Props) {
   );
 
   const completedItems = bucketItems.filter((b) => b.completed);
-  const pendingItems = bucketItems.filter((b) => !b.completed);
+  const pendingItems = bucketItems.filter(b=>!b.completed).sort((a,b)=>
+    Number(eventTiming(a.tournament).status==='completed') - Number(eventTiming(b.tournament).status==='completed')
+    || a.tournament.dateStart.localeCompare(b.tournament.dateStart));
 
   // Check what achievements are currently unlocked
   const getUnlockedAchievements = useCallback((items: Array<BucketListItem & { tournament: Tournament }>) => {
@@ -1013,14 +1008,18 @@ export function BucketListClient({ tournaments }: Props) {
     }
   }, [toggleBucketItem]);
 
-  const handleCheckInConfirm = useCallback(() => {
+  const handleCheckInConfirm = useCallback(async () => {
     if (!checkInTarget) return;
 
     // Check achievements before
     const achievementsBefore = getUnlockedAchievements(completedItems);
 
     // Perform check-in
-    toggleBucketItem(checkInTarget.id);
+    await toggleBucketItem(checkInTarget.id);
+    if (!useAppStore.getState().bucketList.some(b=>b.tournamentId===checkInTarget.id && b.completed)) {
+      window.alert('打卡未保存，请重试');
+      return;
+    }
     setCheckInTarget(null);
 
     // Check achievements after (simulate by adding this tournament)
@@ -1046,8 +1045,7 @@ export function BucketListClient({ tournaments }: Props) {
   // ── Share handlers ──
   const handleShareTournament = useCallback((tournament: Tournament, visited: boolean) => {
     const userName = user?.user_metadata?.display_name
-      || user?.email?.replace('@acetrip.app', '')
-      || 'AceTrip 旅行者';
+      || 'Ace Trip 旅行者';
 
     setShareCard({
       mode: 'tournament',
@@ -1118,9 +1116,9 @@ export function BucketListClient({ tournaments }: Props) {
   if (bucketItems.length === 0) {
     return (
       <div className="container-tight pb-12">
-        <div className="card-flat p-12 text-center">
+        <div className="personal-empty">
           <Heart size={48} className="mx-auto text-[var(--text-muted)] mb-4" />
-          <h3 className="text-lg font-semibold mb-2">心愿单还是空的</h3>
+          <h3 className="text-lg font-semibold mb-2">还没有旅行计划</h3>
 
           <Link
             href="/tournaments"
@@ -1135,7 +1133,7 @@ export function BucketListClient({ tournaments }: Props) {
   }
 
   // Routes for section D
-  const routes = buildRoutes(bucketItems.map((b) => b.tournament));
+  const routes = buildRoutes(pendingItems.map(b=>b.tournament).filter(t=>eventTiming(t).status!=='completed'));
 
   return (
     <div className="container-tight pb-16">
@@ -1160,40 +1158,10 @@ export function BucketListClient({ tournaments }: Props) {
       {/* Share card overlay */}
       {shareCard && <ShareCard {...shareCard} />}
 
-      {/* ─── Section A: 网球旅行护照 ─── */}
-      <PassportSection
-        completedItems={completedItems}
-        totalItems={bucketItems.length}
-        onSharePassport={handleSharePassport}
-        onShareSeason={handleShareSeason}
-      />
-
-      {/* Progress bar */}
-      <div className="mb-8">
-        <div className="flex justify-between items-center mb-2">
-          <span className="text-sm font-medium">打卡进度</span>
-          <span className="text-sm text-[var(--text-muted)]">
-            {completedItems.length} / {bucketItems.length}
-          </span>
-        </div>
-        <div className="h-2 bg-black/5 rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-700"
-            style={{
-              width: `${(completedItems.length / bucketItems.length) * 100}%`,
-              background: '#2D6A4F',
-            }}
-          />
-        </div>
-      </div>
-
-      {/* ─── Section D: 智能路线 (before list so it's visible without scrolling far) ─── */}
-      <RouteTimeline routes={routes} />
-
       {/* ─── Section B: 心愿赛事列表 ─── */}
       {pendingItems.length > 0 && (
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>想去</h2>
+          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>想去 · {pendingItems.length}</h2>
           <div className="space-y-3">
             {pendingItems.map((b) => (
               <BucketCard
@@ -1201,7 +1169,7 @@ export function BucketListClient({ tournaments }: Props) {
                 item={b}
                 tournament={b.tournament}
                 onToggle={() => handleToggleRequest(b.tournament, b.completed)}
-                onRemove={() => removeFromBucketList(b.tournamentId)}
+                onRemove={() => { if(window.confirm('移除这站赛事？相关日记和评分也将删除。')) removeFromBucketList(b.tournamentId) }}
                 onSaveDiary={(text) => updateBucketDiary(b.tournamentId, text)}
                 onRate={(stars) => updateBucketRating(b.tournamentId, stars)}
                 onShare={() => handleShareTournament(b.tournament, b.completed)}
@@ -1213,7 +1181,7 @@ export function BucketListClient({ tournaments }: Props) {
 
       {completedItems.length > 0 && (
         <div className="mb-8">
-          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>去过</h2>
+          <h2 className="text-lg font-semibold mb-4" style={{ fontFamily: "var(--font-serif)" }}>去过 · {completedItems.length}</h2>
           <div className="space-y-3">
             {completedItems.map((b) => (
               <BucketCard
@@ -1221,7 +1189,7 @@ export function BucketListClient({ tournaments }: Props) {
                 item={b}
                 tournament={b.tournament}
                 onToggle={() => handleToggleRequest(b.tournament, b.completed)}
-                onRemove={() => removeFromBucketList(b.tournamentId)}
+                onRemove={() => { if(window.confirm('移除这站赛事？相关日记和评分也将删除。')) removeFromBucketList(b.tournamentId) }}
                 onSaveDiary={(text) => updateBucketDiary(b.tournamentId, text)}
                 onRate={(stars) => updateBucketRating(b.tournamentId, stars)}
                 onShare={() => handleShareTournament(b.tournament, b.completed)}
@@ -1231,6 +1199,17 @@ export function BucketListClient({ tournaments }: Props) {
         </div>
       )}
 
+      <RouteTimeline routes={routes} />
+      <details className="travel-pass"><summary>网球护照 · 已打卡 {completedItems.length} 站</summary>
+      {/* ─── Section A: 网球旅行护照 ─── */}
+      <PassportSection
+        completedItems={completedItems}
+        totalItems={bucketItems.length}
+        onSharePassport={handleSharePassport}
+        onShareSeason={handleShareSeason}
+      />
+
+      </details>
       {/* ─── Section C: 赛事对比器 ─── */}
       <TournamentComparator tournaments={bucketItems.map((b) => b.tournament)} />
     </div>

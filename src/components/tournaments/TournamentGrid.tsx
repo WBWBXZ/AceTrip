@@ -71,7 +71,7 @@ export function TournamentGrid({ tournaments, defaultStatus = 'all' }: Props) {
                 });
               }}
               className="flex min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-rose-50 transition-colors z-10"
-              title={isBucketListed(t.id) ? '移出心愿单' : '加入心愿单'}
+              title={isBucketListed(t.id) ? '移出旅程' : '加入旅程'}
             >
               <Heart
                 size={17}
@@ -88,21 +88,21 @@ export function TournamentGrid({ tournaments, defaultStatus = 'all' }: Props) {
         </div>
       )}
 
-      {/* 心愿单确认弹窗 */}
+      {/* 我的旅程确认弹窗 */}
       {wishConfirm && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.4)' }}>
           <div className="bg-white rounded-2xl p-6 mx-4 max-w-xs w-full shadow-xl text-center">
             {wishConfirm.action === 'add' ? (
               <>
                 <div className="text-3xl mb-2">❤️</div>
-                <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>加入心愿单</p>
-                <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>确定要将「{wishConfirm.name}」加入心愿单吗？</p>
+                <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>加入旅程</p>
+                <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>确定要将「{wishConfirm.name}」加入旅程吗？</p>
               </>
             ) : (
               <>
                 <div className="text-3xl mb-2">💔</div>
-                <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>移出心愿单</p>
-                <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>确定要将「{wishConfirm.name}」从心愿单中移除吗？</p>
+                <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>移出旅程</p>
+                <p className="text-xs mb-5" style={{ color: 'var(--text-secondary)' }}>确定要将「{wishConfirm.name}」从我的旅程中移除吗？</p>
               </>
             )}
             <div className="flex gap-3">

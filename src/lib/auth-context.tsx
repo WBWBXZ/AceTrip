@@ -41,27 +41,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         catch { /* Keep the in-memory preview usable. */ }
       });
     }
-    // 获取当前会话
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        useAppStore.getState().loadFromSupabase(session.user.id);
-      } else {
-        useAppStore.getState().clearData();
-      }
-      setLoading(false);
-    });
-
-    // 监听 auth 状态变化
+    // INITIAL_SESSION also restores a persisted login.
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        useAppStore.getState().loadFromSupabase(session.user.id);
-      } else {
-        useAppStore.getState().clearData();
+      const next = session?.user ?? null;
+      setUser(next);
+      setLoading(false);
+      const store = useAppStore.getState();
+      if (!next) store.clearData();
+      else if (next.id !== store.userId || store.syncFailed) {
+        if (store.userId && store.userId !== next.id) store.clearData();
+        void store.loadFromSupabase(next.id);
       }
     });
-
     return () => subscription.unsubscribe();
   }, []);
 
