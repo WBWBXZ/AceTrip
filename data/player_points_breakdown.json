@@ -10971,7 +10971,7 @@
     ]
   },
   "ella-seidel": {
-    "total": 330,
+    "total": 343,
     "entries": [
       {
         "level": "Grand Slam",
@@ -11076,10 +11076,10 @@
         "round": "R32"
       },
       {
-        "level": "Challengers",
-        "name": "26 Trnava/75",
-        "points": 1,
-        "round": "R32"
+        "level": "ITF Futures",
+        "name": "26 Pune/35",
+        "points": 14,
+        "round": "SF"
       }
     ]
   },
