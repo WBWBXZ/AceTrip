@@ -25,10 +25,10 @@
     "totalWins": 51,
     "totalLosses": 19,
     "titles": 2,
-    "thisYearTournaments": 20,
-    "thisYearWins": 51,
-    "thisYearLosses": 19,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -236,10 +236,10 @@
     "totalWins": 52,
     "totalLosses": 16,
     "titles": 2,
-    "thisYearTournaments": 17,
-    "thisYearWins": 52,
-    "thisYearLosses": 16,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -417,10 +417,10 @@
     "totalWins": 35,
     "totalLosses": 15,
     "titles": 1,
-    "thisYearTournaments": 16,
-    "thisYearWins": 35,
-    "thisYearLosses": 15,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -570,7 +570,6 @@
   },
   "zhu-lin": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "brisbane",
       "brisbane",
@@ -582,24 +581,15 @@
       "us-open",
       "china-open"
     ],
-    "totalTournaments": 17,
+    "totalTournaments": 16,
     "totalWins": 21,
-    "totalLosses": 18,
+    "totalLosses": 16,
     "titles": 0,
-    "thisYearTournaments": 17,
-    "thisYearWins": 21,
-    "thisYearLosses": 18,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 1,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -748,7 +738,6 @@
   },
   "krejcikova": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "dubai-championships",
       "rome",
@@ -759,24 +748,15 @@
       "us-open",
       "singapore-open"
     ],
-    "totalTournaments": 16,
-    "totalWins": 24,
-    "totalLosses": 15,
+    "totalTournaments": 15,
+    "totalWins": 22,
+    "totalLosses": 14,
     "titles": 1,
-    "thisYearTournaments": 16,
-    "thisYearWins": 24,
-    "thisYearLosses": 15,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 90,
-        "level": "P"
-      },
       {
         "name": "HOBART",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -939,10 +919,10 @@
     "totalWins": 28,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 28,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -1155,7 +1135,6 @@
   },
   "bencic": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "dubai-championships",
       "indian-wells",
@@ -1172,24 +1151,15 @@
       "wuhan-open",
       "ningbo-open"
     ],
-    "totalTournaments": 16,
-    "totalWins": 29,
+    "totalTournaments": 15,
+    "totalWins": 24,
     "totalLosses": 15,
     "titles": 0,
-    "thisYearTournaments": 16,
-    "thisYearWins": 29,
-    "thisYearLosses": 15,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 500,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -1329,7 +1299,6 @@
   },
   "paolini": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -1347,24 +1316,15 @@
       "ningbo-open",
       "toray-pan-pacific"
     ],
-    "totalTournaments": 18,
-    "totalWins": 20,
-    "totalLosses": 18,
+    "totalTournaments": 17,
+    "totalWins": 19,
+    "totalLosses": 17,
     "titles": 0,
-    "thisYearTournaments": 18,
-    "thisYearWins": 20,
-    "thisYearLosses": 18,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -1539,16 +1499,15 @@
       "national-bank-open",
       "cincinnati-open",
       "us-open",
-      "china-open",
-      "wuhan-open"
+      "china-open"
     ],
-    "totalTournaments": 21,
-    "totalWins": 24,
+    "totalTournaments": 20,
+    "totalWins": 23,
     "totalLosses": 20,
     "titles": 0,
-    "thisYearTournaments": 21,
-    "thisYearWins": 24,
-    "thisYearLosses": 20,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -1730,21 +1689,11 @@
         "tournamentId": "china-open",
         "points": 65,
         "level": "PM"
-      },
-      {
-        "name": "WUHAN",
-        "startDate": "2026-10-12T00:00:00+00:00",
-        "bestRound": "R64",
-        "isChampion": false,
-        "tournamentId": "wuhan-open",
-        "points": 390,
-        "level": "PM"
       }
     ]
   },
   "osaka": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -1759,24 +1708,15 @@
       "china-open",
       "toray-pan-pacific"
     ],
-    "totalTournaments": 14,
-    "totalWins": 31,
-    "totalLosses": 14,
+    "totalTournaments": 13,
+    "totalWins": 30,
+    "totalLosses": 13,
     "titles": 0,
-    "thisYearTournaments": 14,
-    "thisYearWins": 31,
-    "thisYearLosses": 14,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -1918,10 +1858,10 @@
     "totalWins": 48,
     "totalLosses": 13,
     "titles": 3,
-    "thisYearTournaments": 15,
-    "thisYearWins": 48,
-    "thisYearLosses": 13,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -2082,10 +2022,10 @@
     "totalWins": 41,
     "totalLosses": 14,
     "titles": 2,
-    "thisYearTournaments": 15,
-    "thisYearWins": 41,
-    "thisYearLosses": 14,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -2249,10 +2189,10 @@
     "totalWins": 54,
     "totalLosses": 15,
     "titles": 4,
-    "thisYearTournaments": 19,
-    "thisYearWins": 54,
-    "thisYearLosses": 15,
-    "thisYearTitles": 4,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -2447,9 +2387,9 @@
     "totalWins": 24,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 24,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -2711,10 +2651,10 @@
     "totalWins": 25,
     "totalLosses": 20,
     "titles": 1,
-    "thisYearTournaments": 21,
-    "thisYearWins": 25,
-    "thisYearLosses": 20,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -2920,10 +2860,10 @@
     "totalWins": 40,
     "totalLosses": 12,
     "titles": 3,
-    "thisYearTournaments": 15,
-    "thisYearWins": 40,
-    "thisYearLosses": 12,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "MAANSHAN 3",
@@ -3088,9 +3028,9 @@
     "totalWins": 27,
     "totalLosses": 26,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 27,
-    "thisYearLosses": 26,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -3347,9 +3287,9 @@
     "totalWins": 24,
     "totalLosses": 12,
     "titles": 0,
-    "thisYearTournaments": 12,
-    "thisYearWins": 24,
-    "thisYearLosses": 12,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -3464,7 +3404,6 @@
   },
   "swiatek": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "indian-wells",
@@ -3481,24 +3420,15 @@
       "china-open",
       "wuhan-open"
     ],
-    "totalTournaments": 16,
-    "totalWins": 42,
-    "totalLosses": 16,
+    "totalTournaments": 15,
+    "totalWins": 39,
+    "totalLosses": 14,
     "titles": 1,
-    "thisYearTournaments": 16,
-    "thisYearWins": 42,
-    "thisYearLosses": 16,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 150,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -3657,10 +3587,10 @@
     "totalWins": 36,
     "totalLosses": 15,
     "titles": 2,
-    "thisYearTournaments": 15,
-    "thisYearWins": 36,
-    "thisYearLosses": 15,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -3831,10 +3761,10 @@
     "totalWins": 32,
     "totalLosses": 27,
     "titles": 1,
-    "thisYearTournaments": 28,
-    "thisYearWins": 32,
-    "thisYearLosses": 27,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -4109,10 +4039,10 @@
     "totalWins": 25,
     "totalLosses": 14,
     "titles": 1,
-    "thisYearTournaments": 15,
-    "thisYearWins": 25,
-    "thisYearLosses": 14,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "DOHA",
@@ -4253,7 +4183,6 @@
   },
   "raducanu": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -4261,24 +4190,15 @@
       "strasbourg",
       "roland-garros"
     ],
-    "totalTournaments": 10,
+    "totalTournaments": 9,
     "totalWins": 12,
-    "totalLosses": 10,
+    "totalLosses": 9,
     "titles": 0,
-    "thisYearTournaments": 10,
-    "thisYearWins": 12,
-    "thisYearLosses": 10,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 1,
-        "level": "P"
-      },
       {
         "name": "HOBART",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -4364,7 +4284,6 @@
   },
   "gauff": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -4382,24 +4301,15 @@
       "china-open",
       "wta-finals"
     ],
-    "totalTournaments": 17,
-    "totalWins": 50,
-    "totalLosses": 16,
+    "totalTournaments": 16,
+    "totalWins": 47,
+    "totalLosses": 15,
     "titles": 1,
-    "thisYearTournaments": 17,
-    "thisYearWins": 50,
-    "thisYearLosses": 16,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 150,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -4571,10 +4481,10 @@
     "totalWins": 38,
     "totalLosses": 17,
     "titles": 2,
-    "thisYearTournaments": 18,
-    "thisYearWins": 38,
-    "thisYearLosses": 17,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -4769,9 +4679,9 @@
     "totalWins": 34,
     "totalLosses": 21,
     "titles": 0,
-    "thisYearTournaments": 22,
-    "thisYearWins": 34,
-    "thisYearLosses": 21,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -4976,7 +4886,6 @@
   },
   "mboko": {
     "tournamentIds": [
-      "united-cup",
       "adelaide",
       "australian-open",
       "qatar-open",
@@ -4986,24 +4895,15 @@
       "strasbourg",
       "roland-garros"
     ],
-    "totalTournaments": 10,
-    "totalWins": 24,
-    "totalLosses": 10,
+    "totalTournaments": 9,
+    "totalWins": 23,
+    "totalLosses": 9,
     "titles": 0,
-    "thisYearTournaments": 10,
-    "thisYearWins": 24,
-    "thisYearLosses": 10,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "ADELAIDE",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -5114,10 +5014,10 @@
     "totalWins": 52,
     "totalLosses": 16,
     "titles": 3,
-    "thisYearTournaments": 20,
-    "thisYearWins": 52,
-    "thisYearLosses": 16,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -5325,10 +5225,10 @@
     "totalWins": 42,
     "totalLosses": 20,
     "titles": 1,
-    "thisYearTournaments": 21,
-    "thisYearWins": 42,
-    "thisYearLosses": 20,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -5545,10 +5445,10 @@
     "totalWins": 42,
     "totalLosses": 19,
     "titles": 1,
-    "thisYearTournaments": 21,
-    "thisYearWins": 42,
-    "thisYearLosses": 19,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -5772,10 +5672,10 @@
     "totalWins": 28,
     "totalLosses": 26,
     "titles": 1,
-    "thisYearTournaments": 27,
-    "thisYearWins": 28,
-    "thisYearLosses": 26,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -6048,9 +5948,9 @@
     "totalWins": 27,
     "totalLosses": 19,
     "titles": 0,
-    "thisYearTournaments": 19,
-    "thisYearWins": 27,
-    "thisYearLosses": 19,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -6252,10 +6152,10 @@
     "totalWins": 35,
     "totalLosses": 22,
     "titles": 2,
-    "thisYearTournaments": 23,
-    "thisYearWins": 35,
-    "thisYearLosses": 22,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -6483,10 +6383,10 @@
     "totalWins": 39,
     "totalLosses": 17,
     "titles": 2,
-    "thisYearTournaments": 19,
-    "thisYearWins": 39,
-    "thisYearLosses": 17,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -6663,7 +6563,6 @@
   },
   "mertens": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -6684,24 +6583,15 @@
       "china-open",
       "wuhan-open"
     ],
-    "totalTournaments": 21,
-    "totalWins": 34,
-    "totalLosses": 21,
+    "totalTournaments": 20,
+    "totalWins": 31,
+    "totalLosses": 20,
     "titles": 0,
-    "thisYearTournaments": 21,
-    "thisYearWins": 34,
-    "thisYearLosses": 21,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 150,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -6908,9 +6798,9 @@
     "totalWins": 30,
     "totalLosses": 21,
     "titles": 0,
-    "thisYearTournaments": 19,
-    "thisYearWins": 30,
-    "thisYearLosses": 21,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -7116,10 +7006,10 @@
     "totalWins": 47,
     "totalLosses": 26,
     "titles": 2,
-    "thisYearTournaments": 28,
-    "thisYearWins": 47,
-    "thisYearLosses": 26,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -7403,9 +7293,9 @@
     "totalWins": 16,
     "totalLosses": 23,
     "titles": 0,
-    "thisYearTournaments": 23,
-    "thisYearWins": 16,
-    "thisYearLosses": 23,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -7646,9 +7536,9 @@
     "totalWins": 32,
     "totalLosses": 27,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 32,
-    "thisYearLosses": 27,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -7898,7 +7788,6 @@
   },
   "maria-sakkari": {
     "tournamentIds": [
-      "united-cup",
       "adelaide",
       "australian-open",
       "qatar-open",
@@ -7918,24 +7807,15 @@
       "wuhan-open",
       "toray-pan-pacific"
     ],
-    "totalTournaments": 23,
-    "totalWins": 29,
-    "totalLosses": 23,
+    "totalTournaments": 22,
+    "totalWins": 27,
+    "totalLosses": 22,
     "titles": 0,
-    "thisYearTournaments": 23,
-    "thisYearWins": 29,
-    "thisYearLosses": 23,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 90,
-        "level": "P"
-      },
       {
         "name": "ADELAIDE",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -8153,9 +8033,9 @@
     "totalWins": 18,
     "totalLosses": 13,
     "titles": 0,
-    "thisYearTournaments": 12,
-    "thisYearWins": 18,
-    "thisYearLosses": 13,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -8293,9 +8173,9 @@
     "totalWins": 18,
     "totalLosses": 19,
     "titles": 0,
-    "thisYearTournaments": 18,
-    "thisYearWins": 18,
-    "thisYearLosses": 19,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -8489,9 +8369,9 @@
     "totalWins": 17,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 29,
-    "thisYearWins": 17,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -8780,10 +8660,10 @@
     "totalWins": 26,
     "totalLosses": 22,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 26,
-    "thisYearLosses": 22,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -9014,9 +8894,9 @@
     "totalWins": 17,
     "totalLosses": 16,
     "titles": 0,
-    "thisYearTournaments": 16,
-    "thisYearWins": 17,
-    "thisYearLosses": 16,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -9194,10 +9074,10 @@
     "totalWins": 15,
     "totalLosses": 21,
     "titles": 1,
-    "thisYearTournaments": 22,
-    "thisYearWins": 15,
-    "thisYearLosses": 21,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -9429,9 +9309,9 @@
     "totalWins": 22,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 24,
-    "thisYearWins": 22,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -9675,9 +9555,9 @@
     "totalWins": 39,
     "totalLosses": 23,
     "titles": 0,
-    "thisYearTournaments": 22,
-    "thisYearWins": 39,
-    "thisYearLosses": 23,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -9901,9 +9781,9 @@
     "totalWins": 26,
     "totalLosses": 25,
     "titles": 0,
-    "thisYearTournaments": 25,
-    "thisYearWins": 26,
-    "thisYearLosses": 25,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -10153,9 +10033,9 @@
     "totalWins": 18,
     "totalLosses": 20,
     "titles": 0,
-    "thisYearTournaments": 20,
-    "thisYearWins": 18,
-    "thisYearLosses": 20,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -10360,9 +10240,9 @@
     "totalWins": 29,
     "totalLosses": 25,
     "titles": 0,
-    "thisYearTournaments": 25,
-    "thisYearWins": 29,
-    "thisYearLosses": 25,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -10618,9 +10498,9 @@
     "totalWins": 36,
     "totalLosses": 26,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 36,
-    "thisYearLosses": 26,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -10878,10 +10758,10 @@
     "totalWins": 20,
     "totalLosses": 24,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 20,
-    "thisYearLosses": 24,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -11115,9 +10995,9 @@
     "totalWins": 25,
     "totalLosses": 30,
     "titles": 0,
-    "thisYearTournaments": 29,
-    "thisYearWins": 25,
-    "thisYearLosses": 30,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -11406,10 +11286,10 @@
     "totalWins": 26,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 24,
-    "thisYearWins": 26,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -11651,10 +11531,10 @@
     "totalWins": 27,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 27,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -11885,9 +11765,9 @@
     "totalWins": 29,
     "totalLosses": 24,
     "titles": 0,
-    "thisYearTournaments": 24,
-    "thisYearWins": 29,
-    "thisYearLosses": 24,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -12125,10 +12005,10 @@
     "totalWins": 46,
     "totalLosses": 20,
     "titles": 2,
-    "thisYearTournaments": 21,
-    "thisYearWins": 46,
-    "thisYearLosses": 20,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -12348,9 +12228,9 @@
     "totalWins": 20,
     "totalLosses": 23,
     "titles": 0,
-    "thisYearTournaments": 22,
-    "thisYearWins": 20,
-    "thisYearLosses": 23,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -12574,10 +12454,10 @@
     "totalWins": 40,
     "totalLosses": 24,
     "titles": 2,
-    "thisYearTournaments": 24,
-    "thisYearWins": 40,
-    "thisYearLosses": 24,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -12821,10 +12701,10 @@
     "totalWins": 25,
     "totalLosses": 24,
     "titles": 1,
-    "thisYearTournaments": 24,
-    "thisYearWins": 25,
-    "thisYearLosses": 24,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -13070,9 +12950,9 @@
     "totalWins": 29,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 29,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -13322,7 +13202,6 @@
   },
   "jessica-bouzas-maneiro": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -13337,24 +13216,15 @@
       "cincinnati-open",
       "us-open"
     ],
-    "totalTournaments": 28,
-    "totalWins": 26,
-    "totalLosses": 28,
+    "totalTournaments": 27,
+    "totalWins": 25,
+    "totalLosses": 27,
     "titles": 0,
-    "thisYearTournaments": 28,
-    "thisYearWins": 26,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "HOBART",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -13627,10 +13497,10 @@
     "totalWins": 32,
     "totalLosses": 25,
     "titles": 2,
-    "thisYearTournaments": 27,
-    "thisYearWins": 32,
-    "thisYearLosses": 25,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -13904,10 +13774,10 @@
     "totalWins": 24,
     "totalLosses": 24,
     "titles": 1,
-    "thisYearTournaments": 25,
-    "thisYearWins": 24,
-    "thisYearLosses": 24,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -14153,9 +14023,9 @@
     "totalWins": 22,
     "totalLosses": 13,
     "titles": 0,
-    "thisYearTournaments": 13,
-    "thisYearWins": 22,
-    "thisYearLosses": 13,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -14298,9 +14168,9 @@
     "totalWins": 30,
     "totalLosses": 22,
     "titles": 0,
-    "thisYearTournaments": 22,
-    "thisYearWins": 30,
-    "thisYearLosses": 22,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -14528,10 +14398,10 @@
     "totalWins": 31,
     "totalLosses": 27,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 31,
-    "thisYearLosses": 27,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -14792,10 +14662,10 @@
     "totalWins": 37,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 37,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -15036,9 +14906,9 @@
     "totalWins": 32,
     "totalLosses": 34,
     "titles": 0,
-    "thisYearTournaments": 33,
-    "thisYearWins": 32,
-    "thisYearLosses": 34,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -15363,10 +15233,10 @@
     "totalWins": 26,
     "totalLosses": 22,
     "titles": 1,
-    "thisYearTournaments": 23,
-    "thisYearWins": 26,
-    "thisYearLosses": 22,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -15597,10 +15467,10 @@
     "totalWins": 21,
     "totalLosses": 16,
     "titles": 1,
-    "thisYearTournaments": 17,
-    "thisYearWins": 21,
-    "thisYearLosses": 16,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -15789,9 +15659,9 @@
     "totalWins": 21,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 28,
-    "thisYearWins": 21,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -16072,10 +15942,10 @@
     "totalWins": 38,
     "totalLosses": 29,
     "titles": 1,
-    "thisYearTournaments": 29,
-    "thisYearWins": 38,
-    "thisYearLosses": 29,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -16359,9 +16229,9 @@
     "totalWins": 23,
     "totalLosses": 29,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 23,
-    "thisYearLosses": 29,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -16633,9 +16503,9 @@
     "totalWins": 26,
     "totalLosses": 23,
     "titles": 0,
-    "thisYearTournaments": 22,
-    "thisYearWins": 26,
-    "thisYearLosses": 23,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -16855,10 +16725,10 @@
     "totalWins": 33,
     "totalLosses": 20,
     "titles": 3,
-    "thisYearTournaments": 23,
-    "thisYearWins": 33,
-    "thisYearLosses": 20,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -17088,10 +16958,10 @@
     "totalWins": 36,
     "totalLosses": 22,
     "titles": 2,
-    "thisYearTournaments": 23,
-    "thisYearWins": 36,
-    "thisYearLosses": 22,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -17318,10 +17188,10 @@
     "totalWins": 41,
     "totalLosses": 19,
     "titles": 2,
-    "thisYearTournaments": 21,
-    "thisYearWins": 41,
-    "thisYearLosses": 19,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -17537,10 +17407,10 @@
     "totalWins": 42,
     "totalLosses": 32,
     "titles": 2,
-    "thisYearTournaments": 34,
-    "thisYearWins": 42,
-    "thisYearLosses": 32,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -17852,7 +17722,6 @@
   },
   "maya-joint": {
     "tournamentIds": [
-      "united-cup",
       "adelaide",
       "australian-open",
       "abu-dhabi",
@@ -17871,24 +17740,15 @@
       "wuhan-open",
       "toray-pan-pacific"
     ],
-    "totalTournaments": 27,
+    "totalTournaments": 26,
     "totalWins": 23,
-    "totalLosses": 28,
+    "totalLosses": 26,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 23,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 1,
-        "level": "P"
-      },
       {
         "name": "ADELAIDE",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -18151,9 +18011,9 @@
     "totalWins": 30,
     "totalLosses": 31,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 30,
-    "thisYearLosses": 31,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -18427,9 +18287,9 @@
     "totalWins": 32,
     "totalLosses": 25,
     "titles": 0,
-    "thisYearTournaments": 24,
-    "thisYearWins": 32,
-    "thisYearLosses": 25,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -18672,10 +18532,10 @@
     "totalWins": 50,
     "totalLosses": 29,
     "titles": 1,
-    "thisYearTournaments": 30,
-    "thisYearWins": 50,
-    "thisYearLosses": 29,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -18969,10 +18829,10 @@
     "totalWins": 30,
     "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 30,
-    "thisYearLosses": 25,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -19228,10 +19088,10 @@
     "totalWins": 47,
     "totalLosses": 26,
     "titles": 2,
-    "thisYearTournaments": 27,
-    "thisYearWins": 47,
-    "thisYearLosses": 26,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -19497,9 +19357,9 @@
     "totalWins": 22,
     "totalLosses": 14,
     "titles": 0,
-    "thisYearTournaments": 13,
-    "thisYearWins": 22,
-    "thisYearLosses": 14,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -19641,10 +19501,10 @@
     "totalWins": 40,
     "totalLosses": 22,
     "titles": 4,
-    "thisYearTournaments": 25,
-    "thisYearWins": 40,
-    "thisYearLosses": 22,
-    "thisYearTitles": 4,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -19899,10 +19759,10 @@
     "totalWins": 39,
     "totalLosses": 35,
     "titles": 1,
-    "thisYearTournaments": 34,
-    "thisYearWins": 39,
-    "thisYearLosses": 35,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -20214,7 +20074,6 @@
   },
   "eva-lys": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "miami-open",
       "charleston",
@@ -20231,24 +20090,15 @@
       "us-open",
       "china-open"
     ],
-    "totalTournaments": 18,
-    "totalWins": 8,
-    "totalLosses": 19,
+    "totalTournaments": 17,
+    "totalWins": 7,
+    "totalLosses": 18,
     "titles": 0,
-    "thisYearTournaments": 18,
-    "thisYearWins": 8,
-    "thisYearLosses": 19,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -20406,7 +20256,6 @@
   },
   "solana-sierra": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "qatar-open",
       "dubai-championships",
@@ -20422,24 +20271,15 @@
       "cincinnati-open",
       "us-open"
     ],
-    "totalTournaments": 26,
-    "totalWins": 25,
-    "totalLosses": 28,
+    "totalTournaments": 25,
+    "totalWins": 24,
+    "totalLosses": 26,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 25,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 32,
-        "level": "P"
-      },
       {
         "name": "HOBART",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -20695,10 +20535,10 @@
     "totalWins": 22,
     "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 22,
-    "thisYearLosses": 25,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -20954,9 +20794,9 @@
     "totalWins": 8,
     "totalLosses": 13,
     "titles": 0,
-    "thisYearTournaments": 13,
-    "thisYearWins": 8,
-    "thisYearLosses": 13,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -21098,9 +20938,9 @@
     "totalWins": 27,
     "totalLosses": 31,
     "titles": 0,
-    "thisYearTournaments": 31,
-    "thisYearWins": 27,
-    "thisYearLosses": 31,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -21398,10 +21238,10 @@
     "totalWins": 40,
     "totalLosses": 20,
     "titles": 4,
-    "thisYearTournaments": 24,
-    "thisYearWins": 40,
-    "thisYearLosses": 20,
-    "thisYearTitles": 4,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -21643,10 +21483,10 @@
     "totalWins": 29,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 24,
-    "thisYearWins": 29,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -21883,9 +21723,9 @@
     "totalWins": 15,
     "totalLosses": 17,
     "titles": 0,
-    "thisYearTournaments": 16,
-    "thisYearWins": 15,
-    "thisYearLosses": 17,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -22057,10 +21897,10 @@
     "totalWins": 43,
     "totalLosses": 28,
     "titles": 1,
-    "thisYearTournaments": 29,
-    "thisYearWins": 43,
-    "thisYearLosses": 28,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -22347,9 +22187,9 @@
     "totalWins": 14,
     "totalLosses": 29,
     "titles": 0,
-    "thisYearTournaments": 29,
-    "thisYearWins": 14,
-    "thisYearLosses": 29,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -22639,9 +22479,9 @@
     "totalWins": 31,
     "totalLosses": 30,
     "titles": 0,
-    "thisYearTournaments": 28,
-    "thisYearWins": 31,
-    "thisYearLosses": 30,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -22920,9 +22760,9 @@
     "totalWins": 27,
     "totalLosses": 30,
     "titles": 0,
-    "thisYearTournaments": 30,
-    "thisYearWins": 27,
-    "thisYearLosses": 30,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -23209,9 +23049,9 @@
     "totalWins": 8,
     "totalLosses": 7,
     "titles": 0,
-    "thisYearTournaments": 7,
-    "thisYearWins": 8,
-    "thisYearLosses": 7,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -23294,10 +23134,10 @@
     "totalWins": 27,
     "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 27,
-    "thisYearLosses": 25,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -23547,10 +23387,10 @@
     "totalWins": 40,
     "totalLosses": 21,
     "titles": 2,
-    "thisYearTournaments": 23,
-    "thisYearWins": 40,
-    "thisYearLosses": 21,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -23785,9 +23625,9 @@
     "totalWins": 39,
     "totalLosses": 34,
     "titles": 0,
-    "thisYearTournaments": 31,
-    "thisYearWins": 39,
-    "thisYearLosses": 34,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -24091,9 +23931,9 @@
     "totalWins": 16,
     "totalLosses": 31,
     "titles": 0,
-    "thisYearTournaments": 29,
-    "thisYearWins": 16,
-    "thisYearLosses": 31,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -24383,9 +24223,9 @@
     "totalWins": 21,
     "totalLosses": 35,
     "titles": 0,
-    "thisYearTournaments": 34,
-    "thisYearWins": 21,
-    "thisYearLosses": 35,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -24716,9 +24556,9 @@
     "totalWins": 40,
     "totalLosses": 34,
     "titles": 0,
-    "thisYearTournaments": 33,
-    "thisYearWins": 40,
-    "thisYearLosses": 34,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -25039,10 +24879,10 @@
     "totalWins": 36,
     "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 25,
-    "thisYearWins": 36,
-    "thisYearLosses": 25,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -25288,10 +25128,10 @@
     "totalWins": 34,
     "totalLosses": 30,
     "titles": 1,
-    "thisYearTournaments": 31,
-    "thisYearWins": 34,
-    "thisYearLosses": 30,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -25601,9 +25441,9 @@
     "totalWins": 8,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 8,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -25858,9 +25698,9 @@
     "totalWins": 31,
     "totalLosses": 33,
     "titles": 0,
-    "thisYearTournaments": 30,
-    "thisYearWins": 31,
-    "thisYearLosses": 33,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -26154,10 +25994,10 @@
     "totalWins": 28,
     "totalLosses": 28,
     "titles": 2,
-    "thisYearTournaments": 30,
-    "thisYearWins": 28,
-    "thisYearLosses": 28,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -26450,9 +26290,9 @@
     "totalWins": 42,
     "totalLosses": 25,
     "titles": 0,
-    "thisYearTournaments": 25,
-    "thisYearWins": 42,
-    "thisYearLosses": 25,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -26684,7 +26524,6 @@
   },
   "leolia-jeanjean": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -26698,24 +26537,15 @@
       "monterrey",
       "us-open"
     ],
-    "totalTournaments": 26,
+    "totalTournaments": 25,
     "totalWins": 33,
-    "totalLosses": 26,
+    "totalLosses": 24,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 33,
-    "thisYearLosses": 26,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 1,
-        "level": "P"
-      },
       {
         "name": "AUSTRALIAN OPEN",
         "startDate": "2026-01-18T00:00:00+00:00",
@@ -26958,10 +26788,10 @@
     "totalWins": 34,
     "totalLosses": 23,
     "titles": 2,
-    "thisYearTournaments": 25,
-    "thisYearWins": 34,
-    "thisYearLosses": 23,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -27203,10 +27033,10 @@
     "totalWins": 45,
     "totalLosses": 22,
     "titles": 3,
-    "thisYearTournaments": 25,
-    "thisYearWins": 45,
-    "thisYearLosses": 22,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUSTRALIAN OPEN",
@@ -27452,9 +27282,9 @@
     "totalWins": 8,
     "totalLosses": 16,
     "titles": 0,
-    "thisYearTournaments": 16,
-    "thisYearWins": 8,
-    "thisYearLosses": 16,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -27619,10 +27449,10 @@
     "totalWins": 48,
     "totalLosses": 25,
     "titles": 3,
-    "thisYearTournaments": 28,
-    "thisYearWins": 48,
-    "thisYearLosses": 25,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "NONTHABURI",
@@ -27893,10 +27723,10 @@
     "totalWins": 42,
     "totalLosses": 27,
     "titles": 2,
-    "thisYearTournaments": 29,
-    "thisYearWins": 42,
-    "thisYearLosses": 27,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUCKLAND",
@@ -28178,10 +28008,10 @@
     "totalWins": 40,
     "totalLosses": 27,
     "titles": 2,
-    "thisYearTournaments": 27,
-    "thisYearWins": 40,
-    "thisYearLosses": 27,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -28449,9 +28279,9 @@
     "totalWins": 15,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 28,
-    "thisYearWins": 15,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -28721,9 +28551,9 @@
     "totalWins": 38,
     "totalLosses": 32,
     "titles": 0,
-    "thisYearTournaments": 32,
-    "thisYearWins": 38,
-    "thisYearLosses": 32,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -29030,9 +28860,9 @@
     "totalWins": 21,
     "totalLosses": 9,
     "titles": 0,
-    "thisYearTournaments": 9,
-    "thisYearWins": 21,
-    "thisYearLosses": 9,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -29134,9 +28964,9 @@
     "totalWins": 48,
     "totalLosses": 28,
     "titles": 0,
-    "thisYearTournaments": 28,
-    "thisYearWins": 48,
-    "thisYearLosses": 28,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -29421,10 +29251,10 @@
     "totalWins": 47,
     "totalLosses": 22,
     "titles": 4,
-    "thisYearTournaments": 25,
-    "thisYearWins": 47,
-    "thisYearLosses": 22,
-    "thisYearTitles": 4,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "LE LAMENTIN (MARTINIQUE)",
@@ -29668,10 +29498,10 @@
     "totalWins": 30,
     "totalLosses": 27,
     "titles": 1,
-    "thisYearTournaments": 27,
-    "thisYearWins": 30,
-    "thisYearLosses": 27,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -29929,10 +29759,10 @@
     "totalWins": 45,
     "totalLosses": 20,
     "titles": 2,
-    "thisYearTournaments": 22,
-    "thisYearWins": 45,
-    "thisYearLosses": 20,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "PORTO",
@@ -30147,10 +29977,10 @@
     "totalWins": 49,
     "totalLosses": 21,
     "titles": 5,
-    "thisYearTournaments": 26,
-    "thisYearWins": 49,
-    "thisYearLosses": 21,
-    "thisYearTitles": 5,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "NONTHABURI",
@@ -30404,9 +30234,9 @@
     "totalWins": 39,
     "totalLosses": 27,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 39,
-    "thisYearLosses": 27,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -30670,10 +30500,10 @@
     "totalWins": 29,
     "totalLosses": 24,
     "titles": 2,
-    "thisYearTournaments": 26,
-    "thisYearWins": 29,
-    "thisYearLosses": 24,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUSTRALIAN OPEN",
@@ -30927,9 +30757,9 @@
     "totalWins": 35,
     "totalLosses": 29,
     "titles": 0,
-    "thisYearTournaments": 27,
-    "thisYearWins": 35,
-    "thisYearLosses": 29,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -31204,9 +31034,9 @@
     "totalWins": 41,
     "totalLosses": 27,
     "titles": 0,
-    "thisYearTournaments": 26,
-    "thisYearWins": 41,
-    "thisYearLosses": 27,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -31457,9 +31287,9 @@
     "totalWins": 31,
     "totalLosses": 22,
     "titles": 0,
-    "thisYearTournaments": 21,
-    "thisYearWins": 31,
-    "thisYearLosses": 22,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -31676,10 +31506,10 @@
     "totalWins": 26,
     "totalLosses": 25,
     "titles": 1,
-    "thisYearTournaments": 26,
-    "thisYearWins": 26,
-    "thisYearLosses": 25,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -31926,9 +31756,9 @@
     "totalWins": 1,
     "totalLosses": 2,
     "titles": 0,
-    "thisYearTournaments": 2,
-    "thisYearWins": 1,
-    "thisYearLosses": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -31970,10 +31800,10 @@
     "totalWins": 40,
     "totalLosses": 30,
     "titles": 1,
-    "thisYearTournaments": 29,
-    "thisYearWins": 40,
-    "thisYearLosses": 30,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -32258,10 +32088,10 @@
     "totalWins": 38,
     "totalLosses": 28,
     "titles": 1,
-    "thisYearTournaments": 27,
-    "thisYearWins": 38,
-    "thisYearLosses": 28,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "BRISBANE",
@@ -32518,10 +32348,10 @@
     "totalWins": 51,
     "totalLosses": 22,
     "titles": 3,
-    "thisYearTournaments": 25,
-    "thisYearWins": 51,
-    "thisYearLosses": 22,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "PORTO",
@@ -32761,9 +32591,9 @@
     "totalWins": 6,
     "totalLosses": 5,
     "titles": 0,
-    "thisYearTournaments": 5,
-    "thisYearWins": 6,
-    "thisYearLosses": 5,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -32830,10 +32660,10 @@
     "totalWins": 40,
     "totalLosses": 29,
     "titles": 1,
-    "thisYearTournaments": 30,
-    "thisYearWins": 40,
-    "thisYearLosses": 29,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -33122,10 +32952,10 @@
     "totalWins": 41,
     "totalLosses": 23,
     "titles": 1,
-    "thisYearTournaments": 24,
-    "thisYearWins": 41,
-    "thisYearLosses": 23,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUSTRALIAN OPEN",
@@ -33358,10 +33188,10 @@
     "totalWins": 46,
     "totalLosses": 26,
     "titles": 3,
-    "thisYearTournaments": 28,
-    "thisYearWins": 46,
-    "thisYearLosses": 26,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "MANCHESTER",
@@ -33619,7 +33449,6 @@
   },
   "suzan-lamens": {
     "tournamentIds": [
-      "united-cup",
       "australian-open",
       "indian-wells",
       "miami-open",
@@ -33630,24 +33459,15 @@
       "wimbledon",
       "us-open"
     ],
-    "totalTournaments": 28,
+    "totalTournaments": 27,
     "totalWins": 32,
-    "totalLosses": 27,
+    "totalLosses": 25,
     "titles": 2,
-    "thisYearTournaments": 28,
-    "thisYearWins": 32,
-    "thisYearLosses": 27,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
-      {
-        "name": "UNITED CUP",
-        "startDate": "2026-01-02T00:00:00+00:00",
-        "bestRound": "",
-        "isChampion": false,
-        "tournamentId": "united-cup",
-        "points": 1,
-        "level": "P"
-      },
       {
         "name": "HOBART",
         "startDate": "2026-01-12T00:00:00+00:00",
@@ -33907,10 +33727,10 @@
     "totalWins": 30,
     "totalLosses": 26,
     "titles": 1,
-    "thisYearTournaments": 27,
-    "thisYearWins": 30,
-    "thisYearLosses": 26,
-    "thisYearTitles": 1,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "CANBERRA 125",
@@ -34173,9 +33993,9 @@
     "totalWins": 18,
     "totalLosses": 19,
     "titles": 0,
-    "thisYearTournaments": 19,
-    "thisYearWins": 18,
-    "thisYearLosses": 19,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -34364,10 +34184,10 @@
     "totalWins": 28,
     "totalLosses": 15,
     "titles": 2,
-    "thisYearTournaments": 17,
-    "thisYearWins": 28,
-    "thisYearLosses": 15,
-    "thisYearTitles": 2,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "GRENOBLE",
@@ -34543,9 +34363,9 @@
     "totalWins": 4,
     "totalLosses": 19,
     "titles": 0,
-    "thisYearTournaments": 18,
-    "thisYearWins": 4,
-    "thisYearLosses": 19,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
     "thisYearTitles": 0,
     "results": [
       {
@@ -34725,10 +34545,10 @@
     "totalWins": 38,
     "totalLosses": 24,
     "titles": 3,
-    "thisYearTournaments": 27,
-    "thisYearWins": 38,
-    "thisYearLosses": 24,
-    "thisYearTitles": 3,
+    "thisYearTournaments": 0,
+    "thisYearWins": 0,
+    "thisYearLosses": 0,
+    "thisYearTitles": 0,
     "results": [
       {
         "name": "AUSTRALIAN OPEN",
